@@ -13,17 +13,18 @@ You can also reach it from any region map via **About → My Portal / Sign in**.
 1. Open the portal and choose **Register**.
 2. Pick a username (3–30 characters; letters, numbers, `_`, `.`, `-`). Your username can't be changed later, and some names like `admin` or `meshmapper` are reserved.
 3. Enter your email address and choose a password (at least 12 characters; common passwords, or ones containing your username, email or "MeshMapper", are rejected).
-4. Check your inbox for a **verification email** and click the link. Verification links expire after 24 hours — you can request a new one from the login screen if needed.
+4. Check your inbox for a **verification email**, open the link and press **Confirm email** on the page. The link expires after 24 hours. You can request a new one from the login screen.
 5. Once verified, log in with your username (or email) and password.
 
-Forgot your password? Use the **password reset** option on the login screen — a reset link is emailed to you (valid for 1 hour).
+Forgot your password? Use the **password reset** option on the login screen. A reset link is emailed to you (valid for 1 hour). Resetting your password signs you out everywhere else: other browsers, the admin panels, phones signed in by QR code and the mobile app.
 
 ### Sign in with Discord
 
 You can also use **Sign in with Discord** on the login screen:
 
 - If that Discord account is already linked, you're signed in.
-- If its verified email matches an existing account, it links to that account automatically.
+- If its verified email matches an account whose email is verified, it links to that account automatically.
+- An account that never verified that email is not linked. You get a new account instead.
 - Otherwise a new account is created, with no password.
 
 Under **Settings → Discord** you can **Connect Discord** or **Disconnect**, and turn on **Show my Discord avatar on leaderboards**.
@@ -34,6 +35,21 @@ Under **Settings → Discord** you can **Connect Discord** or **Disconnect**, an
 
 !!! info "One account for the portal and admin panels"
     A region administrator uses the same MeshMapper account for the portal and every [admin panel](admins.md) they can access. You do not need a separate admin login.
+
+### Sign in a phone with a QR code
+
+If you are signed in on a computer, you can sign in a phone's browser without typing a password or going through Discord on the phone. This helps when Discord won't load on your phone.
+
+1. On the computer, open **Profile Settings → Sign in a phone** and choose **Show code**.
+2. Point the phone's camera at the code, tap the link it offers, then tap **Continue**.
+3. The phone shows a number. Pick the same number out of the three shown on the computer.
+
+On the phone's login screen, **Sign in with a QR code** shows these steps.
+
+- If you did not scan the code yourself, choose **Deny**. Nobody is signed in until you pick the number.
+- A phone signed in this way can view your account and approve the mobile app's sign-in. It cannot change your password, email, Discord link or API key.
+- **Phones signed in this way** lists each phone with a **Revoke** button.
+- The phone is signed out when it has not been used for a while (30 days at the latest), or when your password changes.
 
 ### Admin Invites
 
@@ -60,7 +76,7 @@ The in-browser signing is built on **Liam Cottle's [meshcore.js](https://github.
 3. The portal sends a one-time challenge to your radio, which signs it and returns the signature. This happens automatically in a few seconds. The challenge expires after 2 minutes.
 4. Done! The device shows up under **Your companions** using its own name.
 
-You can also sign in and link companions from the MeshMapper mobile app. The app shows up under **Settings → Connected apps**, where you can **Revoke** it.
+You can also sign in and link companions from the MeshMapper mobile app. The app shows up under **Settings → Connected apps**, where you can **Revoke** it. Other sites you signed in to with your MeshMapper account, such as the packet analyzer, are listed there too.
 
 **Browser requirements:**
 
@@ -93,7 +109,16 @@ The portal has these tabs: **Overview**, **Regions**, **Sessions**, **Companions
 - **Sessions**: your wardriving sessions across every region, 50 per page. You can search, filter by region, and sort by **Newest first**, **Oldest first** or **Most pings**. Use **View** to see a session on the map, or **Delete** to remove its pings.
 - **Companions**: the devices linked to your account.
 - **Repeaters** ("Repeaters you administer"): repeaters you've logged in to as admin from the app. Use **Edit** to set Hardware, Antenna, Transmit power, Height above ground, Power source (Mains, Solar, Battery or PoE) and a Site note (up to 200 characters). Use **Remove claim** to drop a repeater.
-- **Profile Settings**: set your "Leaderboard display name — shown publicly and must be unique" (up to 60 characters, and it can't be "Anonymous"). You can also change your email (you'll need to verify the new one) or your password.
+- **Profile Settings**: set your **Leaderboard display name**. It is shown publicly and must be unique (up to 60 characters, and it can't be "Anonymous"). You can also change your email or your password.
+
+**Changing your email** takes two steps, so nobody at an unlocked computer can take your account:
+
+1. A link goes to your **current** address. Open it and press **Yes, change my email**.
+2. A second link then goes to the **new** address. Open it and press **Confirm this email**.
+
+Your email stays the same until both are done. When it changes, every browser is signed out (the portal, the admin panels and phones signed in by QR code) and you sign in again. The mobile app stays signed in.
+
+**Changing your password** signs out your other browsers, the admin panels, phones signed in by QR code and the mobile app. The browser you made the change in stays signed in.
 
 To delete everything, use **Danger zone → Delete ALL my pings**. It asks you to confirm twice. Deletions apply across all regions and the map updates immediately.
 
