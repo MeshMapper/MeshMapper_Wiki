@@ -20,7 +20,7 @@
       
       
       <link rel="icon" href="../assets/wardrive.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1263,6 +1263,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#sign-in-a-phone-with-a-qr-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign in a phone with a QR code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#admin-invites" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2403,6 +2414,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#sign-in-a-phone-with-a-qr-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign in a phone with a QR code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#admin-invites" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2478,15 +2500,16 @@
 <li>Open the portal and choose <strong>Register</strong>.</li>
 <li>Pick a username (3–30 characters; letters, numbers, <code>_</code>, <code>.</code>, <code>-</code>). Your username can't be changed later, and some names like <code>admin</code> or <code>meshmapper</code> are reserved.</li>
 <li>Enter your email address and choose a password (at least 12 characters; common passwords, or ones containing your username, email or "MeshMapper", are rejected).</li>
-<li>Check your inbox for a <strong>verification email</strong> and click the link. Verification links expire after 24 hours — you can request a new one from the login screen if needed.</li>
+<li>Check your inbox for a <strong>verification email</strong>, open the link and press <strong>Confirm email</strong> on the page. The link expires after 24 hours. You can request a new one from the login screen.</li>
 <li>Once verified, log in with your username (or email) and password.</li>
 </ol>
-<p>Forgot your password? Use the <strong>password reset</strong> option on the login screen — a reset link is emailed to you (valid for 1 hour).</p>
+<p>Forgot your password? Use the <strong>password reset</strong> option on the login screen. A reset link is emailed to you (valid for 1 hour). Resetting your password signs you out everywhere else: other browsers, the admin panels, phones signed in by QR code and the mobile app.</p>
 <h3 id="sign-in-with-discord">Sign in with Discord<a class="headerlink" href="#sign-in-with-discord" title="Permanent link">¶</a></h3>
 <p>You can also use <strong>Sign in with Discord</strong> on the login screen:</p>
 <ul>
 <li>If that Discord account is already linked, you're signed in.</li>
-<li>If its verified email matches an existing account, it links to that account automatically.</li>
+<li>If its verified email matches an account whose email is verified, it links to that account automatically.</li>
+<li>An account that never verified that email is not linked. You get a new account instead.</li>
 <li>Otherwise a new account is created, with no password.</li>
 </ul>
 <p>Under <strong>Settings → Discord</strong> you can <strong>Connect Discord</strong> or <strong>Disconnect</strong>, and turn on <strong>Show my Discord avatar on leaderboards</strong>.</p>
@@ -2499,6 +2522,20 @@
 <p class="admonition-title">One account for the portal and admin panels</p>
 <p>A region administrator uses the same MeshMapper account for the portal and every <a href="../admins/">admin panel</a> they can access. You do not need a separate admin login.</p>
 </div>
+<h3 id="sign-in-a-phone-with-a-qr-code">Sign in a phone with a QR code<a class="headerlink" href="#sign-in-a-phone-with-a-qr-code" title="Permanent link">¶</a></h3>
+<p>If you are signed in on a computer, you can sign in a phone's browser without typing a password or going through Discord on the phone. This helps when Discord won't load on your phone.</p>
+<ol>
+<li>On the computer, open <strong>Profile Settings → Sign in a phone</strong> and choose <strong>Show code</strong>.</li>
+<li>Point the phone's camera at the code, tap the link it offers, then tap <strong>Continue</strong>.</li>
+<li>The phone shows a number. Pick the same number out of the three shown on the computer.</li>
+</ol>
+<p>On the phone's login screen, <strong>Sign in with a QR code</strong> shows these steps.</p>
+<ul>
+<li>If you did not scan the code yourself, choose <strong>Deny</strong>. Nobody is signed in until you pick the number.</li>
+<li>A phone signed in this way can view your account and approve the mobile app's sign-in. It cannot change your password, email, Discord link or API key.</li>
+<li><strong>Phones signed in this way</strong> lists each phone with a <strong>Revoke</strong> button.</li>
+<li>The phone is signed out when it has not been used for a while (30 days at the latest), or when your password changes.</li>
+</ul>
 <h3 id="admin-invites">Admin Invites<a class="headerlink" href="#admin-invites" title="Permanent link">¶</a></h3>
 <p>If you're invited to be an administrator, you get an invite link. It lasts 7 days and is tied to one email address or Discord account.</p>
 <ul>
@@ -2518,7 +2555,7 @@
 <li>The portal sends a one-time challenge to your radio, which signs it and returns the signature. This happens automatically in a few seconds. The challenge expires after 2 minutes.</li>
 <li>Done! The device shows up under <strong>Your companions</strong> using its own name.</li>
 </ol>
-<p>You can also sign in and link companions from the MeshMapper mobile app. The app shows up under <strong>Settings → Connected apps</strong>, where you can <strong>Revoke</strong> it.</p>
+<p>You can also sign in and link companions from the MeshMapper mobile app. The app shows up under <strong>Settings → Connected apps</strong>, where you can <strong>Revoke</strong> it. Other sites you signed in to with your MeshMapper account, such as the packet analyzer, are listed there too.</p>
 <p><strong>Browser requirements:</strong></p>
 <p>Device linking uses the Web Serial / Web Bluetooth APIs, which are only available in certain browsers. You <strong>must</strong> use:</p>
 <table>
@@ -2563,8 +2600,15 @@
 <li><strong>Sessions</strong>: your wardriving sessions across every region, 50 per page. You can search, filter by region, and sort by <strong>Newest first</strong>, <strong>Oldest first</strong> or <strong>Most pings</strong>. Use <strong>View</strong> to see a session on the map, or <strong>Delete</strong> to remove its pings.</li>
 <li><strong>Companions</strong>: the devices linked to your account.</li>
 <li><strong>Repeaters</strong> ("Repeaters you administer"): repeaters you've logged in to as admin from the app. Use <strong>Edit</strong> to set Hardware, Antenna, Transmit power, Height above ground, Power source (Mains, Solar, Battery or PoE) and a Site note (up to 200 characters). Use <strong>Remove claim</strong> to drop a repeater.</li>
-<li><strong>Profile Settings</strong>: set your "Leaderboard display name — shown publicly and must be unique" (up to 60 characters, and it can't be "Anonymous"). You can also change your email (you'll need to verify the new one) or your password.</li>
+<li><strong>Profile Settings</strong>: set your <strong>Leaderboard display name</strong>. It is shown publicly and must be unique (up to 60 characters, and it can't be "Anonymous"). You can also change your email or your password.</li>
 </ul>
+<p><strong>Changing your email</strong> takes two steps, so nobody at an unlocked computer can take your account:</p>
+<ol>
+<li>A link goes to your <strong>current</strong> address. Open it and press <strong>Yes, change my email</strong>.</li>
+<li>A second link then goes to the <strong>new</strong> address. Open it and press <strong>Confirm this email</strong>.</li>
+</ol>
+<p>Your email stays the same until both are done. When it changes, every browser is signed out (the portal, the admin panels and phones signed in by QR code) and you sign in again. The mobile app stays signed in.</p>
+<p><strong>Changing your password</strong> signs out your other browsers, the admin panels, phones signed in by QR code and the mobile app. The browser you made the change in stays signed in.</p>
 <p>To delete everything, use <strong>Danger zone → Delete ALL my pings</strong>. It asks you to confirm twice. Deletions apply across all regions and the map updates immediately.</p>
 <div class="admonition warning">
 <p class="admonition-title">Deletions are permanent</p>
