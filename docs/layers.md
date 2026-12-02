@@ -7,7 +7,7 @@ This page walks through everything on a region map: the menus, map styles, cover
 | Item | What it does |
 | --- | --- |
 | **Switch Region** | Jump to another region or multiregion group. Type a city or code to search. |
-| **Freq** | Show only pings, repeaters and links on one radio preset (frequency / bandwidth / SF). **All** is the default. Pings from before June 2026 carry no preset and only appear under **All**. |
+| **Freq** | Show only pings, repeaters and links on one radio preset (frequency / bandwidth / SF). **All** is the default. Pings from before June 2026 carry no preset and only appear under **All**. A repeater with no known preset shows under every preset. If your mesh bridges two presets and repeaters show under the wrong one, see [Bridged mesh](admins.md#bridged-mesh-tag-repeater-frequencies-from-direct-hearings-only). |
 | **Active Wardrivers** (car icon) | How many wardrivers had an active session when the page loaded. |
 | **Filter** | Opens [Filter Map Data](#filters). Shows a count while filters are active. |
 | **Region** | Region Info (admins, links, radio presets, settings), Contact Region, Repeater IDs, Repeater List, Observers, Leaderboard and Admin Panel. |

@@ -242,7 +242,7 @@ The **Settings** tab is split into blocks: **Public Display**, **Repeaters, Neig
   - **Neighbour links:** How long a neighbour link stays after it was last seen: **Inferred, days** (default 7), **Reported, days** (30) and **Uploaded, days** (0). **0** means never delete it on age. Links between repeaters farther apart than **Max link distance, km** (default 250) are dropped.
   - **Scopes to Monitor:** Extra scope names to look for in the traffic MeshMapper hears, one per row, saved in lowercase. Your Wardriving Scope and scopes your repeaters report are included automatically, so most regions can leave this empty.
   - **Mesh Scopes retention:** How long each kind of scope sighting is kept: **Seen forwarding**, **Reported by observers** and **Uploaded from the app**, in days (default 60; **0** means never delete).
-  - **New Repeaters Enter Pending State** and **Disable Duplicate ID Detection Logic**: see below.
+  - **New Repeaters Enter Pending State**, **Disable Duplicate ID Detection Logic** and **Bridged mesh**: see below.
 
 #### Repeater Lifecycle & Cleanup
 
@@ -371,6 +371,35 @@ Turns off MeshMapper's duplicate ID handling. Colliding repeaters stay Active, a
 
   - *Warning:* This hurts data accuracy. The public map shows a warning badge, and the region is left out of global leaderboards.
   - [Learn more about overriding duplicate detection](overrideduplicates.md)
+
+#### Bridged mesh: tag repeater frequencies from direct hearings only
+
+Turn this on if your mesh joins two radio presets with bridges (gateways). For example, 433 MHz and 869 MHz repeaters linked together, a 2.4 GHz network bridged to a 915 MHz mesh, or two regional presets on the same band. Leave it off on a mesh that uses one preset.
+
+**Why it's needed.** MeshMapper works out each repeater's radio preset (frequency, bandwidth, spreading factor) from what it hears, and the **Freq** switcher on the map and the app's preset filter show each repeater under that preset. Normally every repeater on an observer's path, and every observer that hears a repeater's advert, counts as proof of the observer's own preset. A bridge breaks that rule: a packet that crossed the bridge is heard on the other side's preset, so repeaters on one side get tagged with the other side's preset.
+
+You may need this if:
+
+  - Repeaters on your second band are missing when you pick that preset in **Freq**, but show up under the main band.
+  - A repeater comes back on its own preset after someone wardrives near it on that band, then flips back to the main band after its next flood advert.
+
+**What it does.** A repeater's preset then only comes from hearings that cannot have crossed a bridge:
+
+  - **Wardriving companions:** the app knows its own radio's preset, and only records repeaters it heard directly (repeats of its own ping, repeaters it received, Discovery answers).
+  - **The last repeater on an observer's path:** the one whose signal actually reached the observer's antenna.
+  - **Adverts an observer heard with no hops in between.**
+
+**What to expect after you turn it on:**
+
+  - It takes effect straight away. Tags from other sources are ignored, not deleted.
+  - Fewer repeaters will have a preset. A repeater nobody has heard directly yet shows under **every** preset in **Freq** instead of the wrong one. It gets its preset once a wardriver on its band passes it, or an observer hears it directly.
+  - A few older tags can stay for up to 30 days.
+  - Turning it off brings every earlier tag back.
+
+!!! warning "Bridges that don't show up as a hop"
+    The setting relies on a bridge showing up as a hop in the packet's path. If a bridge passes packets across without adding itself to the path, MeshMapper can't tell a bridged copy from a direct hearing, and a repeater can still get the wrong preset. Wardriving with a companion radio on each band is the most reliable source.
+
+On a multi-region group this is a **Group Default**: set it on the group panel and every member region gets it. On a member region's own panel it's read-only.
 
 #### Coverage Ping Settings
 
@@ -503,6 +532,7 @@ A group panel splits settings between the group and its member regions.
   - Stale Ping Cleanup, including Backfill Purge across every member region
   - Disable Detailed Statistics
   - Disable Duplicate ID Detection Logic
+  - Bridged mesh: tag repeater frequencies from direct hearings only
 
 The group panel also has **Wardriving → Radio Channels** (Slots are totals for the whole group), **Public Display** (with **Group Name**, the name people see for the whole group) and **Group MQTT Brokers**.
 
