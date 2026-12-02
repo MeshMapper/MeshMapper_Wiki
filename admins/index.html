@@ -3897,17 +3897,54 @@
 </ul>
 <h4 id="bridged-mesh-tag-repeater-frequencies-from-direct-hearings-only">Bridged mesh: tag repeater frequencies from direct hearings only<a class="headerlink" href="#bridged-mesh-tag-repeater-frequencies-from-direct-hearings-only" title="Permanent link">¶</a></h4>
 <p>Turn this on if your mesh joins two radio presets with bridges (gateways). For example, 433 MHz and 869 MHz repeaters linked together, a 2.4 GHz network bridged to a 915 MHz mesh, or two regional presets on the same band. Leave it off on a mesh that uses one preset.</p>
-<p><strong>Why it's needed.</strong> MeshMapper works out each repeater's radio preset (frequency, bandwidth, spreading factor) from what it hears, and the <strong>Freq</strong> switcher on the map and the app's preset filter show each repeater under that preset. Normally every repeater on an observer's path, and every observer that hears a repeater's advert, counts as proof of the observer's own preset. A bridge breaks that rule: a packet that crossed the bridge is heard on the other side's preset, so repeaters on one side get tagged with the other side's preset.</p>
+<p><strong>Why it's needed.</strong> MeshMapper works out each repeater's radio preset (frequency, bandwidth, spreading factor) from what it hears. The <strong>Freq</strong> switcher on the map and the app's preset filter then show each repeater under that preset. Most of this evidence assumes a packet stays on one preset from end to end. A bridge breaks that: a packet that crossed the bridge is heard on the other side's preset, so repeaters on one side get tagged with the other side's preset.</p>
 <p>You may need this if:</p>
 <ul>
 <li>Repeaters on your second band are missing when you pick that preset in <strong>Freq</strong>, but show up under the main band.</li>
 <li>A repeater comes back on its own preset after someone wardrives near it on that band, then flips back to the main band after its next flood advert.</li>
+<li>Repeaters on your main band pick up a tag for your second band (the <strong>Freq</strong> row in a repeater's popup lists every preset it was tagged with).</li>
 </ul>
-<p><strong>What it does.</strong> A repeater's preset then only comes from hearings that cannot have crossed a bridge:</p>
+<p><strong>Where the tags come from, with the setting off and on:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Off (default)</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wardriving companion:</strong> repeaters that repeated your ping, repeaters you received, Discovery answers</td>
+<td>Tagged with your radio's preset</td>
+<td>Same</td>
+</tr>
+<tr>
+<td><strong>Wardriving, observer path:</strong> the repeaters on the path an observer heard your ping through</td>
+<td>Every one tagged with your radio's preset</td>
+<td>Not used</td>
+</tr>
+<tr>
+<td><strong>Observer paths</strong> (checked every hour)</td>
+<td>Every repeater on the path tagged with the observer's preset</td>
+<td>Only the <strong>last</strong> repeater on the path, the one the observer heard directly</td>
+</tr>
+<tr>
+<td><strong>Repeater adverts</strong></td>
+<td>Every observer that heard the advert votes for its own preset, however many hops away it was</td>
+<td>Only observers that heard the advert with <strong>no hops</strong> vote</td>
+</tr>
+<tr>
+<td><strong>Admin edit</strong> (Edit Repeater) and the app's repeater claim</td>
+<td>Used</td>
+<td>Used</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How the preset a repeater shows is picked:</strong></p>
 <ul>
-<li><strong>Wardriving companions:</strong> the app knows its own radio's preset, and only records repeaters it heard directly (repeats of its own ping, repeaters it received, Discovery answers).</li>
-<li><strong>The last repeater on an observer's path:</strong> the one whose signal actually reached the observer's antenna.</li>
-<li><strong>Adverts an observer heard with no hops in between.</strong></li>
+<li><strong>Off:</strong> the newest tag from the last 30 days wins, unless only one radio backs it. Then a tag on another preset that two or more radios saw within your <strong>Stale Repeater Age</strong> wins instead. Up to 16 radios count per tag. So on a bridged mesh, a second-band repeater that one wardriver heard directly loses to the main-band tag that a dozen observers voted for through the bridge, and every new flood advert refreshes that wrong tag.</li>
+<li><strong>On:</strong> tags from the "Not used" rows above are ignored, and each tag left counts as one radio. The newest direct hearing wins.</li>
 </ul>
 <p><strong>What to expect after you turn it on:</strong></p>
 <ul>
