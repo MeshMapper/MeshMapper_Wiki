@@ -1818,6 +1818,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#bridged-mesh-tag-repeater-frequencies-from-direct-hearings-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bridged mesh: tag repeater frequencies from direct hearings only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#coverage-ping-settings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3325,6 +3336,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#bridged-mesh-tag-repeater-frequencies-from-direct-hearings-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bridged mesh: tag repeater frequencies from direct hearings only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#coverage-ping-settings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3751,7 +3773,7 @@
 <li><strong>Neighbour links:</strong> How long a neighbour link stays after it was last seen: <strong>Inferred, days</strong> (default 7), <strong>Reported, days</strong> (30) and <strong>Uploaded, days</strong> (0). <strong>0</strong> means never delete it on age. Links between repeaters farther apart than <strong>Max link distance, km</strong> (default 250) are dropped.</li>
 <li><strong>Scopes to Monitor:</strong> Extra scope names to look for in the traffic MeshMapper hears, one per row, saved in lowercase. Your Wardriving Scope and scopes your repeaters report are included automatically, so most regions can leave this empty.</li>
 <li><strong>Mesh Scopes retention:</strong> How long each kind of scope sighting is kept: <strong>Seen forwarding</strong>, <strong>Reported by observers</strong> and <strong>Uploaded from the app</strong>, in days (default 60; <strong>0</strong> means never delete).</li>
-<li><strong>New Repeaters Enter Pending State</strong> and <strong>Disable Duplicate ID Detection Logic</strong>: see below.</li>
+<li><strong>New Repeaters Enter Pending State</strong>, <strong>Disable Duplicate ID Detection Logic</strong> and <strong>Bridged mesh</strong>: see below.</li>
 </ul>
 <h4 id="repeater-lifecycle-cleanup">Repeater Lifecycle &amp; Cleanup<a class="headerlink" href="#repeater-lifecycle-cleanup" title="Permanent link">¶</a></h4>
 <p>These settings decide when a quiet repeater is flagged, hidden and (only if you turn it on) deleted. Cleanup runs once a night, so changes take effect at the next run.</p>
@@ -3873,6 +3895,32 @@
 <li><em>Warning:</em> This hurts data accuracy. The public map shows a warning badge, and the region is left out of global leaderboards.</li>
 <li><a href="../overrideduplicates/">Learn more about overriding duplicate detection</a></li>
 </ul>
+<h4 id="bridged-mesh-tag-repeater-frequencies-from-direct-hearings-only">Bridged mesh: tag repeater frequencies from direct hearings only<a class="headerlink" href="#bridged-mesh-tag-repeater-frequencies-from-direct-hearings-only" title="Permanent link">¶</a></h4>
+<p>Turn this on if your mesh joins two radio presets with bridges (gateways). For example, 433 MHz and 869 MHz repeaters linked together, a 2.4 GHz network bridged to a 915 MHz mesh, or two regional presets on the same band. Leave it off on a mesh that uses one preset.</p>
+<p><strong>Why it's needed.</strong> MeshMapper works out each repeater's radio preset (frequency, bandwidth, spreading factor) from what it hears, and the <strong>Freq</strong> switcher on the map and the app's preset filter show each repeater under that preset. Normally every repeater on an observer's path, and every observer that hears a repeater's advert, counts as proof of the observer's own preset. A bridge breaks that rule: a packet that crossed the bridge is heard on the other side's preset, so repeaters on one side get tagged with the other side's preset.</p>
+<p>You may need this if:</p>
+<ul>
+<li>Repeaters on your second band are missing when you pick that preset in <strong>Freq</strong>, but show up under the main band.</li>
+<li>A repeater comes back on its own preset after someone wardrives near it on that band, then flips back to the main band after its next flood advert.</li>
+</ul>
+<p><strong>What it does.</strong> A repeater's preset then only comes from hearings that cannot have crossed a bridge:</p>
+<ul>
+<li><strong>Wardriving companions:</strong> the app knows its own radio's preset, and only records repeaters it heard directly (repeats of its own ping, repeaters it received, Discovery answers).</li>
+<li><strong>The last repeater on an observer's path:</strong> the one whose signal actually reached the observer's antenna.</li>
+<li><strong>Adverts an observer heard with no hops in between.</strong></li>
+</ul>
+<p><strong>What to expect after you turn it on:</strong></p>
+<ul>
+<li>It takes effect straight away. Tags from other sources are ignored, not deleted.</li>
+<li>Fewer repeaters will have a preset. A repeater nobody has heard directly yet shows under <strong>every</strong> preset in <strong>Freq</strong> instead of the wrong one. It gets its preset once a wardriver on its band passes it, or an observer hears it directly.</li>
+<li>A few older tags can stay for up to 30 days.</li>
+<li>Turning it off brings every earlier tag back.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Bridges that don't show up as a hop</p>
+<p>The setting relies on a bridge showing up as a hop in the packet's path. If a bridge passes packets across without adding itself to the path, MeshMapper can't tell a bridged copy from a direct hearing, and a repeater can still get the wrong preset. Wardriving with a companion radio on each band is the most reliable source.</p>
+</div>
+<p>On a multi-region group this is a <strong>Group Default</strong>: set it on the group panel and every member region gets it. On a member region's own panel it's read-only.</p>
 <h4 id="coverage-ping-settings">Coverage Ping Settings<a class="headerlink" href="#coverage-ping-settings" title="Permanent link">¶</a></h4>
 <p>These decide how coverage pings are linked to repeaters and when orphaned pings are removed.</p>
 <h5 id="pending-link-distance-km">Pending Link Distance (km)<a class="headerlink" href="#pending-link-distance-km" title="Permanent link">¶</a></h5>
@@ -4025,6 +4073,7 @@
 <li>Stale Ping Cleanup, including Backfill Purge across every member region</li>
 <li>Disable Detailed Statistics</li>
 <li>Disable Duplicate ID Detection Logic</li>
+<li>Bridged mesh: tag repeater frequencies from direct hearings only</li>
 </ul>
 <p>The group panel also has <strong>Wardriving → Radio Channels</strong> (Slots are totals for the whole group), <strong>Public Display</strong> (with <strong>Group Name</strong>, the name people see for the whole group) and <strong>Group MQTT Brokers</strong>.</p>
 <p><strong>Per region</strong>, in each member region's card on the group panel:</p>
