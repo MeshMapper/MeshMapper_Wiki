@@ -54,6 +54,18 @@ A JSON array, one object per repeater, sorted by `id`.
     "site_notes": "On the fire tower, east face",
     "backbone": 1,
     "backbone_share": 0.084,
+    "range": {
+      "computed_at": 1796264831,
+      "disc": {
+        "n": 412, "newest": 1796255061,
+        "p50_km": 3.7, "p80_km": 9.2, "p95_km": 21.4, "max_km": 55.0,
+        "by_snr": {
+          "strong": { "n": 120, "p50_km": 1.1, "p80_km": 2.4 },
+          "medium": { "n": 170, "p50_km": 3.9, "p80_km": 8.0 },
+          "weak": { "n": 122, "p50_km": 8.8, "p80_km": 17.5 }
+        }
+      }
+    },
     "default_scope": "yow",
     "default_scope_state": "named",
     "default_scope_at": 1791230000,
@@ -126,6 +138,29 @@ Text fields are stored exactly as typed. Escape them before you put them in a we
 | `multibyte_capable` | `1` once MeshMapper has seen this repeater forward 2-byte or wider paths. See [Multibyte](multibyte.md). |
 | `backbone` | `1` when the region's [Backbone](backbone.md) view counts this repeater as part of the backbone. Absent until the region has been scored. |
 | `backbone_share` | Its share of the region's routed traffic, `0` to `1`. Absent until the region has been scored. |
+
+### Measured range
+
+How far the repeater really hears a mobile, measured from wardrivers' discovery pings. A discovery ping is a wardriver at a known GPS point that this repeater answered directly, so the distance between the two is a real one-hop distance. MeshMapper recalculates it once a day.
+
+**The `range` key is only there when the repeater has been measured.** It is absent, never `null`, when the repeater has fewer than 20 usable pings, is tagged as a CARpeater, or is hidden. Treat a missing key as "not measured".
+
+| Field | Description |
+| --- | --- |
+| `range.computed_at` | When MeshMapper last calculated it, Unix seconds. |
+| `range.disc.n` | How many discovery pings the numbers are built from. |
+| `range.disc.newest` | When the newest of those pings was sent, Unix seconds. |
+| `range.disc.p50_km` | Half of the pings came from within this distance, in km. |
+| `range.disc.p80_km` | 80% of the pings came from within this distance. A good figure for "hears mobiles out to about here". |
+| `range.disc.p95_km` | 95% of the pings came from within this distance. |
+| `range.disc.max_km` | The farthest ping. One lucky ping from a hilltop can set this, so prefer `p80_km` or `p95_km`. |
+| `range.disc.by_snr` | The same pings split by how well the repeater heard the wardriver: `strong` (SNR 5 dB and up), `medium` (0 to below 5 dB) and `weak` (below 0 dB). Each has its own `n`, `p50_km` and `p80_km`. A band with fewer than 10 pings is left out, and `by_snr` is absent when no band has 10. |
+
+Distances are in km to one decimal. Every figure is a distance that was actually measured, not an average.
+
+What goes into the numbers: every discovery ping the region still holds, from any wardriver, with or without a roof antenna, at any transmit power. So this is closer to "a car with a good antenna" than to a handheld. The distance uses where the repeater was when the ping was sent, so moving a repeater does not rewrite its history. In a group, pings from all member regions count together.
+
+Left out: sessions flagged as a flight, pings sent from more than 150 m above the ground, pings with no position, and anything over 250 km.
 
 ### Radio presets
 
