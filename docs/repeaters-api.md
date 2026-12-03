@@ -64,6 +64,10 @@ A JSON array, one object per repeater, sorted by `id`.
           "medium": { "n": 170, "p50_km": 3.9, "p80_km": 8.0 },
           "weak": { "n": 122, "p50_km": 8.8, "p80_km": 17.5 }
         }
+      },
+      "first_hop": {
+        "n": 2310, "newest": 1796254000,
+        "p50_km": 4.4, "p80_km": 11.0, "p95_km": 26.0, "max_km": 61.0
       }
     },
     "default_scope": "yow",
@@ -141,26 +145,31 @@ Text fields are stored exactly as typed. Escape them before you put them in a we
 
 ### Measured range
 
-How far the repeater really hears a mobile, measured from wardrivers' discovery pings. A discovery ping is a wardriver at a known GPS point that this repeater answered directly, so the distance between the two is a real one-hop distance. MeshMapper recalculates it once a day.
+How far the repeater really hears a mobile, measured from wardrivers' pings. MeshMapper recalculates it once a day. There are two measurements, each in its own block:
 
-**The `range` key is only there when the repeater has been measured.** It is absent, never `null`, when the repeater has fewer than 20 usable pings, is tagged as a CARpeater, or is hidden. Treat a missing key as "not measured".
+- **`disc`**, from discovery pings. A discovery ping is a wardriver at a known GPS point that this repeater answered directly, so the distance between the two is a real one-hop distance.
+- **`first_hop`**, from ordinary pings. When a ping is seen travelling through the mesh, the first repeater on its path is the one that heard the wardriver directly. Every such ping is one sample for that repeater.
+
+**A block is only there when it has 20 or more usable pings of its own**, so a repeater can have both, just one, or neither. When it has neither, the `range` key is absent, never `null`. It is also absent for a repeater tagged as a CARpeater or hidden. Check that a block exists before you read it, and treat a missing one as "not measured".
 
 | Field | Description |
 | --- | --- |
 | `range.computed_at` | When MeshMapper last calculated it, Unix seconds. |
-| `range.disc.n` | How many discovery pings the numbers are built from. |
-| `range.disc.newest` | When the newest of those pings was sent, Unix seconds. |
-| `range.disc.p50_km` | Half of the pings came from within this distance, in km. |
-| `range.disc.p80_km` | 80% of the pings came from within this distance. A good figure for "hears mobiles out to about here". |
-| `range.disc.p95_km` | 95% of the pings came from within this distance. |
-| `range.disc.max_km` | The farthest ping. One lucky ping from a hilltop can set this, so prefer `p80_km` or `p95_km`. |
-| `range.disc.by_snr` | The same pings split by how well the repeater heard the wardriver: `strong` (SNR 5 dB and up), `medium` (0 to below 5 dB) and `weak` (below 0 dB). Each has its own `n`, `p50_km` and `p80_km`. A band with fewer than 10 pings is left out, and `by_snr` is absent when no band has 10. |
+| `range.disc.n`, `range.first_hop.n` | How many pings the block's numbers are built from. |
+| `range.disc.newest`, `range.first_hop.newest` | When the newest of those pings was sent, Unix seconds. |
+| `p50_km` | Half of the pings came from within this distance, in km. |
+| `p80_km` | 80% of the pings came from within this distance. A good figure for "hears mobiles out to about here". |
+| `p95_km` | 95% of the pings came from within this distance. |
+| `max_km` | The farthest ping. One lucky ping from a hilltop can set this, so prefer `p80_km` or `p95_km`. |
+| `range.disc.by_snr` | The discovery pings split by how well the repeater heard the wardriver: `strong` (SNR 5 dB and up), `medium` (0 to below 5 dB) and `weak` (below 0 dB). Each has its own `n`, `p50_km` and `p80_km`. A band with fewer than 10 pings is left out, and `by_snr` is absent when no band has 10. `first_hop` has no `by_snr`. |
 
-Distances are in km to one decimal. Every figure is a distance that was actually measured, not an average.
+Both blocks carry the same six figures: `n`, `newest`, `p50_km`, `p80_km`, `p95_km` and `max_km`. Distances are in km to one decimal. Every figure is a distance that was actually measured, not an average.
 
-What goes into the numbers: every discovery ping the region still holds, from any wardriver, with or without a roof antenna, at any transmit power. So this is closer to "a car with a good antenna" than to a handheld. The distance uses where the repeater was when the ping was sent, so moving a repeater does not rewrite its history. In a group, pings from all member regions count together.
+What goes into the numbers: every ping the region still holds, from any wardriver, with or without a roof antenna, at any transmit power. So this is closer to "a car with a good antenna" than to a handheld. In a group, pings from all member regions count together.
 
 Left out: sessions flagged as a flight, pings sent from more than 150 m above the ground, pings with no position, and anything over 250 km.
+
+`first_hop` is stricter about which repeater a ping belongs to. A path only names a repeater by the start of its key, so a ping counts only when exactly one repeater in the region (or group) starts with that ID and it still sits where it was when the ping was sent. Two repeaters sharing an ID, or a repeater that has been moved since, add nothing to `first_hop`. `disc` does not have this limit, because a discovery ping names the repeater by its full key.
 
 ### Radio presets
 
