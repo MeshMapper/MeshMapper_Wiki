@@ -2776,6 +2776,12 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition info">
+<p class="admonition-title">Coming in the next app and server release</p>
+<p><code>last_heard</code> keeps the last advert time, including adverts heard by wardrivers. Use <code>last_activity</code> for the later of the advert and discovery times. Fall back to <code>last_heard</code> on older servers.</p>
+<p><code>last_discovery</code> gives the latest successful discovery reply matched by full key, in Unix seconds. It is empty or absent until a new reply arrives. Existing records won't be backfilled.</p>
+<p><code>discovered_via</code> records the original source. The values are <code>wardriver</code> for a mobile report and <code>share</code> for a companion share. An empty or missing value defaults to observer.</p>
+</div>
 <h3 id="status">Status<a class="headerlink" href="#status" title="Permanent link">¶</a></h3>
 <table>
 <thead>
@@ -2791,7 +2797,7 @@
 </tr>
 <tr>
 <td><code>stale_repeater_hours</code></td>
-<td>The region's own window for "stale": a repeater whose <code>last_heard</code> is older than this many hours is shown as stale on the map.</td>
+<td>The region's own window for "stale": a repeater whose latest activity is older than this many hours is shown as stale on the map.</td>
 </tr>
 <tr>
 <td><code>single_observer_mode</code></td>

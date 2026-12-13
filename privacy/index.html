@@ -2643,6 +2643,10 @@
 </ul>
 <p>This data is essential to the core function of MeshMapper: building community-driven RF coverage maps.</p>
 <p>MeshMapper also records publicly broadcast mesh adverts (node name, public key, and time last heard) received by observers, including from people who do not use MeshMapper.</p>
+<div class="admonition info">
+<p class="admonition-title">Coming in the next app and server release</p>
+<p>During automatic wardriving, the app will upload <a href="../app_how_it_works/#repeater-adverts">signed repeater adverts</a> by default, including reports saved offline. Each report includes your phone's coordinates for regional routing and the radio preset at reception. MeshMapper will count distinct wardrivers privately without publishing their names or GPS positions with these reports.</p>
+</div>
 <p>Note that by default the wardriving app does <strong>not</strong> broadcast your GPS coordinates over the mesh radio channel — pings carry a short anonymous token on the air, and your coordinates are transmitted only to our servers over the internet. An opt-in setting ("Broadcast My Coordinates") is available for users who want their position visible on the air.</p>
 <h3 id="technical-data">Technical Data<a class="headerlink" href="#technical-data" title="Permanent link">¶</a></h3>
 <p>We may collect standard technical information such as:</p>

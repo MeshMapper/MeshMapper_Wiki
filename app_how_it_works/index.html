@@ -1124,6 +1124,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#repeater-adverts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeater adverts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-discovery-pings-work" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2701,6 +2712,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#repeater-adverts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeater adverts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-discovery-pings-work" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3028,6 +3050,14 @@
 </ul>
 <p>After flushing, if you hear the same repeater again, a new batch starts at your new location.</p>
 <p><strong>On disconnect or stopping auto-ping</strong>, all active batches are flushed immediately, so no data is lost.</p>
+<hr>
+<h2 id="repeater-adverts">Repeater adverts<a class="headerlink" href="#repeater-adverts" title="Permanent link">¶</a></h2>
+<div class="admonition info">
+<p class="admonition-title">Coming in the next app and server release</p>
+<p>Your radio can hear a repeater announce itself even where no fixed observer hears it. In any automatic wardriving mode, the app will collect these announcements by default, including while offline.</p>
+</div>
+<p>The app will send MeshMapper the original signed packet, your phone's location and the radio preset in use when you heard it. MeshMapper will use your location to route the report to the right region. The repeater's own advert supplies its name and any position it broadcasts. MeshMapper will check the signature and accept only repeater adverts, excluding room servers, companions and shared contacts. These reports won't go to custom API endpoints.</p>
+<p>An advert can travel through several repeaters to reach you. Recording it won't add a coverage point, prove a two-way link, create a neighbour link, earn leaderboard credit or count your radio as an observer. The usual RX coverage rules will still apply separately.</p>
 <hr>
 <h2 id="how-discovery-pings-work">How Discovery Pings Work<a class="headerlink" href="#how-discovery-pings-work" title="Permanent link">¶</a></h2>
 <p>Discovery pings use a fundamentally different mechanism than TX channel messages. Instead of flooding the mesh, discovery sends a <strong>direct control data request</strong> (zero-hop) to nearby repeaters. Note: Only repeaters and room servers with firmware 1.10.0 or newer support and will respond to discovery pings.</p>

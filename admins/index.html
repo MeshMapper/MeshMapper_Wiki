@@ -3593,6 +3593,10 @@
 <p>Your region's repeater list.</p>
 <p>If an unknown repeater shows up, first check whether an observer has heard an advert from it with a valid name. A repeater heard only through wardriving discovery is a <strong>Ghost</strong>: it has no name or fixed location. You can add or correct its record here. Don't give a guessed location to a device that moves.</p>
 <p>On a group map, a repeater can come from any member region. Check the Region column before editing it. When a repeater moves, its next advert updates its position unless <strong>Lock GPS Coordinates</strong> is on. Old pings don't move with it.</p>
+<div class="admonition info">
+<p class="admonition-title">Coming in the next app and server release</p>
+<p>A <a href="../app_how_it_works/#repeater-adverts">signed repeater advert heard by a wardriver</a> will be able to add or update a repeater. <strong>Discovered via</strong> will keep the original source even when a different source hears it later. MeshMapper will count distinct wardrivers separately from observers, without a new badge or public wardriver names or locations.</p>
+</div>
 <h4 id="statuses">Statuses<a class="headerlink" href="#statuses" title="Permanent link">¶</a></h4>
 <ul>
 <li><strong>Active:</strong> Shown on the map and leaderboards, and linked to coverage pings.</li>
@@ -3777,13 +3781,18 @@
 </ul>
 <h4 id="repeater-lifecycle-cleanup">Repeater Lifecycle &amp; Cleanup<a class="headerlink" href="#repeater-lifecycle-cleanup" title="Permanent link">¶</a></h4>
 <p>These settings decide when a quiet repeater is flagged, hidden and (only if you turn it on) deleted. Cleanup runs once a night, so changes take effect at the next run.</p>
+<div class="admonition info">
+<p class="admonition-title">Coming in the next app and server release</p>
+<p><strong>Last Heard</strong> will use the later of <strong>Last Advert</strong> and <strong>Last Discovery</strong> for stale status and cleanup. An advert can reach MeshMapper through an observer or a wardriver. Only new, verified, successful discovery replies with the repeater's full public key will update <strong>Last Discovery</strong>.</p>
+<p>For example, if the last advert arrived Monday and the repeater answered discovery Thursday, the timers will run from Thursday. Older discovery records won't be backfilled.</p>
+</div>
 <div class="admonition warning">
-<p class="admonition-title">\"Heard\" means an advert, not a wardrive</p>
+<p class="admonition-title">Until release, only observer adverts reset these timers</p>
 <p>These timers only reset when the repeater sends an <strong>advert that reaches MeshMapper through an MQTT observer</strong>.</p>
 <p>Wardriving past a repeater records pings as normal, but does <strong>not</strong> reset its clock. A repeater that works fine but has no observer in range will still age off the map.</p>
 <p>Ghosts are the exception: they run on wardrive discovery. See <a href="#ghost-retention-days">Ghost Retention</a>.</p>
 </div>
-<p>With the default settings, this is what happens to a repeater that stops adverting on <strong>day 0</strong>:</p>
+<p>The rules below describe the current release. With the default settings, this is what happens to a repeater that stops adverting on <strong>day 0</strong>:</p>
 <table>
 <thead>
 <tr>

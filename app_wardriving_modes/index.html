@@ -2569,6 +2569,10 @@
 <h1 id="wardriving-modes">Wardriving Modes<a class="headerlink" href="#wardriving-modes" title="Permanent link">¶</a></h1>
 <p>MeshMapper offers four automated wardriving modes plus manual pinging. Each mode serves a different purpose, and choosing the right one depends on your goals and environment.</p>
 <p>While a mode runs, its button turns green with an <strong>Active</strong> label underneath, and the button text counts down what happens next: <strong>Next ping Ns</strong>, <strong>Next disc Ns</strong>, <strong>Listening Ns</strong>, <strong>Deferred Ns</strong>, <strong>Skipped Ns</strong> or <strong>Stopping Ns</strong>. A small <strong>Scopes</strong> badge appears on the running Passive or Hybrid button while <a href="../app_settings_reference/#scope-discovery">Scope Discovery</a> is asking repeaters for their scopes.</p>
+<div class="admonition info">
+<p class="admonition-title">Coming in the next app and server release</p>
+<p><a href="../app_how_it_works/#repeater-adverts">Repeater advert uploads</a> will be on by default in Hybrid, Passive, Active and Trace modes. If you're offline, the app will save them for later upload. Listening for adverts uses no extra radio transmissions.</p>
+</div>
 <hr>
 <h2 id="manual-ping">Manual Ping<a class="headerlink" href="#manual-ping" title="Permanent link">¶</a></h2>
 <p>The simplest way to wardrive. Tap the <strong>Send Ping</strong> button on the Map tab to send a single channel message to #wardriving.</p>
@@ -2621,7 +2625,7 @@
 <p><strong>When to use:</strong> Map repeater locations without flooding the mesh. Also available when your zone is at TX capacity (see <a href="#tx-capacity-limits">TX Capacity Limits</a>).</p>
 <div class="admonition warning">
 <p class="admonition-title">Firmware requirement</p>
-<p>Discovery requests require repeater firmware <strong>1.10 or newer</strong>. Repeaters on older firmware will not respond, so Passive Mode (and the discovery half of Hybrid Mode) will not detect them.</p>
+<p>Discovery requests require repeater firmware <strong>1.10 or newer</strong>. Repeaters on older firmware will not respond to discovery requests in Passive or Hybrid Mode.</p>
 </div>
 <hr>
 <h2 id="active-mode">Active Mode<a class="headerlink" href="#active-mode" title="Permanent link">¶</a></h2>
@@ -2744,7 +2748,7 @@
 </ul>
 <hr>
 <h2 id="data-flow">Data Flow<a class="headerlink" href="#data-flow" title="Permanent link">¶</a></h2>
-<p>Regardless of mode, all data follows the same pipeline:</p>
+<p>Pings follow the same steps in every mode:</p>
 <ol>
 <li><strong>Ping event</strong> (TX, RX, DISC, or Trace)</li>
 <li><strong>Logged in app</strong> (Log tab, and the noise floor graph in the History tab)</li>
