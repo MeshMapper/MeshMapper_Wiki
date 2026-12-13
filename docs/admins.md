@@ -46,6 +46,9 @@ If an unknown repeater shows up, first check whether an observer has heard an ad
 
 On a group map, a repeater can come from any member region. Check the Region column before editing it. When a repeater moves, its next advert updates its position unless **Lock GPS Coordinates** is on. Old pings don't move with it.
 
+!!! info "Coming in the next app and server release"
+    A [signed repeater advert heard by a wardriver](app_how_it_works.md#repeater-adverts) will be able to add or update a repeater. **Discovered via** will keep the original source even when a different source hears it later. MeshMapper will count distinct wardrivers separately from observers, without a new badge or public wardriver names or locations.
+
 #### Statuses
 
   - **Active:** Shown on the map and leaderboards, and linked to coverage pings.
@@ -248,14 +251,19 @@ The **Settings** tab is split into blocks: **Public Display**, **Repeaters, Neig
 
 These settings decide when a quiet repeater is flagged, hidden and (only if you turn it on) deleted. Cleanup runs once a night, so changes take effect at the next run.
 
-!!! warning "\"Heard\" means an advert, not a wardrive"
+!!! info "Coming in the next app and server release"
+    **Last Heard** will use the later of **Last Advert** and **Last Discovery** for stale status and cleanup. An advert can reach MeshMapper through an observer or a wardriver. Only new, verified, successful discovery replies with the repeater's full public key will update **Last Discovery**.
+
+    For example, if the last advert arrived Monday and the repeater answered discovery Thursday, the timers will run from Thursday. Older discovery records won't be backfilled.
+
+!!! warning "Until release, only observer adverts reset these timers"
     These timers only reset when the repeater sends an **advert that reaches MeshMapper through an MQTT observer**.
 
     Wardriving past a repeater records pings as normal, but does **not** reset its clock. A repeater that works fine but has no observer in range will still age off the map.
 
     Ghosts are the exception: they run on wardrive discovery. See [Ghost Retention](#ghost-retention-days).
 
-With the default settings, this is what happens to a repeater that stops adverting on **day 0**:
+The rules below describe the current release. With the default settings, this is what happens to a repeater that stops adverting on **day 0**:
 
 | Elapsed | What happens | Setting |
 | --- | --- | --- |

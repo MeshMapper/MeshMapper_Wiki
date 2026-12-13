@@ -106,12 +106,19 @@ A JSON array, one object per repeater, sorted by `id`.
 | `created_at` | When MeshMapper first registered it, Unix seconds. |
 | `last_heard` | When MeshMapper last heard its advert, Unix seconds. |
 
+!!! info "Coming in the next app and server release"
+    `last_heard` keeps the last advert time, including adverts heard by wardrivers. Use `last_activity` for the later of the advert and discovery times. Fall back to `last_heard` on older servers.
+
+    `last_discovery` gives the latest successful discovery reply matched by full key, in Unix seconds. It is empty or absent until a new reply arrives. Existing records won't be backfilled.
+
+    `discovered_via` records the original source. The values are `wardriver` for a mobile report and `share` for a companion share. An empty or missing value defaults to observer.
+
 ### Status
 
 | Field | Description |
 | --- | --- |
 | `enabled` | `1` Active, `2` Ambiguous (it shares an ID with another nearby repeater, so pings through it can't be attributed and the map leaves them out; see [Duplicate Repeater IDs](duplicaterepeaterid.md)), `3` Inactive, `0` Disabled by an admin. |
-| `stale_repeater_hours` | The region's own window for "stale": a repeater whose `last_heard` is older than this many hours is shown as stale on the map. |
+| `stale_repeater_hours` | The region's own window for "stale": a repeater whose latest activity is older than this many hours is shown as stale on the map. |
 | `single_observer_mode` | `1` when the region runs with a single observer, in which case the map never marks a repeater stale. |
 | `time_offset` | The repeater's clock error in seconds when its last advert was heard: positive is behind, negative is ahead. `null` when unknown. |
 | `is_observer` | `1` when this repeater is also an MQTT observer feeding MeshMapper. |

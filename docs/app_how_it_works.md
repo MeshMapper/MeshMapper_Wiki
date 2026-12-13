@@ -91,6 +91,17 @@ After flushing, if you hear the same repeater again, a new batch starts at your 
 
 ---
 
+## Repeater adverts
+
+!!! info "Coming in the next app and server release"
+    Your radio can hear a repeater announce itself even where no fixed observer hears it. In any automatic wardriving mode, the app will collect these announcements by default, including while offline.
+
+The app will send MeshMapper the original signed packet, your phone's location and the radio preset in use when you heard it. MeshMapper will use your location to route the report to the right region. The repeater's own advert supplies its name and any position it broadcasts. MeshMapper will check the signature and accept only repeater adverts, excluding room servers, companions and shared contacts. These reports won't go to custom API endpoints.
+
+An advert can travel through several repeaters to reach you. Recording it won't add a coverage point, prove a two-way link, create a neighbour link, earn leaderboard credit or count your radio as an observer. The usual RX coverage rules will still apply separately.
+
+---
+
 ## How Discovery Pings Work
 
 Discovery pings use a fundamentally different mechanism than TX channel messages. Instead of flooding the mesh, discovery sends a **direct control data request** (zero-hop) to nearby repeaters. Note: Only repeaters and room servers with firmware 1.10.0 or newer support and will respond to discovery pings.

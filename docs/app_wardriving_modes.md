@@ -4,6 +4,9 @@ MeshMapper offers four automated wardriving modes plus manual pinging. Each mode
 
 While a mode runs, its button turns green with an **Active** label underneath, and the button text counts down what happens next: **Next ping Ns**, **Next disc Ns**, **Listening Ns**, **Deferred Ns**, **Skipped Ns** or **Stopping Ns**. A small **Scopes** badge appears on the running Passive or Hybrid button while [Scope Discovery](app_settings_reference.md#scope-discovery) is asking repeaters for their scopes.
 
+!!! info "Coming in the next app and server release"
+    [Repeater advert uploads](app_how_it_works.md#repeater-adverts) will be on by default in Hybrid, Passive, Active and Trace modes. If you're offline, the app will save them for later upload. Listening for adverts uses no extra radio transmissions.
+
 ---
 
 ## Manual Ping
@@ -75,7 +78,7 @@ No channel messages (no mesh flooding at all). Sends **discovery requests** ever
 **When to use:** Map repeater locations without flooding the mesh. Also available when your zone is at TX capacity (see [TX Capacity Limits](#tx-capacity-limits)).
 
 !!! warning "Firmware requirement"
-    Discovery requests require repeater firmware **1.10 or newer**. Repeaters on older firmware will not respond, so Passive Mode (and the discovery half of Hybrid Mode) will not detect them.
+    Discovery requests require repeater firmware **1.10 or newer**. Repeaters on older firmware will not respond to discovery requests in Passive or Hybrid Mode.
 
 ---
 
@@ -194,7 +197,7 @@ Regional admins set a **maximum number of active TX wardrivers** (slots) for eac
 
 ## Data Flow
 
-Regardless of mode, all data follows the same pipeline:
+Pings follow the same steps in every mode:
 
 1. **Ping event** (TX, RX, DISC, or Trace)
 2. **Logged in app** (Log tab, and the noise floor graph in the History tab)
