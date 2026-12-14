@@ -9,6 +9,9 @@ GET https://yow.meshmapper.net/get_repeaters.php
 - On a **region** site: that region's own repeaters.
 - On a **group** site (e.g. `pnw.meshmapper.net`), or on any member of a group: every member region's repeaters, combined. A repeater held by several members appears once.
 
+!!! important "Update integrations before the next server release"
+    Read `advert_bytes` for each repeater's advertised ID width. The next release removes the per-repeater `hop_bytes` alias. Older servers may return both fields. The app’s `/auth` response still uses `hop_bytes` for the region’s path width.
+
 ## Authentication
 
 Send your **integration key** (formerly a Coverage key) in the `X-API-Key` header. An integration key only returns repeaters from the regions it is assigned to. See [API keys and access](api-keys.md) for generation, group permissions and the rollout.
@@ -42,7 +45,6 @@ A JSON array, one object per repeater, sorted by `id`.
     "enabled": 1,
     "iata": "YOW",
     "advert_bytes": 2,
-    "hop_bytes": 2,
     "multibyte_capable": 1,
     "time_offset": 3,
     "power": "1W",
@@ -145,7 +147,6 @@ Text fields are stored exactly as typed. Escape them before you put them in a we
 | Field | Description |
 | --- | --- |
 | `advert_bytes` | How many bytes of its key the repeater uses for path hops, from its own adverts: `1`, `2` or `3`. |
-| `hop_bytes` | Old name for `advert_bytes`, kept for older readers. Use `advert_bytes`. |
 | `multibyte_capable` | `1` once MeshMapper has seen this repeater forward 2-byte or wider paths. See [Multibyte](multibyte.md). |
 | `backbone` | `1` when the region's [Backbone](backbone.md) view counts this repeater as part of the backbone. Absent until the region has been scored. |
 | `backbone_share` | Its share of the region's routed traffic, `0` to `1`. Absent until the region has been scored. |
