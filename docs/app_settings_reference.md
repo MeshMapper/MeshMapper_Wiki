@@ -234,6 +234,8 @@ While scope discovery is on, the app also refreshes its repeater list when Passi
 
 A "CARpeater" is a repeater mounted in your vehicle or carried with you. Without filtering, every ping would show it as "heard" with an extremely strong signal and the coverage map would fill with false data. Three layers deal with this: your own CARpeater's key, the region's shared list, and the RSSI failsafe.
 
+**Travelling with another companion?** With repeat mode off, the other radio doesn't need filtering. With repeat mode on, it can relay packets and create false coverage just like a CARpeater. For a passenger's radio, ask them to turn off repeat mode for the drive. If you use your own second companion as a repeater, add its public key to the CARpeater Filter below.
+
 #### CARpeater Filter
 
 Strips your own CARpeater from results. Switching it on for the first time opens the **My CARpeater** dialog, and a **My CARpeater** row stays under the switch while it is on.
