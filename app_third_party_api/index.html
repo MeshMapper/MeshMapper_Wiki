@@ -2701,6 +2701,7 @@
 
 
 <h1 id="custom-api-endpoint-third-party-developer-guide">Custom API Endpoint - Third-Party Developer Guide<a class="headerlink" href="#custom-api-endpoint-third-party-developer-guide" title="Permanent link">¶</a></h1>
+<p><strong>Upcoming app change.</strong> Read <code>power_dbm</code> when present. Older versions send only <code>power</code>. Both fields describe reported output, which may differ from the firmware setting. Neither field is included on DEFER or SCOPES.</p>
 <p>When a user enables Custom API Endpoint in MeshMapper settings, the app forwards successful ping uploads to your endpoint. This includes offline sessions uploaded later, in batches of up to 50 rows.</p>
 <p>Raw repeater adverts (<code>ADVERT</code>) stay between the app and MeshMapper. The app excludes them from live and offline forwarding. An advert-only upload sends no request to your endpoint.</p>
 <h2 id="request-format">Request Format<a class="headerlink" href="#request-format" title="Permanent link">¶</a></h2>
@@ -2799,6 +2800,11 @@
 <td>The radio configuration the item was recorded under, as <code>freqMHz,bwKHz,SF,CR</code> (e.g. <code>"910.525,62.5,7,5"</code>). Absent when the radio did not report its parameters. Present on every type, <code>DEFER</code> included.</td>
 </tr>
 <tr>
+<td><code>power_dbm</code></td>
+<td><code>integer</code></td>
+<td>Optional nominal output in dBm for TX, RX, DISC and TRACE. Takes precedence over watts.</td>
+</tr>
+<tr>
 <td><code>power</code></td>
 <td><code>string\|null</code></td>
 <td>Radio TX power in watts with a <code>w</code> suffix and variable decimal precision (e.g., <code>"0.16w"</code>, <code>"1.0w"</code>, <code>"2.0w"</code>). Older apps report the ≤22 dBm category as <code>"0.3w"</code>. Null if unavailable.</td>
@@ -2858,6 +2864,7 @@
   "heard_repeats": "4E(12.25),77(8.50)",
   "timestamp": 1768762843,
   "external_antenna": false,
+  "power_dbm": 22,
   "power": "0.16w",
   "ping_counter": 42,
   "wire_tag": "MM:Ab3dEf9hIj",
@@ -2878,6 +2885,7 @@
   "heard_repeats": "None",
   "timestamp": 1768762873,
   "external_antenna": false,
+  "power_dbm": 22,
   "power": "0.16w",
   "ping_counter": 43,
   "wire_tag": "MM:Kl2mNo4pQr",
@@ -2912,6 +2920,7 @@
   "heard_repeats": "4E(12.00)",
   "timestamp": 1768762900,
   "external_antenna": false,
+  "power_dbm": 22,
   "power": "0.16w",
   "contact": "D873B1F2",
   "iata": "YOW"
@@ -2975,6 +2984,7 @@
   "public_key": "A3B2C1D4E5F6A7B8C9D0E1F2A3B4C5D6E7F8A9B0C1D2E3F4A5B6C7D8E9F0A1B2",
   "timestamp": 1768762950,
   "external_antenna": true,
+  "power_dbm": 30,
   "power": "1.0w",
   "contact": "D873B1F2",
   "iata": "YOW"
@@ -2989,6 +2999,7 @@
   "repeater_id": "None",
   "timestamp": 1768762980,
   "external_antenna": true,
+  "power_dbm": 30,
   "power": "1.0w",
   "contact": "D873B1F2",
   "iata": "YOW"
@@ -3040,6 +3051,7 @@
   "remote_snr": 8.25,
   "timestamp": 1768763010,
   "external_antenna": false,
+  "power_dbm": 22,
   "power": "0.16w",
   "contact": "D873B1F2",
   "iata": "YOW"
@@ -3131,6 +3143,7 @@
       "heard_repeats": "4E(12.25),77(8.50)",
       "timestamp": 1768762843,
       "external_antenna": false,
+      "power_dbm": 22,
       "power": "0.16w",
       "ping_counter": 42,
       "wire_tag": "MM:Ab3dEf9hIj",
@@ -3145,6 +3158,7 @@
       "heard_repeats": "4E(12.00)",
       "timestamp": 1768762900,
       "external_antenna": false,
+      "power_dbm": 22,
       "power": "0.16w",
       "contact": "D873B1F2",
       "iata": "YOW"
@@ -3173,6 +3187,7 @@
       "heard_repeats": "77(9.75)",
       "timestamp": 1768762941,
       "external_antenna": false,
+      "power_dbm": 22,
       "power": "0.16w",
       "contact": "D873B1F2",
       "iata": "YOW"
