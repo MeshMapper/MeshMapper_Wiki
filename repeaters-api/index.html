@@ -2652,6 +2652,10 @@
 <li>On a <strong>region</strong> site: that region's own repeaters.</li>
 <li>On a <strong>group</strong> site (e.g. <code>pnw.meshmapper.net</code>), or on any member of a group: every member region's repeaters, combined. A repeater held by several members appears once.</li>
 </ul>
+<div class="admonition important">
+<p class="admonition-title">Update integrations before the next server release</p>
+<p>Read <code>advert_bytes</code> for each repeater's advertised ID width. The next release removes the per-repeater <code>hop_bytes</code> alias. Older servers may return both fields. The app’s <code>/auth</code> response still uses <code>hop_bytes</code> for the region’s path width.</p>
+</div>
 <h2 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">¶</a></h2>
 <p>Send your <strong>integration key</strong> (formerly a Coverage key) in the <code>X-API-Key</code> header. An integration key only returns repeaters from the regions it is assigned to. See <a href="../api-keys/">API keys and access</a> for generation, group permissions and the rollout.</p>
 <p>Send your key in the <code>X-API-Key</code> header; keyless calls from scripts are flagged as automated traffic (refused once meshmapper.net enforces).</p>
@@ -2686,7 +2690,6 @@
     "enabled": 1,
     "iata": "YOW",
     "advert_bytes": 2,
-    "hop_bytes": 2,
     "multibyte_capable": 1,
     "time_offset": 3,
     "power": "1W",
@@ -2870,10 +2873,6 @@
 <tr>
 <td><code>advert_bytes</code></td>
 <td>How many bytes of its key the repeater uses for path hops, from its own adverts: <code>1</code>, <code>2</code> or <code>3</code>.</td>
-</tr>
-<tr>
-<td><code>hop_bytes</code></td>
-<td>Old name for <code>advert_bytes</code>, kept for older readers. Use <code>advert_bytes</code>.</td>
 </tr>
 <tr>
 <td><code>multibyte_capable</code></td>
