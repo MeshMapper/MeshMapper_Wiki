@@ -308,7 +308,7 @@ Shown at the top of the tab (except while connecting or reconnecting):
 - **Device card**:
   - **Companion name**: The name of your connected MeshCore device
   - **Detail chips**: Hardware model, firmware version, and platform (when known)
-  - **Power Level**: The TX power your device is reporting. Tap to open the power level selector (locked during auto-ping). If your device model was auto-detected, a banner shows the detected model and wattage. Options: ≤22 dBm (≤0.16 W), 28 dBm (0.63 W), 30 dBm (1 W), 33 dBm (2 W). Older versions show 0.3 W for the ≤22 dBm option. A checkmark shows the recommended value for your device. If you override the auto-detected power, a confirmation dialog appears. "Reset to Auto" restores auto-detection. This only affects what is reported to the API, it does not change your radio's actual output.
+  - **Power Level** shows your companion’s reported output. The upcoming selector uses 14, 17, 20, 22, 28, 30 and 33 dBm. Older versions group low-power devices under ≤22 dBm or 0.3 W. Tap to override the detected value while auto-ping is off. Choose **Reset to Auto** to use the model recommendation again. This setting only changes reports. The radio keeps its firmware settings.
   - **Radio**: Your radio's frequency, bandwidth, spreading factor, and coding rate
   - **Public Key**: Your device's unique public key, used for authentication with the MeshMapper API. Tap to copy to clipboard.
   - **Registered via**: How MeshMapper verified your device: **Mesh** (most trusted, your signed advert was heard over the mesh), **API** (trusted, registered with a signed advert through the MeshMapper API), or **Manual** (basic, added by an administrator). Tap it to open the **Registration Methods** explanation. Hidden in Offline Mode.

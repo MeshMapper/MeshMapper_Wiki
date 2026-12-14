@@ -219,7 +219,7 @@ Single-region and group keys accept `f_*` query parameters that narrow which pin
 | `f_days` | `30` | Only pings from the last N days. 1 to 5 digits, at least 1. |
 | `f_dstart` | `1756684800000` | Only pings at or after this time, as a Unix timestamp in **milliseconds**. |
 | `f_dend` | `1757289600000` | Only pings at or before this time, milliseconds. |
-| `f_power` | `20` | Use `0.16` for the ≤22 dBm reporting category. It includes older `0.3w` reports. The legacy filter `0.3` selects the same category. Other values use substring matching. Letters, digits, dots, spaces and hyphens, up to 40 characters. |
+| `f_power` | `22dbm` | Upcoming dBm filters accept values such as `20dbm`, `22dbm` and `28dbm`. The 22 dBm filter includes the historical ≤22 dBm category. Existing maps accept `0.16` or `0.3` for that category. |
 | `f_extant` | `1` | Only pings reported with an external antenna. `f_extant=0` is the same as not sending it. |
 
 `f_freq`, `f_bw`, `f_sf` and `f_cr` can be given in any combination. Each one matches its own slot of the stored configuration exactly, so `f_freq=910.525&f_bw=62.5&f_sf=7` matches every coding rate on that channel:
