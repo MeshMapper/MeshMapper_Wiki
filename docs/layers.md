@@ -206,7 +206,7 @@ Click **Filter** in the navigation bar to open **Filter Map Data**. Filters appl
     - **Show data from**: All time, Last 30 days, Last 90 days or Last year.
     - **From date / To date**: a custom date range.
   - **Signal**
-    - **Transmit power**: Any power, 0.3 W, 0.6 W or 1.0 W.
+    - **Transmit power**: Any power, ≤22 dBm (≤0.16 W), 0.6 W or 1.0 W. The ≤22 dBm filter includes older reports labelled 0.3 W. On maps still showing the older labels, select 0.3 W.
     - **Min / Max signal**: signal-to-noise ratio (dB).
   - **Location**
     - **Min / Max distance**: distance between the ping and the repeater (in your units).
