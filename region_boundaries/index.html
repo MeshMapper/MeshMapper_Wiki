@@ -1445,6 +1445,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#if-a-boundary-overlaps-another-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If a boundary overlaps another region
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#load-boundary-recommended" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2391,6 +2402,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#if-a-boundary-overlaps-another-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If a boundary overlaps another region
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#load-boundary-recommended" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2478,6 +2500,15 @@
 <h2 id="opening-the-editor">Opening the Editor<a class="headerlink" href="#opening-the-editor" title="Permanent link">¶</a></h2>
 <p>Open your region's admin panel, go to <strong>Settings</strong>, and expand <strong>Region Boundary</strong> (the last section). Click <strong>Save All Settings</strong> when you're done. You can't save while a boundary edit is still open; click <strong>Done</strong> on the map first.</p>
 <p>Before a big change, click <strong>Export GeoJSON</strong> to download the current boundary. The history records that the boundary changed, but it doesn't keep a copy of the old shape. If you lose a boundary, ask a global administrator for help.</p>
+<h2 id="if-a-boundary-overlaps-another-region">If a boundary overlaps another region<a class="headerlink" href="#if-a-boundary-overlaps-another-region" title="Permanent link">¶</a></h2>
+<p>When you click <strong>Save All Settings</strong>, MeshMapper checks the outline against neighbouring regions. This applies whether you used <strong>Load Boundary</strong>, <strong>Draw Boundary</strong> or <strong>Import GeoJSON</strong>.</p>
+<p>The panel refuses a new overlap that covers more than <strong>10% of either region</strong>. For example, a strip that covers 3% of your region but 15% of your neighbour's is over the limit. If the overlap already exceeds the limit, you can keep the shared area the same or shrink it.</p>
+<p>If the save is refused, look for the region named in the message. Pull your outline back to the agreed border, click <strong>Done</strong> and save again. If the check times out or is unavailable, try saving again later. If MeshMapper can't measure a neighbouring boundary, ask the MeshMapper team for help.</p>
+<div class="admonition tip">
+<p class="admonition-title">Keeping your drawing</p>
+<p>If you see <strong>Discard drawing</strong>, the editor has reopened your unsaved outline. You can adjust it or click <strong>Discard drawing</strong> to reload the saved boundary. Review any other settings you changed before saving again.</p>
+</div>
+<p>If the two maps disagree about where the border belongs, see <a href="../faq/#administration">how to agree on a shared border</a>.</p>
 <h2 id="load-boundary-recommended">Load Boundary (Recommended)<a class="headerlink" href="#load-boundary-recommended" title="Permanent link">¶</a></h2>
 <ol>
 <li>Check the <strong>Country</strong> code (two letters) above the map.</li>

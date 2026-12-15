@@ -3703,12 +3703,14 @@
 <h2 id="alerts">Alerts<a class="headerlink" href="#alerts" title="Permanent link">¶</a></h2>
 <p><strong>Alerts &amp; Warnings</strong> lists things that need a look. If there's nothing, it shows <strong>All clear!</strong></p>
 <ul>
-<li><strong>Repeater Clock Alerts:</strong> Repeaters whose clock is more than 120 seconds off, among those that adverted in the last 7 days. A wrong clock can affect routing. Tick <strong>Only show in-boundary repeaters</strong> to hide the rest.</li>
+<li><strong>Repeater Clock Alerts:</strong> Enabled repeaters whose clock was more than 120 seconds off when they sent an advert in the last 7 days. A wrong clock can affect routing. <strong>Hide repeaters outside the boundary</strong> is ticked by default. Untick it to see those repeaters too.</li>
 <li><strong>Ambiguous Public IDs Detected:</strong> Repeaters that share an ID, listed by <strong>Collision Group</strong>. <strong>MB Capable</strong> tags show which ones can use multi-byte IDs. See <a href="../duplicaterepeaterid/">Duplicate Repeater IDs</a>.</li>
 <li><strong>Pending Repeaters:</strong> Repeaters waiting for approval. Click <strong>Review Pending Repeaters</strong>.</li>
 <li><strong>Suspicious Live Sessions:</strong> Sessions with pings moving faster than any ground vehicle, usually a device on a plane. Each row shows who, session ID, start time, top speed and ping count, with a <strong>🗺️ Map</strong> link. <strong>Delete</strong> the session to remove its pings, or <strong>Dismiss</strong> it if the speed was real (a train, for example). Dismissed sessions are kept in a list and can be brought back with <strong>Restore</strong>.</li>
 <li><strong>Pending Repeater Links:</strong> Pings held because their repeater is too far away. See below.</li>
 </ul>
+<p>A bad clock turns the <strong>Alerts</strong> button red if the repeater is inside your region or has no known location. Repeaters known to be outside never count, even if you show them. If MeshMapper can't check the panel's boundary, all clock alerts count.</p>
+<p>You can <a href="#repeaters-neighbours-scopes">hide clock or ambiguous ID alerts</a> separately on each panel.</p>
 <h3 id="pending-repeater-links">Pending Repeater Links<a class="headerlink" href="#pending-repeater-links" title="Permanent link">¶</a></h3>
 <p>Created by the <a href="#pending-link-distance-km">Pending Link Distance</a> setting: a ping's repeater ID matched exactly one registered repeater, but it's farther away than your set distance.</p>
 <p>The pings <strong>stay on the map</strong>. They're just not linked to a repeater until you decide. Nothing is deleted or hidden.</p>
@@ -3773,6 +3775,7 @@
 <h3 id="repeaters-neighbours-scopes">Repeaters, Neighbours &amp; Scopes<a class="headerlink" href="#repeaters-neighbours-scopes" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Stale Repeater Age</strong>, <strong>Repeater Inactive After (Days)</strong>, <strong>Repeater Retention / Auto-Delete (Days)</strong>, <strong>Ghost Retention (Days)</strong> and <strong>CARpeater Retention (Days)</strong>: see <a href="#repeater-lifecycle-cleanup">Repeater Lifecycle &amp; Cleanup</a>.</li>
+<li><strong>Alerts tab</strong> has two independent boxes, <strong>Hide Repeater Clock Alerts</strong> and <strong>Hide Ambiguous Public IDs</strong>. Tick either to hide that section and stop those alerts turning the <strong>Alerts</strong> button red. Map warnings, duplicate detection, email and webhook settings stay the same.</li>
 <li><strong>Pending Link Distance (km)</strong> and <strong>Stale Ping Cleanup</strong>: see <a href="#coverage-ping-settings">Coverage Ping Settings</a>.</li>
 <li><strong>Neighbour links:</strong> How long a neighbour link stays after it was last seen: <strong>Inferred, days</strong> (default 7), <strong>Reported, days</strong> (30) and <strong>Uploaded, days</strong> (0). <strong>0</strong> means never delete it on age. Links between repeaters farther apart than <strong>Max link distance, km</strong> (default 250) are dropped.</li>
 <li><strong>Scopes to Monitor:</strong> Extra scope names to look for in the traffic MeshMapper hears, one per row, saved in lowercase. Your Wardriving Scope and scopes your repeaters report are included automatically, so most regions can leave this empty.</li>
@@ -4121,6 +4124,7 @@
 <li>Disable Duplicate ID Detection Logic</li>
 <li>Bridged mesh: tag repeater frequencies from direct hearings only</li>
 </ul>
+<p>Under <strong>Group Defaults</strong>, the <strong>Alerts tab</strong> boxes affect only the group panel. Use the boxes on a member's card to change that region's panel. Its admins can also change them in their own <strong>Settings</strong>.</p>
 <p>The group panel also has <strong>Wardriving → Radio Channels</strong> (Slots are totals for the whole group), <strong>Public Display</strong> (with <strong>Group Name</strong>, the name people see for the whole group) and <strong>Group MQTT Brokers</strong>.</p>
 <p><strong>Per region</strong>, in each member region's card on the group panel:</p>
 <ul>
