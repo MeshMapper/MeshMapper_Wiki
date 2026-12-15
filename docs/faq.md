@@ -113,7 +113,12 @@
     For a new region, volunteer in the [onboarding form](onboarding.md#volunteer-as-region-administrator). After approval, you'll receive an invite to set up your admin account. For an existing region, ask its administrator for an invite. If the region has no administrator or that person is unresponsive, ask a Moderator in the MeshMapper Discord for help with access.
 
 ??? question "How do I change my region boundary?"
-    Open your region's admin panel and go to **Settings → Region Boundary**. Use **Load Boundary** for a suitable mapped border, coordinate with neighboring regions, then save your settings. See [Defining a Region's Boundary](region_boundaries.md) for the steps.
+    Open your region's admin panel and go to **Settings → Region Boundary**. Follow [Defining a Region's Boundary](region_boundaries.md) to load, draw or import your outline, then save your settings. If the panel refuses the save for [overlap](region_boundaries.md#if-a-boundary-overlaps-another-region), the message names the neighbouring region you need to check.
+
+??? question "Another region's boundary overlaps mine. What do I do?"
+    [Contact the other region's admins](administratorlist.md) and agree on a shared border. For example, decide which counties each region will cover and use the same county lines on both maps.
+
+    **The region giving up territory saves first.** Once that change is visible, the other admin can extend their boundary to meet it. If you can't reach the other admin or agree on a border, tag a Moderator in the MeshMapper Discord with both region codes. Moderators can edit either region.
 
 ??? question "How do I request a multiregion group?"
     Ask a [Global Administrator](administratorlist.md) to create the group or add your region to one. Each region keeps its own data. See [Multiregion Groups](multiregions.md#requesting-a-multiregion-group).

@@ -13,6 +13,19 @@ Open your region's admin panel, go to **Settings**, and expand **Region Boundary
 
 Before a big change, click **Export GeoJSON** to download the current boundary. The history records that the boundary changed, but it doesn't keep a copy of the old shape. If you lose a boundary, ask a global administrator for help.
 
+## If a boundary overlaps another region
+
+When you click **Save All Settings**, MeshMapper checks the outline against neighbouring regions. This applies whether you used **Load Boundary**, **Draw Boundary** or **Import GeoJSON**.
+
+The panel refuses a new overlap that covers more than **10% of either region**. For example, a strip that covers 3% of your region but 15% of your neighbour's is over the limit. If the overlap already exceeds the limit, you can keep the shared area the same or shrink it.
+
+If the save is refused, look for the region named in the message. Pull your outline back to the agreed border, click **Done** and save again. If the check times out or is unavailable, try saving again later. If MeshMapper can't measure a neighbouring boundary, ask the MeshMapper team for help.
+
+!!! tip "Keeping your drawing"
+    If you see **Discard drawing**, the editor has reopened your unsaved outline. You can adjust it or click **Discard drawing** to reload the saved boundary. Review any other settings you changed before saving again.
+
+If the two maps disagree about where the border belongs, see [how to agree on a shared border](faq.md#administration).
+
 ## Load Boundary (Recommended)
 
   1. Check the **Country** code (two letters) above the map.

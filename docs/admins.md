@@ -166,11 +166,15 @@ The **Tools** tab changes many pings at once. **Use with care.** Every tool has 
 
 **Alerts & Warnings** lists things that need a look. If there's nothing, it shows **All clear!**
 
-  - **Repeater Clock Alerts:** Repeaters whose clock is more than 120 seconds off, among those that adverted in the last 7 days. A wrong clock can affect routing. Tick **Only show in-boundary repeaters** to hide the rest.
+  - **Repeater Clock Alerts:** Enabled repeaters whose clock was more than 120 seconds off when they sent an advert in the last 7 days. A wrong clock can affect routing. **Hide repeaters outside the boundary** is ticked by default. Untick it to see those repeaters too.
   - **Ambiguous Public IDs Detected:** Repeaters that share an ID, listed by **Collision Group**. **MB Capable** tags show which ones can use multi-byte IDs. See [Duplicate Repeater IDs](duplicaterepeaterid.md).
   - **Pending Repeaters:** Repeaters waiting for approval. Click **Review Pending Repeaters**.
   - **Suspicious Live Sessions:** Sessions with pings moving faster than any ground vehicle, usually a device on a plane. Each row shows who, session ID, start time, top speed and ping count, with a **🗺️ Map** link. **Delete** the session to remove its pings, or **Dismiss** it if the speed was real (a train, for example). Dismissed sessions are kept in a list and can be brought back with **Restore**.
   - **Pending Repeater Links:** Pings held because their repeater is too far away. See below.
+
+A bad clock turns the **Alerts** button red if the repeater is inside your region or has no known location. Repeaters known to be outside never count, even if you show them. If MeshMapper can't check the panel's boundary, all clock alerts count.
+
+You can [hide clock or ambiguous ID alerts](#repeaters-neighbours-scopes) separately on each panel.
 
 ### Pending Repeater Links
 
@@ -241,6 +245,7 @@ The **Settings** tab is split into blocks: **Public Display**, **Repeaters, Neig
 ### Repeaters, Neighbours & Scopes
 
   - **Stale Repeater Age**, **Repeater Inactive After (Days)**, **Repeater Retention / Auto-Delete (Days)**, **Ghost Retention (Days)** and **CARpeater Retention (Days)**: see [Repeater Lifecycle & Cleanup](#repeater-lifecycle-cleanup).
+  - **Alerts tab** has two independent boxes, **Hide Repeater Clock Alerts** and **Hide Ambiguous Public IDs**. Tick either to hide that section and stop those alerts turning the **Alerts** button red. Map warnings, duplicate detection, email and webhook settings stay the same.
   - **Pending Link Distance (km)** and **Stale Ping Cleanup**: see [Coverage Ping Settings](#coverage-ping-settings).
   - **Neighbour links:** How long a neighbour link stays after it was last seen: **Inferred, days** (default 7), **Reported, days** (30) and **Uploaded, days** (0). **0** means never delete it on age. Links between repeaters farther apart than **Max link distance, km** (default 250) are dropped.
   - **Scopes to Monitor:** Extra scope names to look for in the traffic MeshMapper hears, one per row, saved in lowercase. Your Wardriving Scope and scopes your repeaters report are included automatically, so most regions can leave this empty.
@@ -551,6 +556,8 @@ A group panel splits settings between the group and its member regions.
   - Disable Detailed Statistics
   - Disable Duplicate ID Detection Logic
   - Bridged mesh: tag repeater frequencies from direct hearings only
+
+Under **Group Defaults**, the **Alerts tab** boxes affect only the group panel. Use the boxes on a member's card to change that region's panel. Its admins can also change them in their own **Settings**.
 
 The group panel also has **Wardriving → Radio Channels** (Slots are totals for the whole group), **Public Display** (with **Group Name**, the name people see for the whole group) and **Group MQTT Brokers**.
 
