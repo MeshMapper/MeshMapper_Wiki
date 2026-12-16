@@ -727,34 +727,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../overrideduplicates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Override Duplicate IDs
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1800,17 +1772,6 @@
     <span class="md-ellipsis">
       
         New Repeaters Enter Pending State
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#disable-duplicate-id-detection-logic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Disable Duplicate ID Detection Logic
       
     </span>
   </a>
@@ -3325,17 +3286,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#disable-duplicate-id-detection-logic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Disable Duplicate ID Detection Logic
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#bridged-mesh-tag-repeater-frequencies-from-direct-hearings-only" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3780,7 +3730,7 @@
 <li><strong>Neighbour links:</strong> How long a neighbour link stays after it was last seen: <strong>Inferred, days</strong> (default 7), <strong>Reported, days</strong> (30) and <strong>Uploaded, days</strong> (0). <strong>0</strong> means never delete it on age. Links between repeaters farther apart than <strong>Max link distance, km</strong> (default 250) are dropped.</li>
 <li><strong>Scopes to Monitor:</strong> Extra scope names to look for in the traffic MeshMapper hears, one per row, saved in lowercase. Your Wardriving Scope and scopes your repeaters report are included automatically, so most regions can leave this empty.</li>
 <li><strong>Mesh Scopes retention:</strong> How long each kind of scope sighting is kept: <strong>Seen forwarding</strong>, <strong>Reported by observers</strong> and <strong>Uploaded from the app</strong>, in days (default 60; <strong>0</strong> means never delete).</li>
-<li><strong>New Repeaters Enter Pending State</strong>, <strong>Disable Duplicate ID Detection Logic</strong> and <strong>Bridged mesh</strong>: see below.</li>
+<li>See <strong>New Repeaters Enter Pending State</strong> and <strong>Bridged mesh</strong> below.</li>
 </ul>
 <h4 id="repeater-lifecycle-cleanup">Repeater Lifecycle &amp; Cleanup<a class="headerlink" href="#repeater-lifecycle-cleanup" title="Permanent link">¶</a></h4>
 <p>These settings decide when a quiet repeater is flagged, hidden and (only if you turn it on) deleted. Cleanup runs once a night, so changes take effect at the next run.</p>
@@ -3901,12 +3851,6 @@
 <p class="admonition-title">Pending repeaters don't collect coverage</p>
 <p>Pings aren't linked to a repeater while it's Pending, and approving it later doesn't fill them in. Use <strong>Reassociate Repeater</strong> in the Tools tab if you need them linked.</p>
 </div>
-<h4 id="disable-duplicate-id-detection-logic">Disable Duplicate ID Detection Logic<a class="headerlink" href="#disable-duplicate-id-detection-logic" title="Permanent link">¶</a></h4>
-<p>Turns off MeshMapper's duplicate ID handling. Colliding repeaters stay Active, and pings link to every matching repeater.</p>
-<ul>
-<li><em>Warning:</em> This hurts data accuracy. The public map shows a warning badge, and the region is left out of global leaderboards.</li>
-<li><a href="../overrideduplicates/">Learn more about overriding duplicate detection</a></li>
-</ul>
 <h4 id="bridged-mesh-tag-repeater-frequencies-from-direct-hearings-only">Bridged mesh: tag repeater frequencies from direct hearings only<a class="headerlink" href="#bridged-mesh-tag-repeater-frequencies-from-direct-hearings-only" title="Permanent link">¶</a></h4>
 <p>Turn this on if your mesh joins two radio presets with bridges (gateways). For example, 433 MHz and 869 MHz repeaters linked together, a 2.4 GHz network bridged to a 915 MHz mesh, or two regional presets on the same band. Leave it off on a mesh that uses one preset.</p>
 <p><strong>Why it's needed.</strong> MeshMapper works out each repeater's radio preset (frequency, bandwidth, spreading factor) from what it hears. The <strong>Freq</strong> switcher on the map and the app's preset filter then show each repeater under that preset. Most of this evidence assumes a packet stays on one preset from end to end. A bridge breaks that: a packet that crossed the bridge is heard on the other side's preset, so repeaters on one side get tagged with the other side's preset.</p>
@@ -4121,7 +4065,6 @@
 <li>Mesh Scopes retention</li>
 <li>Stale Ping Cleanup, including Backfill Purge across every member region</li>
 <li>Disable Detailed Statistics</li>
-<li>Disable Duplicate ID Detection Logic</li>
 <li>Bridged mesh: tag repeater frequencies from direct hearings only</li>
 </ul>
 <p>Under <strong>Group Defaults</strong>, the <strong>Alerts tab</strong> boxes affect only the group panel. Use the boxes on a member's card to change that region's panel. Its admins can also change them in their own <strong>Settings</strong>.</p>
