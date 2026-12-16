@@ -15,7 +15,7 @@ For example, both of these work:
 | --- | --- |
 | `!help` | Displays a help message with information about the bot and some available commands. |
 | `!status {IATA}` | Displays the status of a region (you can also use its name). For pending regions, shows MQTT verification status. For active/inactive regions, shows data point, repeater, and observer counts. |
-| `!settings {IATA}` | Displays the region's settings: max wardriving sessions, flood traffic, enforce hybrid mode, min active/hybrid interval, stale repeater age, new repeaters enter pending, duplicate ID detection, failed DISC as DROP, hop bytes, and RX channels. |
+| `!settings {IATA}` | Displays the region's settings: max wardriving sessions, flood traffic, enforce hybrid mode, min active/hybrid interval, stale repeater age, new repeaters enter pending, failed DISC as DROP, hop bytes, and RX channels. |
 | `!admins {IATA}` | Lists the administrators for a region. For contact details, use **Region Info** on the region's map. |
 | `!bug {description}` | Submits a bug report to GitHub. Can also reply to a message to use its content as the description. The bot first asks you to confirm (react ✅) after checking the [Troubleshooting](troubleshooting.md) page. The confirmation times out after 2 minutes. The bot uses AI to generate a concise title. Rate limited to 5 per user per hour. |
 | `!issue {description}` | Alias for `!bug`. |

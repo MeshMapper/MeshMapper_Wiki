@@ -24,7 +24,6 @@ nav:
     - Backbone: backbone.md
     - Multi-Byte Repeaters: multibyte.md
     - Duplicate Repeater IDs: duplicaterepeaterid.md
-    - Override Duplicate IDs: overrideduplicates.md
 
   - Using the Mobile App:
     - Overview: app_overview.md

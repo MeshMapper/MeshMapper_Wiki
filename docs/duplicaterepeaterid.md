@@ -95,10 +95,6 @@ If both repeaters are live and genuine:
 !!! warning "Deleting doesn't help"
     A deleted repeater adds itself back on its next advert. Change its status instead.
 
-## Turning Detection Off
-
-A region can turn this off with **Disable Duplicate ID Detection Logic**, and show every possible repeater instead. See [Override Duplicate IDs](overrideduplicates.md).
-
 ## Repeater States
 
 For every repeater state and colour (Active, New, Stale, Ambiguous, Backbone), see [Repeater States](visuals.md#repeater-states).

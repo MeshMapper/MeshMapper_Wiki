@@ -51,7 +51,6 @@ The single longest confirmed contact for each repeater, by ping type: **BIDIR**,
   - **Ambiguous repeaters** stay listed, marked with a red **\*** ("Ambiguous ID"). Pings where their ID was ambiguous don't count towards them. See [Duplicate Repeater IDs](duplicaterepeaterid.md).
   - **Private repeaters** (🚫 in the name) show as "(private repeater)".
   - Regions that hide repeater detail don't show the repeater boards.
-  - Regions that [turn off duplicate detection](overrideduplicates.md) show a warning that repeater statistics may be inaccurate.
 
 ## Global Leaderboard
 
@@ -67,4 +66,4 @@ The [Global Leaderboard](https://meshmapper.net/global_leaderboard.php) combines
   - **Multibyte Upgrade Board**: regions ranked by how many of their repeaters are [multi-byte](multibyte.md) capable.
   - **Scope Onboarding**: how many of each region's repeaters carry a mesh scope, with a 90-day trend.
 
-Regions that hide repeater detail or [turn off duplicate detection](overrideduplicates.md) don't send their repeaters to the global board. Their wardrivers and coverage still count.
+Regions that hide repeater detail don't send their repeaters to the global board. Their wardrivers and coverage still count.

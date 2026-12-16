@@ -250,7 +250,7 @@ The **Settings** tab is split into blocks: **Public Display**, **Repeaters, Neig
   - **Neighbour links:** How long a neighbour link stays after it was last seen: **Inferred, days** (default 7), **Reported, days** (30) and **Uploaded, days** (0). **0** means never delete it on age. Links between repeaters farther apart than **Max link distance, km** (default 250) are dropped.
   - **Scopes to Monitor:** Extra scope names to look for in the traffic MeshMapper hears, one per row, saved in lowercase. Your Wardriving Scope and scopes your repeaters report are included automatically, so most regions can leave this empty.
   - **Mesh Scopes retention:** How long each kind of scope sighting is kept: **Seen forwarding**, **Reported by observers** and **Uploaded from the app**, in days (default 60; **0** means never delete).
-  - **New Repeaters Enter Pending State**, **Disable Duplicate ID Detection Logic** and **Bridged mesh**: see below.
+  - See **New Repeaters Enter Pending State** and **Bridged mesh** below.
 
 #### Repeater Lifecycle & Cleanup
 
@@ -377,13 +377,6 @@ When on, newly found repeaters start as **Pending** instead of **Active**. They 
 
 !!! warning "Pending repeaters don't collect coverage"
     Pings aren't linked to a repeater while it's Pending, and approving it later doesn't fill them in. Use **Reassociate Repeater** in the Tools tab if you need them linked.
-
-#### Disable Duplicate ID Detection Logic
-
-Turns off MeshMapper's duplicate ID handling. Colliding repeaters stay Active, and pings link to every matching repeater.
-
-  - *Warning:* This hurts data accuracy. The public map shows a warning badge, and the region is left out of global leaderboards.
-  - [Learn more about overriding duplicate detection](overrideduplicates.md)
 
 #### Bridged mesh: tag repeater frequencies from direct hearings only
 
@@ -554,7 +547,6 @@ A group panel splits settings between the group and its member regions.
   - Mesh Scopes retention
   - Stale Ping Cleanup, including Backfill Purge across every member region
   - Disable Detailed Statistics
-  - Disable Duplicate ID Detection Logic
   - Bridged mesh: tag repeater frequencies from direct hearings only
 
 Under **Group Defaults**, the **Alerts tab** boxes affect only the group panel. Use the boxes on a member's card to change that region's panel. Its admins can also change them in their own **Settings**.
