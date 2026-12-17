@@ -160,7 +160,7 @@ While a ping is selected, lines show how it connected:
 Click a repeater chip to see its details. The rest of the coverage dims so its own coverage stands out (see **Repeater Coverage** in [Overlays](layers.md#overlays)).
 
   - **Status**: Repeater Online, Backbone Site, New Repeater, Stale Repeater, Ambiguous (with the other repeaters sharing its ID), Inactive or Disabled.
-  - **Clock warning**: "Repeater time is not set correctly" if its clock was more than 120 seconds off when last checked in the past week.
+  - **Clock** warns if the last reading was more than 120 seconds off and no more than seven days old. On versions that show **Last checked**, an older or missing reading shows **Unknown**.
   - **Details**: ID and advertised ID width (**Advert Bytes**), power, **First Heard**, **Last Heard**, and any hardware, antenna, height, power source and site notes the admins have added.
   - **Freq**: the radio presets it has been heard on.
   - **Mesh Scopes**: the scopes it carries. See [Repeater Scopes](layers.md#repeater-scopes).

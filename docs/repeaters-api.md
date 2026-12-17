@@ -47,6 +47,7 @@ A JSON array, one object per repeater, sorted by `id`.
     "advert_bytes": 2,
     "multibyte_capable": 1,
     "time_offset": 3,
+    "clock_measured_at": 1791234567,
     "power": "1W",
     "hardware": "RAK4631",
     "antenna": "5.8 dBi fibreglass",
@@ -122,7 +123,8 @@ A JSON array, one object per repeater, sorted by `id`.
 | `enabled` | `1` Active, `2` Ambiguous (it shares an ID with another nearby repeater, so pings through it can't be attributed and the map leaves them out; see [Duplicate Repeater IDs](duplicaterepeaterid.md)), `3` Inactive, `0` Disabled by an admin. |
 | `stale_repeater_hours` | The region's own window for "stale": a repeater whose latest activity is older than this many hours is shown as stale on the map. |
 | `single_observer_mode` | `1` when the region runs with a single observer, in which case the map never marks a repeater stale. |
-| `time_offset` | The repeater's clock error in seconds when its last advert was heard: positive is behind, negative is ahead. `null` when unknown. |
+| `time_offset` | The last measured clock error in seconds. Positive means behind and negative means ahead. Zero means no error. `null` when unknown. |
+| `clock_measured_at` | When available, the Unix time in seconds when the clock was checked. Treat an absent or undated reading, or one older than seven days, as unknown. Another region can update `last_heard` without checking the clock. |
 | `is_observer` | `1` when this repeater is also an MQTT observer feeding MeshMapper. |
 | `is_carpeater` | `1` when wardrivers have tagged it as a CARpeater, a repeater riding in a car. Its position moves, so treat it as mobile. |
 

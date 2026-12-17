@@ -216,7 +216,7 @@ Click **Filter** in the navigation bar to open **Filter Map Data**. Filters appl
     - **Ping mentions repeater**: pings that went through or were heard from a repeater. Pings where that repeater's ID is ambiguous are left out.
     - **Repeater Scope**: repeaters carrying a scope (only shown when the region has scopes).
     - **Only external antennas**: pings collected with an external antenna.
-    - **Only repeaters with the wrong time**: repeaters whose clock is off by more than 120 seconds.
+    - **Only repeaters with the wrong time**: repeaters whose last clock reading was within the past seven days and more than 120 seconds off.
 
 To filter by radio preset, use **Freq** in the navigation bar.
 
