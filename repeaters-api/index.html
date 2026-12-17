@@ -2664,6 +2664,7 @@
     "advert_bytes": 2,
     "multibyte_capable": 1,
     "time_offset": 3,
+    "clock_measured_at": 1791234567,
     "power": "1W",
     "hardware": "RAK4631",
     "antenna": "5.8 dBi fibreglass",
@@ -2780,7 +2781,11 @@
 </tr>
 <tr>
 <td><code>time_offset</code></td>
-<td>The repeater's clock error in seconds when its last advert was heard: positive is behind, negative is ahead. <code>null</code> when unknown.</td>
+<td>The last measured clock error in seconds. Positive means behind and negative means ahead. Zero means no error. <code>null</code> when unknown.</td>
+</tr>
+<tr>
+<td><code>clock_measured_at</code></td>
+<td>When available, the Unix time in seconds when the clock was checked. Treat an absent or undated reading, or one older than seven days, as unknown. Another region can update <code>last_heard</code> without checking the clock.</td>
 </tr>
 <tr>
 <td><code>is_observer</code></td>
