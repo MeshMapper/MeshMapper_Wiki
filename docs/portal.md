@@ -10,7 +10,7 @@ You can also reach it from any region map via **About → My Portal / Sign in**.
 
 ## Creating an Account
 
-1. Open the portal and choose **Register**.
+1. Open the portal and choose **Create an account**. If you don’t see that link when signing in from the app, [open the registration page](https://portal.meshmapper.net/?mode=register).
 2. Pick a username (3–30 characters; letters, numbers, `_`, `.`, `-`). Your username can't be changed later, and some names like `admin` or `meshmapper` are reserved.
 3. Enter your email address and choose a password (at least 12 characters; common passwords, or ones containing your username, email or "MeshMapper", are rejected).
 4. Check your inbox for a **verification email**, open the link and press **Confirm email** on the page. The link expires after 24 hours. You can request a new one from the login screen.
@@ -96,7 +96,7 @@ Device linking uses the Web Serial / Web Bluetooth APIs, which are only availabl
 - Points from a newly linked radio move onto your account the next time the leaderboard updates, which can take up to 24 hours. Unlinking works the same way.
 
 !!! tip "Bluetooth linking fails on Mac or Windows?"
-    Some users have run into pairing issues when linking over Bluetooth on Mac and Windows. The fix: **forget/remove the device from your computer's system Bluetooth menu first**, then return to the portal and re-pair the companion during the linking process.
+    Close any other app connected to the radio and let the portal finish trying to connect. If pairing still fails, forget the companion in your computer’s Bluetooth settings, then pair it again from the portal. You can also use a USB data cable.
 
 ---
 

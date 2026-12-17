@@ -130,7 +130,7 @@ The map shades **Strong** (red), **Likely** (orange) and **Fringe** (yellow) are
 
 ### Coverage Timeline
 
-An animated playback of how the region's coverage grew, from its earliest data to today. A playback bar at the bottom lets you **Play/Pause**, **drag** to jump to a date, and click the speed to cycle **1x → 2x → 4x → 0.5x**.
+Playback shows how the region's **Standard coverage** grew over time. If you were viewing Effective Coverage, Signal Strength, Ping Age or Noise, close the timeline to return to that view. A playback bar at the bottom lets you **Play/Pause**, **drag** to jump to a date, and click the speed to cycle **1x → 2x → 4x → 0.5x**.
 
 ### Scope Finder
 
@@ -154,7 +154,7 @@ The **Show My Location** button (top-right) finds your position once and zooms t
 The **Insights** menu has two packet tools:
 
   - **Analyzer**: opens the MeshMapper packet analyzer for this region in a new tab, showing raw packets heard by the region's observers.
-  - **Visualize Live**: animates packets on the map in real time. Each packet is an orange dot that travels its actual path through the repeaters to the observer that heard it, and repeaters flash as it passes. Click **Exit Live Visualization** to stop.
+  - **Visualize Live**: animates packets on the map in real time. A dot follows each packet through the repeaters MeshMapper can identify. If several devices share a location, only the matching one flashes. The map skips hops that could belong to more than one repeater. Click **Exit Live Visualization** to stop.
 
 ## Settings
 
