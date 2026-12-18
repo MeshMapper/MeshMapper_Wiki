@@ -110,7 +110,7 @@
 ## Administration
 
 ??? question "How do I become a region administrator?"
-    For a new region, volunteer in the [onboarding form](onboarding.md#volunteer-as-region-administrator). After approval, you'll receive an invite to set up your admin account. For an existing region, ask its administrator for an invite. If the region has no administrator or that person is unresponsive, ask a Moderator in the MeshMapper Discord for help with access.
+    For a new region, volunteer in the [onboarding form](onboarding.md#volunteer-as-region-administrator). After approval, you'll receive an invite to set up your admin account. For an existing region, ask its administrator for an invite. If the region has no administrator or that person is unresponsive, ask a Global Admin in the MeshMapper Discord for help with access.
 
 ??? question "How do I change my region boundary?"
     Open your region's admin panel and go to **Settings → Region Boundary**. Follow [Defining a Region's Boundary](region_boundaries.md) to load, draw or import your outline, then save your settings. If the panel refuses the save for [overlap](region_boundaries.md#if-a-boundary-overlaps-another-region), the message names the neighbouring region you need to check.
@@ -118,7 +118,7 @@
 ??? question "Another region's boundary overlaps mine. What do I do?"
     [Contact the other region's admins](administratorlist.md) and agree on a shared border. For example, decide which counties each region will cover and use the same county lines on both maps.
 
-    **The region giving up territory saves first.** Once that change is visible, the other admin can extend their boundary to meet it. If you can't reach the other admin or agree on a border, tag a Moderator in the MeshMapper Discord with both region codes. Moderators can edit either region.
+    **The region giving up territory saves first.** Once that change is visible, the other admin can extend their boundary to meet it. If you can't reach the other admin or agree on a border, tag a Global Admin in the MeshMapper Discord with both region codes. Global Admins can edit either region.
 
 ??? question "How do I request a multiregion group?"
     Ask a [Global Administrator](administratorlist.md) to create the group or add your region to one. Each region keeps its own data. See [Multiregion Groups](multiregions.md#requesting-a-multiregion-group).
@@ -135,7 +135,7 @@
     In your region's admin panel, open **Settings → Public Display**, change **Region Name** and click **Save All Settings**. Only the name people see changes: your region code, web address and data stay the same. The country at the end of the name (", CA") can't be changed there; ask a global administrator for that or for a new region code. In a multiregion group, the group admin can rename the group and each member region from the group's Settings tab. See [Public Display](admins.md#public-display).
 
 ??? question "What if my region's administrator is inactive?"
-    Contact a Moderator through the [administrator contact guide](administratorlist.md). A global administrator can grant region access to another verified MeshMapper account, so an inactive administrator does not have to issue the invite.
+    Contact a Global Admin through the [administrator contact guide](administratorlist.md). A global administrator can grant region access to another verified MeshMapper account, so an inactive administrator does not have to issue the invite.
 
 ??? question "How do I split or merge regions?"
     Coordinate the new boundaries with neighboring admins, then ask a global administrator. The global panel can merge whole regions, including their sessions, or move pings within a selected area. An area transfer does not move whole sessions. Changing a boundary alone does not move earlier data.
@@ -147,7 +147,7 @@
     No. Pick the IATA code of a recognizable airport with scheduled commercial passenger service near your area. An airport alone isn't a reason for a separate region. The form checks that the code is available and geographically appropriate; it will suggest nearby codes when one is too far away. See [Code](onboarding.md#1-code).
 
 ??? question "Why does the form say my code is already used or pending?"
-    A code can belong to only one active or pending region. Open that region's subdomain to check its pending status, and contact a Moderator if the request appears stuck. Do not submit another region with a made-up code.
+    A code can belong to only one active or pending region. Open that region's subdomain to check its pending status, and contact a Global Admin if the request appears stuck. Do not submit another region with a made-up code.
 
 ??? question "Why did my onboarding submission fail?"
     Read the error shown by the form. It checks the airport code, region name, email, boundary and overlap with existing regions. Correct the reported field and retry; if the form says you have submitted too often, wait a few minutes.
@@ -162,7 +162,7 @@
     Set the observer's IATA topic to the region code shown in MeshMapper. Each region has one code; a multiregion group joins separate coded regions for a shared map. If you need the code changed, ask a global administrator instead of publishing under an unrelated code.
 
 ??? question "How do I get a Discord region-admin role?"
-    Admin panel access and the Discord role are separate. The bot assigns the role when a Moderator grants access through the bot, but an email invite may not update Discord. If your admin access works and the role is missing, ask a Moderator to check it.
+    Admin panel access and the Discord role are separate. The bot assigns the role when a Global Admin grants access through the bot, but an email invite may not update Discord. If your admin access works and the role is missing, ask a Global Admin to check it.
 
 ??? question "Why has my admin invite not arrived?"
     Check the email address used by the inviting admin and your spam folder. The inviter can resend or revoke a pending email invite from the admin panel. Bot-issued invites go by Discord DM, so allow DMs from the server if that route was used.
@@ -198,7 +198,7 @@
     Link your own devices to one [portal account](portal.md#linking-your-companion-devices). They then appear together as one entry on the leaderboards.
 
 ??? question "Can duplicate leaderboard entries or old device data be merged?"
-    Link the devices you still control to one portal account. If the old device cannot be linked, ask a Moderator on Discord for help. Do not delete an account or device record to try to merge history.
+    Link the devices you still control to one portal account. If the old device cannot be linked, ask a Global Admin on Discord for help. Do not delete an account or device record to try to merge history.
 
 ### Portal accounts
 
@@ -206,10 +206,10 @@
     Sign in to the [portal](portal.md), open your account settings, and choose **Connect Discord**. It is optional for an ordinary account. A Discord-bound admin invite must be accepted while signed in with the invited Discord account.
 
 ??? question "Why did Discord linking fail?"
-    If the portal says that Discord account is already linked elsewhere, sign in to the other MeshMapper account or ask a Moderator for help. If the sign-in expired or was cancelled, start the connection again from the portal. Do not create a third account to work around it.
+    If the portal says that Discord account is already linked elsewhere, sign in to the other MeshMapper account or ask a Global Admin for help. If the sign-in expired or was cancelled, start the connection again from the portal. Do not create a third account to work around it.
 
 ??? question "Can I merge or remove duplicate MeshMapper accounts myself?"
-    There is no account-merge button in the portal. Pick the account you want to keep and ask a Moderator to review the duplicate before deleting anything. A Discord account and a companion device can each be linked to only one portal account at a time.
+    There is no account-merge button in the portal. Pick the account you want to keep and ask a Global Admin to review the duplicate before deleting anything. A Discord account and a companion device can each be linked to only one portal account at a time.
 
 ---
 

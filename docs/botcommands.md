@@ -25,7 +25,7 @@ For example, both of these work:
 | `!amibanned {IP}` | Checks whether MeshMapper has flagged or banned an IP address, such as your own public IP address. IPv4 and IPv6 both work. You can also tag the bot and ask in your own words. Anyone can use it, and the bot answers in the same channel. See [Am I banned?](#am-i-banned) below. |
 
 !!! note "Additional Commands"
-    Additional commands are available for users with the Developers or Moderator roles. These commands are not listed here.
+    Additional commands are available for users with the Developers or Global Admins roles. These commands are not listed here.
 
 ## General Questions
 

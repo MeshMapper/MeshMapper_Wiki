@@ -27,14 +27,14 @@ Or just ask in natural language — `@MeshMapper who runs YOW?` works too. The b
 
 ## Still Can't Reach Anyone?
 
-If a region's administrators are unavailable or unresponsive, tag a `@Moderator` in the MeshMapper Discord server. Moderators (Global Administrators) can assist with any region.
+If a region's administrators are unavailable or unresponsive, tag `@Global Admins` in the MeshMapper Discord server. Global Admins can assist with any region.
 
 ---
 
 ## Administrator Tiers
 
 * **Master Administrator**: Full system access and server control.
-* **Global Administrator**: Moderator access across all regions.
+* **Global Administrator**: Administrator access across all regions.
 * **Region Administrator**: Access to specific geographic regions.
 
 Region administrators can invite another admin for their region from the **Admins** tab of the admin panel. The invite is emailed and expires after 7 days.

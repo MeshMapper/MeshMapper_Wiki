@@ -6,7 +6,7 @@ The **MeshMapper Admin Panel** is where region administrators keep their region'
 
 The Admin Panel is only for region administrators.
 
-  - **Getting access:** If the region has an administrator, ask them for an invite. If it has none, ask a Moderator in the MeshMapper Discord. See [Finding Your Region's Administrators](administratorlist.md).
+  - **Getting access:** If the region has an administrator, ask them for an invite. If it has none, ask a Global Admin in the MeshMapper Discord. See [Finding Your Region's Administrators](administratorlist.md).
   - **Signing in:** Go to **admin.meshmapper.net** and sign in with your MeshMapper account (username or email, plus password), or click **Sign in with Discord**. It's the same account you use for the [portal](portal.md). If you've lost your password, use **Forgot password?**.
 
 The sidebar lists the tabs in this order: **Overview**, **Coverage**, **Repeaters**, **CARpeaters**, **Companions**, **Sessions**, **Administrators**, **Tools**, **History**, **Alerts**, **Observers**, **Settings** and **User Settings**. It also has **Go to Map** and **Switch Region**.
