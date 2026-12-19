@@ -103,7 +103,7 @@ If you're having trouble with MeshMapper, you're in the right place. Browse the 
 ??? question "I can't access the admin portal."
     The admin panel (**Region → Admin Panel** on the map) is only available to region administrators. Sign in with your My MeshMapper account, or with **Sign in with Discord**. Forgot your password? Use **Forgot password?** to reset it yourself.
 
-    If you believe you should have access, confirm with the person who set up the region or contact a Global Admin on Discord. See [Finding Your Region's Administrators](administratorlist.md) to find your region's admin.
+    If you believe you should have access, confirm with the person who set up the region or contact a Global Admin on Discord. See [Finding Your Region's Administrators](regionadmins.md) to find your region's admin.
 </div>
 
 <div id="observer-not-working" markdown>
@@ -126,7 +126,7 @@ If you can't find the answer here, there are several ways to get support:
 - **Wiki**: Browse the full wiki documentation.
 - **AI Bot (@MeshMapper)**: The MeshMapper AI bot on Discord can answer many questions. Send it a DM, tag it in a public message, or reply to a message and tag it.
 - **Discord Community**: The MeshMapper community on Discord is knowledgeable and very helpful. Post your question in the appropriate channel and someone will be able to help you out.
-- **Region Administrator**: For issues specific to your region (settings, configuration, etc.), reach out to your [region's administrator](administratorlist.md). If they're unavailable, tag `@Global Admins` in the MeshMapper Discord server. Global Admins have access to assist any region.
+- **Region Administrator**: For issues specific to your region (settings, configuration, etc.), reach out to your [region's administrator](regionadmins.md). If they're unavailable, tag `@Global Admins` in the MeshMapper Discord server. Global Admins have access to assist any region.
 
 ### Reporting Bugs
 

@@ -42,4 +42,4 @@ Managing a multiregion group is similar to managing a single region. In the grou
 
 ## Requesting a Multiregion Group
 
-Each region in a group keeps its own data, so regions can easily be added to or removed from a group. Please reach out to a [Global Administrator](administratorlist.md) to start the process.
+Each region in a group keeps its own data, so regions can easily be added to or removed from a group. Please ask a Global Admin in the MeshMapper Discord to start the process.

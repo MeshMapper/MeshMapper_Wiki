@@ -116,15 +116,15 @@
     Open your region's admin panel and go to **Settings → Region Boundary**. Follow [Defining a Region's Boundary](region_boundaries.md) to load, draw or import your outline, then save your settings. If the panel refuses the save for [overlap](region_boundaries.md#if-a-boundary-overlaps-another-region), the message names the neighbouring region you need to check.
 
 ??? question "Another region's boundary overlaps mine. What do I do?"
-    [Contact the other region's admins](administratorlist.md) and agree on a shared border. For example, decide which counties each region will cover and use the same county lines on both maps.
+    [Contact the other region's admins](regionadmins.md) and agree on a shared border. For example, decide which counties each region will cover and use the same county lines on both maps.
 
     **The region giving up territory saves first.** Once that change is visible, the other admin can extend their boundary to meet it. If you can't reach the other admin or agree on a border, tag a Global Admin in the MeshMapper Discord with both region codes. Global Admins can edit either region.
 
 ??? question "How do I request a multiregion group?"
-    Ask a [Global Administrator](administratorlist.md) to create the group or add your region to one. Each region keeps its own data. See [Multiregion Groups](multiregions.md#requesting-a-multiregion-group).
+    Ask a Global Admin in the MeshMapper Discord to create the group or add your region to one. Each region keeps its own data. See [Multiregion Groups](multiregions.md#requesting-a-multiregion-group).
 
 ??? question "Where can I find my region's administrator?"
-    Open **Region Info** on your region's map. See [Finding Your Region's Administrators](administratorlist.md) for other ways to reach them.
+    Open **Region Info** on your region's map. See [Finding Your Region's Administrators](regionadmins.md) for other ways to reach them.
 
 ??? question "I'm an admin. Where do I manage my region?"
     Region administrators can manage settings, repeaters, and sessions through the Admin Portal. See [Admin Portal](admins.md) for details.
@@ -135,7 +135,7 @@
     In your region's admin panel, open **Settings → Public Display**, change **Region Name** and click **Save All Settings**. Only the name people see changes: your region code, web address and data stay the same. The country at the end of the name (", CA") can't be changed there; ask a global administrator for that or for a new region code. In a multiregion group, the group admin can rename the group and each member region from the group's Settings tab. See [Public Display](admins.md#public-display).
 
 ??? question "What if my region's administrator is inactive?"
-    Contact a Global Admin through the [administrator contact guide](administratorlist.md). A global administrator can grant region access to another verified MeshMapper account, so an inactive administrator does not have to issue the invite.
+    Contact a Global Admin through the [administrator contact guide](regionadmins.md). A global administrator can grant region access to another verified MeshMapper account, so an inactive administrator does not have to issue the invite.
 
 ??? question "How do I split or merge regions?"
     Coordinate the new boundaries with neighboring admins, then ask a global administrator. The global panel can merge whole regions, including their sessions, or move pings within a selected area. An area transfer does not move whole sessions. Changing a boundary alone does not move earlier data.

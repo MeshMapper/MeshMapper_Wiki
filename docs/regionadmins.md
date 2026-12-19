@@ -23,7 +23,7 @@ Tag the MeshMapper bot in the MeshMapper Discord server:
 @MeshMapper !admins YOW
 ```
 
-Or just ask in natural language — `@MeshMapper who runs YOW?` works too. The bot replies with the names of the region's administrators. For contact details, use **Region Info** on the region's map. See [Bot Commands](botcommands.md) for more.
+Or just ask in natural language: `@MeshMapper who runs YOW?` works too. The bot replies with the names of the region's administrators. For contact details, use **Region Info** on the region's map. See [Bot Commands](botcommands.md) for more.
 
 ## Still Can't Reach Anyone?
 

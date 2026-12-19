@@ -44,7 +44,7 @@ nav:
     - Support MeshMapper: support.md
   
   - Administration:
-    - Administrator List: administratorlist.md
+    - Finding Region Admins: regionadmins.md
     - Admin Portal: admins.md
     - Region Boundaries: region_boundaries.md
     - Webhooks: webhooks.md
@@ -105,6 +105,9 @@ plugins:
   - macros
   - glightbox:
       touchNavigation: true
+  - redirects:
+      redirect_maps:
+        administratorlist.md: regionadmins.md
 
 extra_css:
   - stylesheets/extra.css

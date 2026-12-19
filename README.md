@@ -9,7 +9,7 @@ Pages live in `docs/` and the sidebar is defined by `nav` in `mkdocs.yml`. Link 
 ## Building Locally
 
 ```bash
-pip install mkdocs-material mkdocs-macros-plugin pyyaml mkdocs-glightbox pymdown-extensions
+pip install mkdocs-material mkdocs-macros-plugin pyyaml mkdocs-glightbox pymdown-extensions mkdocs-redirects
 mkdocs serve          # preview at http://127.0.0.1:8000
 mkdocs build --strict # same check the deploy runs
 ```
