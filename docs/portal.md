@@ -13,10 +13,22 @@ You can also reach it from any region map via **About → My Portal / Sign in**.
 1. Open the portal and choose **Create an account**. If you don’t see that link when signing in from the app, [open the registration page](https://portal.meshmapper.net/?mode=register).
 2. Pick a username (3–30 characters; letters, numbers, `_`, `.`, `-`). Your username can't be changed later, and some names like `admin` or `meshmapper` are reserved.
 3. Enter your email address and choose a password (at least 12 characters; common passwords, or ones containing your username, email or "MeshMapper", are rejected).
-4. Check your inbox for a **verification email**, open the link and press **Confirm email** on the page. The link expires after 24 hours. You can request a new one from the login screen.
+4. Open the link in your **verification email** and press **Confirm email** on the page. The link expires after 24 hours. Opening it alone does not verify your account.
 5. Once verified, log in with your username (or email) and password.
 
-Forgot your password? Use the **password reset** option on the login screen. A reset link is emailed to you (valid for 1 hour). Resetting your password signs you out everywhere else: other browsers, the admin panels, phones signed in by QR code and the mobile app.
+!!! tip "No verification email?"
+    Allow a few minutes for delivery and check your spam folder. If nothing arrives, **wait an hour** before choosing **Resend verification email**. The mail server may refuse repeated requests.
+
+If you don't see the resend button, try signing in with your email and password. If your account still needs verification, the portal shows the button. For privacy, the general resend notice doesn't confirm whether an account exists or an email went through.
+
+### Reset your password
+
+Choose **Forgot password?** on the login screen, enter your email and press **Send reset link**. Open the link within 1 hour, enter a new password and press **Update password**. Resetting your password signs you out of other browsers, the admin panels, phones signed in by QR code and the mobile app.
+
+!!! info "Upcoming changes to email links"
+    If you request the same kind of link again within **10 minutes**, the portal will keep the existing verification or reset link active and skip the extra email. In the browser where you registered or entered the correct password, you may also see a verification email error or the next time you can try again (UTC).
+
+    You'll be able to verify your address, reset your password or confirm an email change even if your browser loses the portal cookie, but you'll still need cookies to sign in.
 
 ### Sign in with Discord
 
