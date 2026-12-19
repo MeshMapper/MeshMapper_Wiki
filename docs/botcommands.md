@@ -58,8 +58,6 @@ If you tag the bot without an IP address, it answers your question normally inst
 - **flagged as automated traffic** (refused once that site enforces) on meshmapper.net or the packet analyzer (analyzer.meshmapper.net), and whether that site is only monitoring or enforcing. Flagging goes by tool, not by address: a script or tool was seen on that address, and browsers and the MeshMapper app on that address still work.
 - **not flagged**: none of the above.
 
-MeshMapper staff can see more detail in a DM or the moderators' channel. If the answer looks wrong, ask a MeshMapper admin.
-
 ## Notes
 
 - Commands starting with `!` work without tagging the bot. Natural-language requests and general questions need the bot to be tagged, except in DMs.
