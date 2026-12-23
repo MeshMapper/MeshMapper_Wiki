@@ -34,8 +34,8 @@ Below the app bar is the status bar with tappable stat chips:
 
 - **Zone chip** (left): Your current zone code. Tap for details. What it shows:
     - **Green** zone code: in a zone, TX slots available (the popup shows how many)
-    - **Red** zone code: in a zone, but the zone is at TX capacity, so only Passive works
-    - **Blue** zone code: your regional admin has turned flood traffic off, so Active and Hybrid are unavailable (Passive and Trace still work)
+    - **Red** zone code: your session has no TX slot. Discovery and Trace still work.
+    - **Blue** zone code: the regional admin has disabled flood traffic. Discovery and Trace still work.
     - **Grey** zone code: in a zone but not connected ("Connect to a device to start wardriving")
     - **Orange "—"**: outside any zone (the popup shows the nearest zone and its distance)
     - **Orange "GPS..."**: GPS is still searching
@@ -120,7 +120,7 @@ If **Top Repeaters on Map** is enabled in Settings > Map, a **Top Heard** overla
 **Top 3 slots**: Shows the best 3 repeaters by SNR from your most recent ping, fully replacing on each new ping. If a ping gets no responses, the previous results stay visible. Each row has a coloured dot indicating the ping type:
 
 - TX ping (green) - Active/Hybrid channel message
-- Discovery ping (cyan) - Passive/Hybrid query
+- Discovery ping (cyan) from Discovery or Hybrid Mode
 - Trace ping (cyan) - Trace mode, specific repeater
 
 **RX slot**: A 4th row shows the strongest passively overheard repeater (purple) within a rolling window that matches your auto-ping interval (15s, 30s, or 60s).
@@ -148,11 +148,11 @@ The control panel floats at the bottom of the map and contains everything you ne
 - **External Antenna Selector**: A **No / Yes** switch (in landscape: **Antenna**, **Internal / External**) that you must set before sending any pings. It is remembered for each radio. See [Getting Started](app_getting_started.md#your-first-ping) for which to choose.
 - **Send Ping**: Sends a single channel message to #wardriving that floods the entire mesh (or is scoped to your region), then listens 5 seconds for repeater echoes, followed by a 15-second cooldown. Disabled until you have set your antenna, have GPS, and are in a zone.
 - **Hybrid / Active Mode**: Starts automated wardriving at your configured interval. Hybrid Mode (on by default) alternates between channel messages and discovery requests. See [Wardriving Modes](app_wardriving_modes.md) for details.
-- **Passive Mode**: Discovery-only mode (no channel messages, no mesh flooding). Sends discovery requests every 30 seconds and passively monitors mesh traffic.
+- **Discovery Mode**: Tap the radar to send zero-hop requests to nearby repeaters every 30 seconds and record mesh traffic you hear. Discovery uses no flood traffic.
 - **Trace Mode**: Target a specific repeater by typing its hex ID, or tap **Choose repeater** to pick one from a list. Sends trace path requests at your configured interval. Once a repeater is picked, you can also open **Manage repeater** from here.
 - **Help**: Opens a bottom sheet explaining what each button does.
 
-Send Ping and Hybrid/Active only appear when your region allows flood traffic and the zone has a free TX slot. If the region has flood traffic off (the default for regions that are not set up yet) or the zone is full, only Passive and Trace are shown. In Offline Mode they show **Passive only** and are disabled.
+Send Ping, Active and Hybrid require an online session with a TX slot and Flood Traffic enabled. Discovery and Trace work without a slot, with Flood Traffic off or in Offline Mode.
 
 When something is missing, a hint appears under the buttons, such as "Select antenna option", "Select power level in Connect tab", or "Waiting for GPS".
 
@@ -211,7 +211,7 @@ The overflow menu (⋮) in the top right offers:
 
 ## History Tab
 
-The History tab (titled **Session History**) lists your past wardriving sessions (Active, Hybrid, Passive, and Trace). If you have none yet, it shows "No sessions recorded yet". Each session card offers two views:
+The History tab (titled **Session History**) lists your past wardriving sessions (Active, Hybrid, Discovery, and Trace). If you have none yet, it shows "No sessions recorded yet". Each session card offers two views:
 
 - **View on Map**: Replays the session's pings as markers on the map, zoomed to fit the session's area. Tap any marker for the same detail sheets as during live wardriving.
 - **Noise Floor**: Opens the interactive noise floor graph for that session (see below).
@@ -234,7 +234,7 @@ MeshMapper reads your radio's noise floor every 5 seconds while connected, and r
 
 Each session card shows:
 
-- **Mode icon**: Paper plane for Active, two arrows for Hybrid, a target for Trace, an ear for Passive
+- **Mode icon**: Paper plane for Active, two arrows for Hybrid, a target for Trace and a radar for Discovery
 - **Mode name and date**: When the session started
 - **Duration**: How long the session lasted
 - **Sample count**: How many noise floor readings were taken

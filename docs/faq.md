@@ -41,8 +41,10 @@
 ??? question "What is wardriving?"
     Wardriving is the process of traveling through an area while collecting signal data from your mesh network. As you move, the MeshMapper companion app records GPS coordinates alongside signal quality data, building a picture of where your network has coverage.
 
-??? question "Why can I only use Passive mode?"
-    Hybrid needs **Flood Traffic** enabled under **Settings → Wardriving → Modes**. If your region has disabled flood traffic, ask its administrator. If the zone's TX slots are full, wait for a slot and reconnect. See [Wardriving Modes](app_wardriving_modes.md#tx-capacity-limits).
+??? question "Why can I use Discovery and Trace but not Active or Hybrid?"
+    Discovery was called **Passive** in versions before 1.5.0. It sends zero-hop requests to nearby repeaters and records traffic your radio hears. Discovery and Trace work without a TX slot, even offline.
+
+    Send Ping, Active and Hybrid share one TX slot assigned when you connect. Check **Settings → Wardriving → Modes → Flood Traffic**. If the region has disabled it, ask your admin. If all slots were taken when you connected, reconnect when one is free. See [Wardriving Modes](app_wardriving_modes.md#tx-capacity-limits).
 
 ??? question "What do the different coverage colours mean?"
     Each colour represents a different type of signal interaction:

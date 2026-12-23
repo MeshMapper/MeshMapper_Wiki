@@ -37,9 +37,9 @@ See the [Privacy Policy](privacy.md) for what the app collects and how it's used
 
 ## The Basics
 
-  - **The Session**: Before collecting data, the app authenticates with the region and acquires a **Wardriving Session**. Each region has a limited number of transmit slots, set by its administrators, to keep wardriving from overwhelming the mesh. Once those slots are full, new users can still wardrive in passive mode (listening only).
-  - **The Ping**: Once a session is active, the app sends automated messages (pings) through your radio into the mesh at set intervals as you drive, walk, etc.
-  - **The Mesh**: Repeaters in the area receive and re-broadcast your packet.
+  - **The Session**: When you connect, the region assigns your session a TX slot if one is available. Manual pings, Active and Hybrid need a slot and Flood Traffic. Without a slot you can still use [Discovery and Trace](app_wardriving_modes.md#discovery-mode).
+  - **The Ping**: Discovery asks nearby repeaters for a direct reply and records mesh traffic it hears. Trace checks a specific repeater.
+  - **The Mesh**: Manual pings, Active and the flood part of Hybrid send messages that repeaters can forward across the mesh.
   - **The Ingest**: Specialized "Observer" nodes connected to the map server (via MQTT) listen for these packets and report them to MeshMapper.
   - **The Map**: Data from the app is compared with what was heard on the mesh, and the results are displayed on the map in near-real-time. [See the different levels of coverage MeshMapper can detect.](visuals.md#ping-types-defined)
 

@@ -102,9 +102,9 @@ MeshMapper uses a zone-based authentication system. The server checks your GPS c
 
 **Session permissions:**
 
-- **TX Allowed**: Whether you can send channel messages. If the zone is at TX capacity, you are limited to Passive and Trace modes.
+- **TX Allowed**: Your session has permission to send flood pings. Send Ping, Active and Hybrid also require Flood Traffic to be enabled. Discovery and Trace work without a TX slot.
 - **RX**: Passive reception is always allowed
-- **TX Slots Available**: How many active wardrivers the zone can support simultaneously
+- **TX Slots Available**: How many more sessions can get a TX slot. If you already have a slot, you keep it when the count reaches zero.
 - **Session Expiry**: When your session expires (automatically refreshed via heartbeat)
 
 **Regional configuration:**
@@ -192,7 +192,7 @@ If you don't have internet, or the MeshMapper API is in maintenance mode, use **
 **In Offline Mode:**
 
 - Zone validation is skipped (zone chip shows a grey dash)
-- Send Ping, Active and Hybrid are unavailable (they need an online session). Passive and Trace modes work.
+- Send Ping, Active and Hybrid are unavailable (they need an online session). Discovery and Trace modes work.
 - Ping data is saved to local session files, and the app saves your progress every 60 seconds
 - Session files are named by date (e.g., "2026-03-20.json")
 - Manage sessions in **Settings > Data > Offline Sessions**
@@ -238,7 +238,7 @@ When you start auto-ping, MeshMapper enables background operation to keep the ra
 
 - **Android**: Persistent foreground notification titled "MeshMapper - *Mode* Mode" (for example "MeshMapper - Hybrid Mode") with live stats. No sound or vibration.
   - Active / Hybrid: `TX: N | RX: M | Queue: P`
-  - Passive: `RX: M | Queue: P`
+  - Discovery: `RX: M | Queue: P`
   - Trace: `Trace: N | RX: M | Queue: P`
 - **iOS**: Uses declared background modes (bluetooth-central, location). For best results, enable "Background Location" in Settings to upgrade to "Always" location permission, which prevents iOS from throttling during extended sessions.
 

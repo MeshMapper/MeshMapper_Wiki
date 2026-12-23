@@ -62,7 +62,7 @@ TX pings are queued differently from RX observations:
 
 ## How RX Observations Work
 
-While an **auto mode is running** (Active, Passive, Hybrid or Trace), the app logs mesh traffic your radio overhears. When no auto mode is running, the only packets it uses are the echoes of a manual ping during its 5-second window.
+While an **auto mode is running** (Active, Discovery, Hybrid or Trace), the app logs mesh traffic your radio overhears. When no auto mode is running, the only packets it uses are the echoes of a manual ping during its 5-second window.
 
 - Mesh traffic the radio overhears is processed, validated, and queued for upload
 - RX observations are "free data" requiring no transmission from you
@@ -125,7 +125,7 @@ Trace pings target a specific repeater by hex ID:
 
 ## How Smart Pinging Works
 
-Smart Pinging is the app's way of not repeating work the map already shows. It is on by default and applies to Hybrid, Passive and Active modes. By default (**Delay only flood pings** on) it holds only flood pings (the GRP_TXT), and only in green squares, so discovery requests always go out and Passive Mode is never held. With the switch off, flood pings and discovery requests are both held in green or cyan squares. The switch is locked while auto mode runs, and regional admins can set it.
+Smart Pinging is the app's way of not repeating work the map already shows. It is on by default and applies to Hybrid, Discovery and Active modes. By default (**Delay only flood pings** on) it holds only flood pings (the GRP_TXT), and only in green squares, so discovery requests always go out and Discovery Mode is never held. With the switch off, flood pings and discovery requests are both held in green or cyan squares. The switch is locked while auto mode runs, and regional admins can set it.
 
 1. **Coverage lookup**: While connected, the app keeps MeshMapper's recent coverage for roughly 500m around you loaded. It uses the same vector tiles the map draws, filtered to two-way (green) and discovery (cyan) results inside your Smart Pinging window. The lookup re-checks after every 100m of movement and refreshes tiles older than 5 minutes at the next 100m. Squares you cover yourself during the session (a heard TX, an answered discovery) are marked covered immediately.
 2. **The check**: When an auto ping (TX or discovery) is due, the app looks up the square under your current GPS fix. The square is the cell of your Grid Mode setting (300m, or 100m in Detailed). A recent green result there (green or cyan, with Delay only flood pings off) means the ping is deferred, and the countdown reads "Deferred". The check runs before the minimum distance rule, so a covered square reads "Deferred" rather than "Skipped".
@@ -142,7 +142,7 @@ Smart Pinging is the app's way of not repeating work the map already shows. It i
 
 **When it runs**
 
-Only in Passive or Hybrid. When a discovery window closes, the app arms the next ping first, then asks up to 3 of the strongest repeaters that answered which scopes they carry. The schedule never moves. In Passive the sweep is cut off before the next discovery ping, so it always fits in the gap. In Hybrid it can run until the next discovery too, which means it can overlap the TX leg in between. Active and Trace never run it.
+Only in Discovery or Hybrid. When a discovery window closes, the app arms the next ping first, then asks up to 3 of the strongest repeaters that answered which scopes they carry. The schedule never moves. In Discovery the sweep is cut off before the next discovery ping, so it always fits in the gap. In Hybrid it can run until the next discovery too, which means it can overlap the TX leg in between. Active and Trace never run it.
 
 **Who controls it**
 
@@ -181,7 +181,7 @@ Repeaters only answer 4 anonymous requests per 3 min across all phones, so a sil
 v1.16.0 needs a free contact slot to ask a non-contact. If the list is full, the app confirms it, asks only saved repeaters for the rest of the connection and logs a warning. v1.17.0 fixes it.
 
 !!! note "Smart Pinging holds scope discovery too"
-    Scope discovery only runs after an auto discovery in Passive or Hybrid mode gets answers. With **Delay only flood pings** turned off, when [Smart Pinging](#how-smart-pinging-works) holds a discovery back because your square already has recent coverage, no scope request goes out either. In a square that is always covered, such as around home, repeaters are only asked once Smart Pinging lets a discovery through, which happens after the square's coverage is older than your Smart Pinging window.
+    Scope discovery runs when nearby repeaters answer a direct request in Discovery or Hybrid Mode. With **Delay only flood pings** turned off, when [Smart Pinging](#how-smart-pinging-works) holds a discovery back because your square already has recent coverage, no scope request goes out either. In a square that is always covered, such as around home, repeaters are only asked once Smart Pinging lets a discovery through, which happens after the square's coverage is older than your Smart Pinging window.
 
 See [Scope Discovery](app_settings_reference.md#scope-discovery) for the settings.
 

@@ -170,7 +170,7 @@ How frequently pings are sent in Active, Hybrid, and Trace modes:
 - Regional admin may enforce a minimum interval. Faster choices are greyed out and marked "Set by Regional Admin — slower intervals reduce congestion in your region". If your interval is faster than the region allows, it is raised when you connect.
 
 !!! note
-    Does not affect Passive Mode (fixed 30-second discovery interval). In Hybrid Mode, the effective interval between channel messages is doubled since discovery requests alternate with TX.
+    Does not affect Discovery Mode (fixed 30-second discovery interval). In Hybrid Mode, the effective interval between channel messages is doubled since discovery requests alternate with TX.
 
 #### Min Ping Distance
 
@@ -181,19 +181,19 @@ Minimum distance you must move before the next auto-ping. Prevents spamming from
 - **Minimum**: 25m (enforced by the app)
 
 !!! note
-    Applies to every auto mode (Active, Hybrid, Passive and Trace). Does not apply to manual pings. Cannot be changed during auto-ping.
+    Applies to every auto mode (Active, Hybrid, Discovery and Trace). Does not apply to manual pings. Cannot be changed during auto-ping.
 
 #### Smart Pinging
 
-Defers auto pings in squares that already have recent coverage, so your airtime goes where it adds something new. In Passive mode it only holds discovery requests when **Delay only flood pings** is turned off. See [Smart Pinging](app_wardriving_modes.md#smart-pinging) for how it behaves on the road.
+Defers auto pings in squares that already have recent coverage, so your airtime goes where it adds something new. In Discovery mode it only holds discovery requests when **Delay only flood pings** is turned off. See [Smart Pinging](app_wardriving_modes.md#smart-pinging) for how it behaves on the road.
 
 - **Enabled by default**
 - Tap the **(i)** beside the switch for a short explanation inside the app
 - **Defer pings in squares covered within**: the window, in days, that makes a square count as covered. Enter any whole number from **1 to 365**. Default **14 days**. Shown only while the switch is on.
 - **Show only recent coverage** (off by default): hides older coverage squares on the map so only coverage inside your window shows, which makes gaps easier to see. Shown only while the switch is on.
-- **Delay only flood pings** (on by default): with it on, only flood pings (the GRP_TXT) wait, and only in green squares, so discovery requests always go out. With it off, flood pings and discovery requests wait in green or cyan squares. Passive Mode is only affected with it off. Locked while auto mode runs. Shown only while the switch is on.
+- **Delay only flood pings** (on by default): with it on, only flood pings (the GRP_TXT) wait, and only in green squares, so discovery requests always go out. With it off, flood pings and discovery requests wait in green or cyan squares. Discovery Mode is only affected with it off. Locked while auto mode runs. Shown only while the switch is on.
 - **Show Deferred Markers** (on by default): shows hollow circles on the map where pings were deferred. Shown only while the switch is on.
-- Applies to Hybrid, Passive and Active modes (Passive only with Delay only flood pings off). Never affects manual pings, Trace Mode or passive RX listening.
+- Applies to Hybrid and Active. In Discovery Mode it applies only when **Delay only flood pings** is off. Manual pings, Trace Mode and passive RX listening are unaffected.
 - Deferred squares still earn leaderboard points (1.5 each) once MeshMapper verifies them
 - May be enforced by regional admin (shown in amber). When enforced, the switch is locked on, and the window and Delay only flood pings are the region's (window 1, 3, 7, 14 or 30 days).
 - Cannot be changed during auto-ping
@@ -208,7 +208,7 @@ After each discovery, asks the repeaters it found which scopes they carry (the n
 - May be enforced by regional admin (shown in amber). When enforced, the switch is locked on and the window is the region's.
 - Requires companion firmware **1.16.0 or newer**. **1.17.0 or newer is recommended**, see below. On older firmware the app shows "Your radio needs firmware v1.16.0 or newer for this."
 - A small **Scopes** badge shows on the running mode button while the app is asking
-- Only runs after an auto discovery in Passive or Hybrid mode. With **Delay only flood pings** turned off, when [Smart Pinging](#smart-pinging) defers a discovery, no scopes are asked either, so in squares with recent coverage nothing is sent until Smart Pinging lets a discovery through
+- Runs after a direct request in Discovery or Hybrid Mode. With **Delay only flood pings** turned off, when [Smart Pinging](#smart-pinging) defers a discovery, no scopes are asked either, so in squares with recent coverage nothing is sent until Smart Pinging lets a discovery through
 - Cannot be changed during auto-ping
 
 **Companion firmware 1.16 and a full contact list.** To ask a repeater that is not saved as a contact on your radio, the radio needs a free slot in its contact list. Companion firmware 1.16 cannot make that room when the list is full, so it refuses the request and nothing is sent. The log shows **Radio contact list full**, and from then on, for the rest of that connection, the app only asks repeaters that are saved as contacts. The Errors tab in the log also gets one entry explaining it. Companion firmware **1.17.0 or newer** fixes it by keeping room for these requests. Removing some contacts from your radio also works.
@@ -221,7 +221,7 @@ After each discovery, asks the repeaters it found which scopes they carry (the n
 
 A repeater that does not answer is not marked as checked, but your phone leaves it alone for a while before asking again: 15 minutes after the first miss, doubling after each further miss, up to 2 hours. An answer clears that wait. This keeps one phone from using up a busy repeater's limit. Nothing is uploaded for a request that goes unanswered.
 
-While scope discovery is on, the app also refreshes its repeater list when Passive or Hybrid starts (if the list is more than 5 minutes old) and every 15 minutes while it runs, so a repeater another driver has just checked is skipped sooner.
+While scope discovery is on, the app also refreshes its repeater list when Discovery or Hybrid starts (if the list is more than 5 minutes old) and every 15 minutes while it runs, so a repeater another driver has just checked is skipped sooner.
 
 #### Auto-Stop After Idle
 
@@ -268,13 +268,13 @@ By default, the app drops any packet with RSSI of -30 dBm or stronger (closer to
 #### Flood Traffic
 
 - Shows or hides the **Active Mode**, **Hybrid Mode**, and manual **Send Ping** controls (everything that sends flood channel messages)
-- **Off on a fresh install**, so only Passive and Trace modes appear on the Map tab until you connect. Each time you connect in a region that allows flood traffic, the app turns it on.
+- **Off on a fresh install**, so only Discovery and Trace modes appear on the Map tab until you connect. Each time you connect in a region that allows flood traffic, the app turns it on.
 - Locked off if your regional admin has disabled flood traffic for your region (shown with a blue "Set by Regional Admin" note)
 - Cannot be changed during auto-ping
 
 #### Hybrid Mode
 
-- Subtitle: "Combines Active and Passive modes". Alternates between TX channel messages and discovery requests each interval.
+- Subtitle: "Combines Active and Discovery modes". Alternates between TX channel messages and discovery requests each interval.
 - Produces richer data with **50% fewer channel messages** (less mesh flooding)
 - Enabled by default. Tap the **(i)** beside the switch for how the interval timing works.
 - A regional admin can enforce it (shown in amber). When enforced, the switch is locked on.

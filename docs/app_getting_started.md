@@ -105,8 +105,8 @@ Before you can send a ping, two things need to be set:
 
 2. **Coverage zone** — The status bar shows your zone status:
    - Green zone code (like "YOW") = you are in a zone and TX is allowed
-   - Red zone code = you are in a zone but TX is at capacity (Passive Mode only)
-   - Blue zone code = your region has flood traffic turned off (Passive and Trace only)
+   - Red zone code = your session has no TX slot. Discovery and Trace still work.
+   - Blue zone code = your region has turned off flood traffic. Discovery and Trace still work.
    - Grey zone code = you are in a zone but not yet connected
    - Orange dash = you are outside any zone
    - Orange "GPS..." = GPS is still searching
@@ -114,7 +114,7 @@ Before you can send a ping, two things need to be set:
 If your device model was not recognised, you may also need to pick a power level on the Connect tab (the panel says "Select power level in Connect tab").
 
 !!! note "Flood traffic"
-    Send Ping, Active Mode, and Hybrid Mode send flood traffic, so they only appear when your region allows it. Regions that have not been set up yet have flood traffic turned off by default. When flood traffic is off, or the zone is at capacity, those buttons are hidden and only Passive and Trace are available.
+    Send Ping, Active and Hybrid share the TX slot assigned when you connect. They also require Flood Traffic. If the region has disabled flood traffic or your session has no slot, you can still use Discovery and Trace.
 
 Once both are set, tap **Send Ping**:
 
@@ -154,7 +154,7 @@ Your data contributes to the community coverage map at [meshmapper.net](https://
 
 ## Next Steps
 
-- [**Wardriving Modes**](app_wardriving_modes.md) — Learn about Hybrid, Passive, Active, and Trace modes
+- [**Wardriving Modes**](app_wardriving_modes.md) — Learn about Hybrid, Discovery, Active, and Trace modes
 - [**App Tabs**](app_tabs.md) — Detailed walkthrough of each tab
 - [**Settings Reference**](app_settings_reference.md) — Every setting explained
 - [**Connection Guide**](app_connection_guide.md) — Deep dive into connection, reconnection, and offline mode

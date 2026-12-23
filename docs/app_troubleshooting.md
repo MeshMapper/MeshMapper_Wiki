@@ -50,7 +50,7 @@ If MeshMapper can't be reached at all, the screen shows **Server Unreachable**: 
 | "Your phone's clock is out of sync. Turn on automatic date and time in your phone settings." | Turn on automatic date and time |
 | "GPS signal is weak (need <50m). Waiting for a stronger signal..." | Wait for a better fix, or move somewhere with a clearer sky view |
 | "Device clock error. Power-cycle your device to reset it." (or the server's own wording) | Power-cycle your radio |
-| "Zone is at TX capacity. Only Passive mode works here." | Use Passive Mode, or try later |
+| “This session has no TX slot.” | Use Discovery or Trace. To send flood pings, reconnect when a slot is available. |
 | "This zone is currently disabled. Try again later." | Try later |
 | "Rate limited. Please slow down." | Wait a moment before reconnecting |
 | "Service is under maintenance. Try again later." | Use Offline Mode during maintenance |
@@ -124,8 +124,8 @@ A hint under the buttons explains most blocks. Check these requirements:
 - **No GPS lock** ("Waiting for GPS") — App needs a valid GPS position
 - **GPS accuracy too low** ("GPS signal is weak") — Accuracy is worse than 100m. Move to a location with better reception.
 - **Airborne** ("Airborne, wardriving blocked") — Wardriving from an aircraft is blocked
-- **Passive only (Offline Mode)** — TX pings are not available in Offline Mode. Only discovery and passive RX work offline.
-- **Passive only (zone full)** — All TX slots in your zone are taken, or the region allows no TX. You can still use Passive Mode.
+- **Offline Mode** saves Discovery and Trace data locally. Go online and connect with a TX slot to send flood pings.
+- **Flood unavailable** means Send Ping, Active and Hybrid are unavailable. If all TX slots are taken, reconnect when one is free. If the regional admin has disabled Flood Traffic, use Discovery or Trace.
 - **Controls locked** — A ping is in progress (its 5-second listening window). The buttons do not wait for the upload.
 - **Cooldown active** — Brief cooldown after a manual ping (15s) or after stopping Active/Hybrid Mode (5s)
 
@@ -140,7 +140,7 @@ A hint under the buttons explains most blocks. Check these requirements:
 
 **Solutions:**
 
-- Try Passive/Discovery Mode to query repeaters directly
+- Try Discovery Mode to query nearby repeaters directly
 - Check antenna connection
 - Move to a location with known repeater coverage
 

@@ -10,7 +10,7 @@ The source code is on [GitHub](https://github.com/MeshMapper/MeshMapper_Flutter_
 
 - [**Getting Started**](app_getting_started.md) - Installation, first launch, and your first ping
 - [**App Tabs**](app_tabs.md) - Detailed walkthrough of the Map, Log, History, Connect, and Settings tabs
-- [**Wardriving Modes**](app_wardriving_modes.md) - Manual, Hybrid, Passive, Active, and Trace modes explained
+- [**Wardriving Modes**](app_wardriving_modes.md) - Manual, Hybrid, Discovery, Active, and Trace modes explained
 - [**Settings Reference**](app_settings_reference.md) - Every setting explained
 - [**Connection Guide**](app_connection_guide.md) - Device scanning, the 9-step connection process, reconnection, and offline mode
 - [**How It Works**](app_how_it_works.md) - Technical deep-dive into radio communication, packet filtering, and data pipelines

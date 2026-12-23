@@ -17,7 +17,7 @@ The first tab you see after signing in.
 
   - **Region Statistics:** Total Data Points, Bidirectional, TX Only, RX Only, Discovery, Dead, Dropped, Active Repeaters, Est. Coverage and Contributors. Click **Refresh** to update them.
   - **Active Sessions:** Who is wardriving in your region right now, with Status, Last Active and Pings (click **Calc** to count them).
-  - **Capacity:** Shows **Active**, **Transmitting** (slots used out of slots available) and **Passive** sessions. Group panels show **Group TX slots**.
+  - **Capacity:** Shows active sessions **With a slot** and **Without a slot**. The group panel shows **Group flood slots**. A slot can be in use even when the driver is running Discovery.
   - **Kick:** Ends a session that is stuck or holding a slot it doesn't need.
 
 ## Data Management
@@ -482,8 +482,8 @@ Wardriving rules are set per radio channel, one row each. The **\*** row covers 
 
 | Column | What it does |
 | --- | --- |
-| **Slots** | How many people can transmit on that channel at once. **0** makes it listen-only. |
-| **Flood** | **Off** turns off Active and Hybrid modes, so wardrivers can only listen. Forces Slots to 0. |
+| **Slots** | How many sessions can hold a TX slot on this preset at once. At **0**, Discovery and Trace still work. |
+| **Flood** | **Off** sets Slots to 0 and disables Send Ping, Active and Hybrid. Discovery and Trace remain available. |
 | **Path B** | App Path Bytes: **Device**, **2** or **3**. Tells the app what path width to set. It doesn't change repeaters. See [Multi-Byte Repeaters](multibyte.md). |
 | **Hybrid** | Forces Hybrid mode (turns off Active mode). Try it if your mesh drops packets from heavy traffic. |
 | **DISC drop** | When on, Discovery pings that get no reply show as DROP (red). When off, they don't show. |

@@ -2,10 +2,13 @@
 
 MeshMapper offers four automated wardriving modes plus manual pinging. Each mode serves a different purpose, and choosing the right one depends on your goals and environment.
 
-While a mode runs, its button turns green with an **Active** label underneath, and the button text counts down what happens next: **Next ping Ns**, **Next disc Ns**, **Listening Ns**, **Deferred Ns**, **Skipped Ns** or **Stopping Ns**. A small **Scopes** badge appears on the running Passive or Hybrid button while [Scope Discovery](app_settings_reference.md#scope-discovery) is asking repeaters for their scopes.
+!!! info "Using an older app?"
+    In 1.5.0, look for **Discovery Mode** and the radar icon. On older versions, tap **Passive Mode** with the ear icon. They work the same way.
+
+While a mode runs, its button turns green with an **Active** label underneath, and the button text counts down what happens next: **Next ping Ns**, **Next disc Ns**, **Listening Ns**, **Deferred Ns**, **Skipped Ns** or **Stopping Ns**. A small **Scopes** badge appears on the running Discovery or Hybrid button while [Scope Discovery](app_settings_reference.md#scope-discovery) is asking repeaters for their scopes.
 
 !!! info "Coming in the next app and server release"
-    [Repeater advert uploads](app_how_it_works.md#repeater-adverts) will be on by default in Hybrid, Passive, Active and Trace modes. If you're offline, the app will save them for later upload. Listening for adverts uses no extra radio transmissions.
+    [Repeater advert uploads](app_how_it_works.md#repeater-adverts) will be on by default in Hybrid, Discovery, Active and Trace modes. If you're offline, the app will save them for later upload. Listening for adverts uses no extra radio transmissions.
 
 ---
 
@@ -59,15 +62,17 @@ The button only appears while **Flood Traffic** is on. Flood Traffic is off on a
 
 ---
 
-## Passive Mode
+<a id="passive-mode"></a>
 
-No channel messages (no mesh flooding at all). Sends **discovery requests** every 30 seconds and listens to other mesh traffic.
+## Discovery Mode
 
-**To start:** Tap the **Passive Mode** button (ear icon) in the Controls panel.
+Discovery sends a zero-hop request to nearby repeaters every 30 seconds and records mesh traffic your radio hears. Repeaters answer directly without forwarding the request.
+
+**To start:** Tap **Discovery Mode** (radar icon) in the Controls panel.
 
 **What happens:**
 
-1. Every 30 seconds, sends a zero-hop discovery request (direct query, not a broadcast). Like the other auto modes, it skips the request if you have not moved your minimum ping distance, and, only if **Delay only flood pings** is turned off, defers it in squares with recent coverage ([Smart Pinging](#smart-pinging)). With the switch on (the default), Passive Mode is never deferred.
+1. The app skips a request if you have not moved the minimum ping distance. [Smart Pinging](#smart-pinging) can defer requests in recently covered squares only when **Delay only flood pings** is off.
 2. Repeaters/rooms respond with node type, public key, and signal quality (local + remote SNR/RSSI)
 3. Responses are collected for 7 seconds and deduplicated by public key. CARpeaters are filtered out: anything received at -30 dBm or stronger, your own CARpeater (matched by its full public key), and any CARpeater on your region's shared list.
 4. The app also listens to other mesh traffic it hears (RX)
@@ -78,7 +83,7 @@ No channel messages (no mesh flooding at all). Sends **discovery requests** ever
 **When to use:** Map repeater locations without flooding the mesh. Also available when your zone is at TX capacity (see [TX Capacity Limits](#tx-capacity-limits)).
 
 !!! warning "Firmware requirement"
-    Discovery requests require repeater firmware **1.10 or newer**. Repeaters on older firmware will not respond to discovery requests in Passive or Hybrid Mode.
+    Discovery requests require repeater firmware **1.10 or newer**. Repeaters on older firmware will not respond to discovery requests in Discovery or Hybrid Mode.
 
 ---
 
@@ -122,7 +127,7 @@ Targets a **specific repeater** by hex ID for focused signal testing.
 
 ## Smart Pinging
 
-Smart Pinging holds back auto pings in squares that MeshMapper has already mapped recently, so your airtime goes where it adds something new. It is **on by default** and applies to Hybrid, Passive and Active modes. In Passive mode it only holds discovery requests when **Delay only flood pings** is turned off.
+Smart Pinging holds back auto pings in squares that MeshMapper has already mapped recently, so your airtime goes where it adds something new. It is **on by default** and applies to Hybrid, Discovery and Active modes. In Discovery mode it only holds discovery requests when **Delay only flood pings** is turned off.
 
 **What happens:**
 
@@ -158,14 +163,16 @@ To turn Smart Pinging off or change the window, see [Smart Pinging](app_settings
 
 Regional admins set a **maximum number of active TX wardrivers** (slots) for each radio preset in their region. This prevents too many users from flooding the mesh at once. A preset the admin has not set up gets 0 slots, flood traffic turned off and a 60-second minimum interval.
 
+Your session holds its slot until you disconnect or the session expires. Switching modes or stopping automatic pings keeps that slot, even if the zone fills up.
+
 !!! note "Regions can disable flood traffic entirely"
-    Some regions disable flood (TX) wardriving traffic altogether. In those zones the **Flood Traffic** setting is locked off and shows as set by the regional admin, the Active/Hybrid and Send Ping buttons are hidden, and Passive and Trace modes are the available options.
+    If your region disables flood traffic, **Flood Traffic** is locked off. Send Ping, Active and Hybrid are unavailable. Discovery and Trace still work.
 
-**When the zone is at capacity:**
+**When you connect without a TX slot:**
 
-- **Send Ping and the Hybrid / Active Mode button are hidden** (they all send TX channel messages)
-- **Passive Mode and Trace Mode still work**
-- Tapping the zone chip in the Map tab's status bar explains that the zone is at capacity
+- **Send Ping, Hybrid and Active are unavailable.**
+- **Discovery Mode and Trace Mode still work**
+- Tap the zone chip on the Map tab to see why your session has no TX slot.
 
 **To get a TX slot:**
 
@@ -180,8 +187,8 @@ Regional admins set a **maximum number of active TX wardrivers** (slots) for eac
 |----------|-----------------|
 | General wardriving (driving/walking) | Hybrid Mode |
 | Mapping coverage in a new area | Hybrid Mode |
-| Finding nearby repeaters without mesh traffic | Passive Mode |
-| Zone at TX capacity | Passive Mode (or Trace Mode) |
+| Finding nearby repeaters without flooding the mesh | Discovery Mode |
+| Zone at TX capacity | Discovery Mode (or Trace Mode) |
 | Testing signal to a specific repeater | Trace Mode |
 | Quick spot-check at one location | Manual Ping |
 
