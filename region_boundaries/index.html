@@ -2492,7 +2492,7 @@
 
 <h1 id="defining-a-regions-boundary">Defining a Region's Boundary<a class="headerlink" href="#defining-a-regions-boundary" title="Permanent link">¶</a></h1>
 <p>Every region needs a boundary. It decides where wardriving counts for the region, and what's drawn as the region's border on the map.</p>
-<p>The easiest way is <strong>Load Boundary</strong>, which builds the boundary from real state/province, county or local borders from OpenStreetMap. You can also draw one by hand. A region is its boundary: there is no radius, and a region can't be saved without a boundary.</p>
+<p>The easiest way is <strong>Load Boundary</strong>, which builds the boundary from real state/province, county or local borders. You can also draw one by hand. A region is its boundary: there is no radius, and a region can't be saved without a boundary.</p>
 <div class="admonition tip">
 <p class="admonition-title">Coordinate with your neighbours</p>
 <p>Regions can't overlap and shouldn't leave gaps between them, so coordinate with neighbouring region administrators. Following the same borders (e.g. county lines) lets wardrivers cross from one region to the next without interruption.</p>
@@ -2512,14 +2512,15 @@
 <h2 id="load-boundary-recommended">Load Boundary (Recommended)<a class="headerlink" href="#load-boundary-recommended" title="Permanent link">¶</a></h2>
 <ol>
 <li>Check the <strong>Country</strong> code (two letters) above the map.</li>
-<li><strong>Drag the pin</strong> to the middle of your region. The borders around it load automatically, or click <strong>Load Boundary</strong> (shown on the map as <strong>Auto Boundary</strong> in the admin panel).</li>
-<li>Choose a level: <strong>State/Prov</strong>, <strong>County</strong> (default) or <strong>Local</strong> (municipality, where available; otherwise County is used).</li>
+<li><strong>Drag the pin</strong> to the middle of your region. The borders around it load automatically, or click <strong>Load Boundary</strong>.</li>
+<li>Choose <strong>State/Prov</strong>, <strong>County</strong> (default) or <strong>Local</strong> for smaller areas where available.</li>
 <li><strong>Click the green areas</strong> you want, or Ctrl/Shift-drag a box around several. Use the arrows around the pin to load more areas.</li>
 <li>Click <strong>Use selected</strong> to merge them into one boundary.</li>
 </ol>
 <p>On the map, <strong>purple</strong> is existing regions, <strong>green</strong> is areas you can pick, and <strong>blue</strong> is your selection. Areas that belong to another region can't be picked.</p>
-<p>The <strong>OSM | GB</strong> switch picks the source: OpenStreetMap (default) or geoBoundaries (cut at the shoreline).</p>
+<p>When there are no borders at your chosen level, the editor tries the next broader level. If loading fails, try again or draw by hand. Clicking the same arrow again retries the same area.</p>
 <h3 id="coastlines-and-islands">Coastlines and Islands<a class="headerlink" href="#coastlines-and-islands" title="Permanent link">¶</a></h3>
+<p>Some unincorporated areas have separate islands. Pick the islands you need, then click <strong>Use selected</strong>.</p>
 <ul>
 <li><strong>Fill water between</strong> (under <strong>Advanced</strong>): when merging, fills water between islands and the mainland.</li>
 <li><strong>Extend over water</strong>: sketch an area over water and add it to the boundary.</li>
