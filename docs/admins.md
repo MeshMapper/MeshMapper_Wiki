@@ -529,7 +529,7 @@ Where your region is and what counts as inside it. See [Defining a Region's Boun
 
   - **Center of Region:** A pin you can drag.
   - **Country:** The two-letter country code.
-  - **Auto Boundary:** Loads real borders from OpenStreetMap (or geoBoundaries). Drag the pin, pick **State/Prov**, **County** or **Local**, click the areas you want, then click **Use selected**.
+  - **Load Boundary:** Loads nearby administrative borders. Drag the pin, pick **State/Prov**, **County** or **Local**, click the areas you want, then click **Use selected**.
   - **Draw Boundary** (under Advanced Mapping): Draw or edit the boundary by hand.
   - **Import GeoJSON:** Paste a `Polygon`, `MultiPolygon`, `Feature` or `FeatureCollection`. Only use custom GeoJSON in special cases.
   - **Export GeoJSON:** Downloads the current boundary. Do this before a big change.

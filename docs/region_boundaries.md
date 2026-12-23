@@ -2,7 +2,7 @@
 
 Every region needs a boundary. It decides where wardriving counts for the region, and what's drawn as the region's border on the map.
 
-The easiest way is **Load Boundary**, which builds the boundary from real state/province, county or local borders from OpenStreetMap. You can also draw one by hand. A region is its boundary: there is no radius, and a region can't be saved without a boundary.
+The easiest way is **Load Boundary**, which builds the boundary from real state/province, county or local borders. You can also draw one by hand. A region is its boundary: there is no radius, and a region can't be saved without a boundary.
 
 !!! tip "Coordinate with your neighbours"
     Regions can't overlap and shouldn't leave gaps between them, so coordinate with neighbouring region administrators. Following the same borders (e.g. county lines) lets wardrivers cross from one region to the next without interruption.
@@ -29,16 +29,18 @@ If the two maps disagree about where the border belongs, see [how to agree on a 
 ## Load Boundary (Recommended)
 
   1. Check the **Country** code (two letters) above the map.
-  2. **Drag the pin** to the middle of your region. The borders around it load automatically, or click **Load Boundary** (shown on the map as **Auto Boundary** in the admin panel).
-  3. Choose a level: **State/Prov**, **County** (default) or **Local** (municipality, where available; otherwise County is used).
+  2. **Drag the pin** to the middle of your region. The borders around it load automatically, or click **Load Boundary**.
+  3. Choose **State/Prov**, **County** (default) or **Local** for smaller areas where available.
   4. **Click the green areas** you want, or Ctrl/Shift-drag a box around several. Use the arrows around the pin to load more areas.
   5. Click **Use selected** to merge them into one boundary.
 
 On the map, **purple** is existing regions, **green** is areas you can pick, and **blue** is your selection. Areas that belong to another region can't be picked.
 
-The **OSM | GB** switch picks the source: OpenStreetMap (default) or geoBoundaries (cut at the shoreline).
+When there are no borders at your chosen level, the editor tries the next broader level. If loading fails, try again or draw by hand. Clicking the same arrow again retries the same area.
 
 ### Coastlines and Islands
+
+Some unincorporated areas have separate islands. Pick the islands you need, then click **Use selected**.
 
   - **Fill water between** (under **Advanced**): when merging, fills water between islands and the mainland.
   - **Extend over water**: sketch an area over water and add it to the boundary.
