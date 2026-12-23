@@ -956,10 +956,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#passive-mode" class="md-nav__link">
+  <a href="#discovery-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Passive Mode
+        Discovery Mode
       
     </span>
   </a>
@@ -2451,10 +2451,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#passive-mode" class="md-nav__link">
+  <a href="#discovery-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Passive Mode
+        Discovery Mode
       
     </span>
   </a>
@@ -2568,10 +2568,14 @@
 
 <h1 id="wardriving-modes">Wardriving Modes<a class="headerlink" href="#wardriving-modes" title="Permanent link">¶</a></h1>
 <p>MeshMapper offers four automated wardriving modes plus manual pinging. Each mode serves a different purpose, and choosing the right one depends on your goals and environment.</p>
-<p>While a mode runs, its button turns green with an <strong>Active</strong> label underneath, and the button text counts down what happens next: <strong>Next ping Ns</strong>, <strong>Next disc Ns</strong>, <strong>Listening Ns</strong>, <strong>Deferred Ns</strong>, <strong>Skipped Ns</strong> or <strong>Stopping Ns</strong>. A small <strong>Scopes</strong> badge appears on the running Passive or Hybrid button while <a href="../app_settings_reference/#scope-discovery">Scope Discovery</a> is asking repeaters for their scopes.</p>
+<div class="admonition info">
+<p class="admonition-title">Using an older app?</p>
+<p>In 1.5.0, look for <strong>Discovery Mode</strong> and the radar icon. On older versions, tap <strong>Passive Mode</strong> with the ear icon. They work the same way.</p>
+</div>
+<p>While a mode runs, its button turns green with an <strong>Active</strong> label underneath, and the button text counts down what happens next: <strong>Next ping Ns</strong>, <strong>Next disc Ns</strong>, <strong>Listening Ns</strong>, <strong>Deferred Ns</strong>, <strong>Skipped Ns</strong> or <strong>Stopping Ns</strong>. A small <strong>Scopes</strong> badge appears on the running Discovery or Hybrid button while <a href="../app_settings_reference/#scope-discovery">Scope Discovery</a> is asking repeaters for their scopes.</p>
 <div class="admonition info">
 <p class="admonition-title">Coming in the next app and server release</p>
-<p><a href="../app_how_it_works/#repeater-adverts">Repeater advert uploads</a> will be on by default in Hybrid, Passive, Active and Trace modes. If you're offline, the app will save them for later upload. Listening for adverts uses no extra radio transmissions.</p>
+<p><a href="../app_how_it_works/#repeater-adverts">Repeater advert uploads</a> will be on by default in Hybrid, Discovery, Active and Trace modes. If you're offline, the app will save them for later upload. Listening for adverts uses no extra radio transmissions.</p>
 </div>
 <hr>
 <h2 id="manual-ping">Manual Ping<a class="headerlink" href="#manual-ping" title="Permanent link">¶</a></h2>
@@ -2610,12 +2614,13 @@
 <p>The discovery half requires repeater firmware <strong>1.10 or newer</strong>. Repeaters on older firmware will not respond to discovery requests, but will still echo your channel messages normally. TX pings work with any firmware version.</p>
 </div>
 <hr>
-<h2 id="passive-mode">Passive Mode<a class="headerlink" href="#passive-mode" title="Permanent link">¶</a></h2>
-<p>No channel messages (no mesh flooding at all). Sends <strong>discovery requests</strong> every 30 seconds and listens to other mesh traffic.</p>
-<p><strong>To start:</strong> Tap the <strong>Passive Mode</strong> button (ear icon) in the Controls panel.</p>
+<p><a id="passive-mode"></a></p>
+<h2 id="discovery-mode">Discovery Mode<a class="headerlink" href="#discovery-mode" title="Permanent link">¶</a></h2>
+<p>Discovery sends a zero-hop request to nearby repeaters every 30 seconds and records mesh traffic your radio hears. Repeaters answer directly without forwarding the request.</p>
+<p><strong>To start:</strong> Tap <strong>Discovery Mode</strong> (radar icon) in the Controls panel.</p>
 <p><strong>What happens:</strong></p>
 <ol>
-<li>Every 30 seconds, sends a zero-hop discovery request (direct query, not a broadcast). Like the other auto modes, it skips the request if you have not moved your minimum ping distance, and, only if <strong>Delay only flood pings</strong> is turned off, defers it in squares with recent coverage (<a href="#smart-pinging">Smart Pinging</a>). With the switch on (the default), Passive Mode is never deferred.</li>
+<li>The app skips a request if you have not moved the minimum ping distance. <a href="#smart-pinging">Smart Pinging</a> can defer requests in recently covered squares only when <strong>Delay only flood pings</strong> is off.</li>
 <li>Repeaters/rooms respond with node type, public key, and signal quality (local + remote SNR/RSSI)</li>
 <li>Responses are collected for 7 seconds and deduplicated by public key. CARpeaters are filtered out: anything received at -30 dBm or stronger, your own CARpeater (matched by its full public key), and any CARpeater on your region's shared list.</li>
 <li>The app also listens to other mesh traffic it hears (RX)</li>
@@ -2625,7 +2630,7 @@
 <p><strong>When to use:</strong> Map repeater locations without flooding the mesh. Also available when your zone is at TX capacity (see <a href="#tx-capacity-limits">TX Capacity Limits</a>).</p>
 <div class="admonition warning">
 <p class="admonition-title">Firmware requirement</p>
-<p>Discovery requests require repeater firmware <strong>1.10 or newer</strong>. Repeaters on older firmware will not respond to discovery requests in Passive or Hybrid Mode.</p>
+<p>Discovery requests require repeater firmware <strong>1.10 or newer</strong>. Repeaters on older firmware will not respond to discovery requests in Discovery or Hybrid Mode.</p>
 </div>
 <hr>
 <h2 id="active-mode">Active Mode<a class="headerlink" href="#active-mode" title="Permanent link">¶</a></h2>
@@ -2658,7 +2663,7 @@
 <p><strong>When to use:</strong> Antenna alignment, evaluating a specific repeater's coverage, diagnosing signal quality to a particular node. Trace Mode also works when your zone is full or your region has turned flood traffic off.</p>
 <hr>
 <h2 id="smart-pinging">Smart Pinging<a class="headerlink" href="#smart-pinging" title="Permanent link">¶</a></h2>
-<p>Smart Pinging holds back auto pings in squares that MeshMapper has already mapped recently, so your airtime goes where it adds something new. It is <strong>on by default</strong> and applies to Hybrid, Passive and Active modes. In Passive mode it only holds discovery requests when <strong>Delay only flood pings</strong> is turned off.</p>
+<p>Smart Pinging holds back auto pings in squares that MeshMapper has already mapped recently, so your airtime goes where it adds something new. It is <strong>on by default</strong> and applies to Hybrid, Discovery and Active modes. In Discovery mode it only holds discovery requests when <strong>Delay only flood pings</strong> is turned off.</p>
 <p><strong>What happens:</strong></p>
 <ol>
 <li>While you are connected, the app keeps MeshMapper's recent coverage for the area around you loaded.</li>
@@ -2688,15 +2693,16 @@
 <hr>
 <h2 id="tx-capacity-limits">TX Capacity Limits<a class="headerlink" href="#tx-capacity-limits" title="Permanent link">¶</a></h2>
 <p>Regional admins set a <strong>maximum number of active TX wardrivers</strong> (slots) for each radio preset in their region. This prevents too many users from flooding the mesh at once. A preset the admin has not set up gets 0 slots, flood traffic turned off and a 60-second minimum interval.</p>
+<p>Your session holds its slot until you disconnect or the session expires. Switching modes or stopping automatic pings keeps that slot, even if the zone fills up.</p>
 <div class="admonition note">
 <p class="admonition-title">Regions can disable flood traffic entirely</p>
-<p>Some regions disable flood (TX) wardriving traffic altogether. In those zones the <strong>Flood Traffic</strong> setting is locked off and shows as set by the regional admin, the Active/Hybrid and Send Ping buttons are hidden, and Passive and Trace modes are the available options.</p>
+<p>If your region disables flood traffic, <strong>Flood Traffic</strong> is locked off. Send Ping, Active and Hybrid are unavailable. Discovery and Trace still work.</p>
 </div>
-<p><strong>When the zone is at capacity:</strong></p>
+<p><strong>When you connect without a TX slot:</strong></p>
 <ul>
-<li><strong>Send Ping and the Hybrid / Active Mode button are hidden</strong> (they all send TX channel messages)</li>
-<li><strong>Passive Mode and Trace Mode still work</strong></li>
-<li>Tapping the zone chip in the Map tab's status bar explains that the zone is at capacity</li>
+<li><strong>Send Ping, Hybrid and Active are unavailable.</strong></li>
+<li><strong>Discovery Mode and Trace Mode still work</strong></li>
+<li>Tap the zone chip on the Map tab to see why your session has no TX slot.</li>
 </ul>
 <p><strong>To get a TX slot:</strong></p>
 <ul>
@@ -2722,12 +2728,12 @@
 <td>Hybrid Mode</td>
 </tr>
 <tr>
-<td>Finding nearby repeaters without mesh traffic</td>
-<td>Passive Mode</td>
+<td>Finding nearby repeaters without flooding the mesh</td>
+<td>Discovery Mode</td>
 </tr>
 <tr>
 <td>Zone at TX capacity</td>
-<td>Passive Mode (or Trace Mode)</td>
+<td>Discovery Mode (or Trace Mode)</td>
 </tr>
 <tr>
 <td>Testing signal to a specific repeater</td>

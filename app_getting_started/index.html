@@ -2633,8 +2633,8 @@
 <p><strong>Coverage zone</strong> — The status bar shows your zone status:</p>
 </li>
 <li>Green zone code (like "YOW") = you are in a zone and TX is allowed</li>
-<li>Red zone code = you are in a zone but TX is at capacity (Passive Mode only)</li>
-<li>Blue zone code = your region has flood traffic turned off (Passive and Trace only)</li>
+<li>Red zone code = your session has no TX slot. Discovery and Trace still work.</li>
+<li>Blue zone code = your region has turned off flood traffic. Discovery and Trace still work.</li>
 <li>Grey zone code = you are in a zone but not yet connected</li>
 <li>Orange dash = you are outside any zone</li>
 <li>Orange "GPS..." = GPS is still searching</li>
@@ -2642,7 +2642,7 @@
 <p>If your device model was not recognised, you may also need to pick a power level on the Connect tab (the panel says "Select power level in Connect tab").</p>
 <div class="admonition note">
 <p class="admonition-title">Flood traffic</p>
-<p>Send Ping, Active Mode, and Hybrid Mode send flood traffic, so they only appear when your region allows it. Regions that have not been set up yet have flood traffic turned off by default. When flood traffic is off, or the zone is at capacity, those buttons are hidden and only Passive and Trace are available.</p>
+<p>Send Ping, Active and Hybrid share the TX slot assigned when you connect. They also require Flood Traffic. If the region has disabled flood traffic or your session has no slot, you can still use Discovery and Trace.</p>
 </div>
 <p>Once both are set, tap <strong>Send Ping</strong>:</p>
 <ul>
@@ -2674,7 +2674,7 @@
 <hr>
 <h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="../app_wardriving_modes/"><strong>Wardriving Modes</strong></a> — Learn about Hybrid, Passive, Active, and Trace modes</li>
+<li><a href="../app_wardriving_modes/"><strong>Wardriving Modes</strong></a> — Learn about Hybrid, Discovery, Active, and Trace modes</li>
 <li><a href="../app_tabs/"><strong>App Tabs</strong></a> — Detailed walkthrough of each tab</li>
 <li><a href="../app_settings_reference/"><strong>Settings Reference</strong></a> — Every setting explained</li>
 <li><a href="../app_connection_guide/"><strong>Connection Guide</strong></a> — Deep dive into connection, reconnection, and offline mode</li>

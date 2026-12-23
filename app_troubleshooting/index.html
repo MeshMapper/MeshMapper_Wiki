@@ -2908,8 +2908,8 @@
 <td>Power-cycle your radio</td>
 </tr>
 <tr>
-<td>"Zone is at TX capacity. Only Passive mode works here."</td>
-<td>Use Passive Mode, or try later</td>
+<td>“This session has no TX slot.”</td>
+<td>Use Discovery or Trace. To send flood pings, reconnect when a slot is available.</td>
 </tr>
 <tr>
 <td>"This zone is currently disabled. Try again later."</td>
@@ -2985,8 +2985,8 @@
 <li><strong>No GPS lock</strong> ("Waiting for GPS") — App needs a valid GPS position</li>
 <li><strong>GPS accuracy too low</strong> ("GPS signal is weak") — Accuracy is worse than 100m. Move to a location with better reception.</li>
 <li><strong>Airborne</strong> ("Airborne, wardriving blocked") — Wardriving from an aircraft is blocked</li>
-<li><strong>Passive only (Offline Mode)</strong> — TX pings are not available in Offline Mode. Only discovery and passive RX work offline.</li>
-<li><strong>Passive only (zone full)</strong> — All TX slots in your zone are taken, or the region allows no TX. You can still use Passive Mode.</li>
+<li><strong>Offline Mode</strong> saves Discovery and Trace data locally. Go online and connect with a TX slot to send flood pings.</li>
+<li><strong>Flood unavailable</strong> means Send Ping, Active and Hybrid are unavailable. If all TX slots are taken, reconnect when one is free. If the regional admin has disabled Flood Traffic, use Discovery or Trace.</li>
 <li><strong>Controls locked</strong> — A ping is in progress (its 5-second listening window). The buttons do not wait for the upload.</li>
 <li><strong>Cooldown active</strong> — Brief cooldown after a manual ping (15s) or after stopping Active/Hybrid Mode (5s)</li>
 </ul>
@@ -3000,7 +3000,7 @@
 </ul>
 <p><strong>Solutions:</strong></p>
 <ul>
-<li>Try Passive/Discovery Mode to query repeaters directly</li>
+<li>Try Discovery Mode to query nearby repeaters directly</li>
 <li>Check antenna connection</li>
 <li>Move to a location with known repeater coverage</li>
 </ul>

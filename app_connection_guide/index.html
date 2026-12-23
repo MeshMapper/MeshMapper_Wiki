@@ -2748,9 +2748,9 @@
 <p>MeshMapper uses a zone-based authentication system. The server checks your GPS coordinates and tells you which zone you are in (if any). Each zone has a code (like "YOW" for Ottawa) and a set of rules configured by the regional admin:</p>
 <p><strong>Session permissions:</strong></p>
 <ul>
-<li><strong>TX Allowed</strong>: Whether you can send channel messages. If the zone is at TX capacity, you are limited to Passive and Trace modes.</li>
+<li><strong>TX Allowed</strong>: Your session has permission to send flood pings. Send Ping, Active and Hybrid also require Flood Traffic to be enabled. Discovery and Trace work without a TX slot.</li>
 <li><strong>RX</strong>: Passive reception is always allowed</li>
-<li><strong>TX Slots Available</strong>: How many active wardrivers the zone can support simultaneously</li>
+<li><strong>TX Slots Available</strong>: How many more sessions can get a TX slot. If you already have a slot, you keep it when the count reaches zero.</li>
 <li><strong>Session Expiry</strong>: When your session expires (automatically refreshed via heartbeat)</li>
 </ul>
 <p><strong>Regional configuration:</strong></p>
@@ -2825,7 +2825,7 @@
 <p><strong>In Offline Mode:</strong></p>
 <ul>
 <li>Zone validation is skipped (zone chip shows a grey dash)</li>
-<li>Send Ping, Active and Hybrid are unavailable (they need an online session). Passive and Trace modes work.</li>
+<li>Send Ping, Active and Hybrid are unavailable (they need an online session). Discovery and Trace modes work.</li>
 <li>Ping data is saved to local session files, and the app saves your progress every 60 seconds</li>
 <li>Session files are named by date (e.g., "2026-03-20.json")</li>
 <li>Manage sessions in <strong>Settings &gt; Data &gt; Offline Sessions</strong></li>
@@ -2867,7 +2867,7 @@
 <ul>
 <li><strong>Android</strong>: Persistent foreground notification titled "MeshMapper - <em>Mode</em> Mode" (for example "MeshMapper - Hybrid Mode") with live stats. No sound or vibration.</li>
 <li>Active / Hybrid: <code>TX: N | RX: M | Queue: P</code></li>
-<li>Passive: <code>RX: M | Queue: P</code></li>
+<li>Discovery: <code>RX: M | Queue: P</code></li>
 <li>Trace: <code>Trace: N | RX: M | Queue: P</code></li>
 <li><strong>iOS</strong>: Uses declared background modes (bluetooth-central, location). For best results, enable "Background Location" in Settings to upgrade to "Always" location permission, which prevents iOS from throttling during extended sessions.</li>
 </ul>

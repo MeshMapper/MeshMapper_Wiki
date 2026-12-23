@@ -2702,6 +2702,7 @@
 
 <h1 id="custom-api-endpoint-third-party-developer-guide">Custom API Endpoint - Third-Party Developer Guide<a class="headerlink" href="#custom-api-endpoint-third-party-developer-guide" title="Permanent link">¶</a></h1>
 <p><strong>Upcoming app change.</strong> Read <code>power_dbm</code> when present. Older versions send only <code>power</code>. Both fields describe reported output, which may differ from the firmware setting. Neither field is included on DEFER or SCOPES.</p>
+<p><strong>Upcoming app change.</strong> Forwarded items do not carry <code>wire_tag</code> or <code>ping_counter</code>. Both are proof of a MeshMapper transmission and stay between the app and MeshMapper. Older versions send them on TX items, so ignore them when they arrive and do not require them.</p>
 <p>When a user enables Custom API Endpoint in MeshMapper settings, the app forwards successful ping uploads to your endpoint. This includes offline sessions uploaded later, in batches of up to 50 rows.</p>
 <p>Raw repeater adverts (<code>ADVERT</code>) stay between the app and MeshMapper. The app excludes them from live and offline forwarding. An advert-only upload sends no request to your endpoint.</p>
 <h2 id="request-format">Request Format<a class="headerlink" href="#request-format" title="Permanent link">¶</a></h2>
@@ -2838,16 +2839,6 @@
 <td><code>string</code></td>
 <td>Comma-separated repeater echoes: <code>"id(snr),id(snr)"</code> or <code>"None"</code> if no repeaters heard. IDs are upper-case hex: 2, 4 or 6 characters depending on the path's bytes per hop (8 is possible). SNR is in dB with two decimals, or <code>null</code> when the echo came through the user's own CARpeater (for example <code>"4E(null)"</code>).</td>
 </tr>
-<tr>
-<td><code>wire_tag</code></td>
-<td><code>string\|absent</code></td>
-<td>The encrypted tag the ping carried on air instead of its coordinates (e.g., <code>"MM:Ab3dEf9hIj"</code>). Only MeshMapper holds the key that decrypts it. Decrypted, it names the session and the ping that sent it, which is how MeshMapper matches a ping heard by an observer in another region back to its session (cross-region spillover). Can be absent: a TX that carried no tag, for example from an offline session saved by an older app version, has none.</td>
-</tr>
-<tr>
-<td><code>ping_counter</code></td>
-<td><code>integer\|absent</code></td>
-<td>The ping's number within the user's MeshMapper session. Sent only together with <code>wire_tag</code>.</td>
-</tr>
 </tbody>
 </table>
 <p>Echoes that reached the user through more than one repeater are not in <code>heard_repeats</code>. They arrive as separate <code>RX</code> items at the TX ping's location.</p>
@@ -2866,8 +2857,6 @@
   "external_antenna": false,
   "power_dbm": 22,
   "power": "0.16w",
-  "ping_counter": 42,
-  "wire_tag": "MM:Ab3dEf9hIj",
   "contact": "D873B1F2",
   "iata": "YOW"
 }
@@ -2887,8 +2876,6 @@
   "external_antenna": false,
   "power_dbm": 22,
   "power": "0.16w",
-  "ping_counter": 43,
-  "wire_tag": "MM:Kl2mNo4pQr",
   "contact": "D873B1F2",
   "iata": "YOW"
 }
@@ -3127,7 +3114,7 @@
 }
 </code></pre>
 <h2 id="batch-examples">Batch Examples<a class="headerlink" href="#batch-examples" title="Permanent link">¶</a></h2>
-<p>A forwarded batch can mix all the ping types above. <code>DEFER</code> items only appear while the user has Smart Pinging on (the default) in Active or Hybrid mode, or in Passive mode with Delay only flood pings turned off, so your endpoint must accept batches both with and without them. <code>SCOPES</code> items only appear while scope discovery is on, either enforced by the region or switched on by the user, so your endpoint must accept batches with and without them too. Dispatch on <code>type</code> and ignore any value you do not handle rather than rejecting the batch: a <code>4xx</code> is shown to the user as an error.</p>
+<p>A forwarded batch can mix all the ping types above. <code>DEFER</code> items only appear while the user has Smart Pinging on (the default) in Active or Hybrid mode, or in Discovery mode with Delay only flood pings turned off, so your endpoint must accept batches both with and without them. <code>SCOPES</code> items only appear while scope discovery is on, either enforced by the region or switched on by the user, so your endpoint must accept batches with and without them too. Dispatch on <code>type</code> and ignore any value you do not handle rather than rejecting the batch: a <code>4xx</code> is shown to the user as an error.</p>
 <p><strong>Batch without a DEFER</strong> (a TX ping and a passive RX observation):</p>
 <pre><code class="language-json">{
   "data": [
@@ -3145,8 +3132,6 @@
       "external_antenna": false,
       "power_dbm": 22,
       "power": "0.16w",
-      "ping_counter": 42,
-      "wire_tag": "MM:Ab3dEf9hIj",
       "contact": "D873B1F2",
       "iata": "YOW"
     },

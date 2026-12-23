@@ -3548,7 +3548,7 @@
 <ul>
 <li><strong>Region Statistics:</strong> Total Data Points, Bidirectional, TX Only, RX Only, Discovery, Dead, Dropped, Active Repeaters, Est. Coverage and Contributors. Click <strong>Refresh</strong> to update them.</li>
 <li><strong>Active Sessions:</strong> Who is wardriving in your region right now, with Status, Last Active and Pings (click <strong>Calc</strong> to count them).</li>
-<li><strong>Capacity:</strong> Shows <strong>Active</strong>, <strong>Transmitting</strong> (slots used out of slots available) and <strong>Passive</strong> sessions. Group panels show <strong>Group TX slots</strong>.</li>
+<li><strong>Capacity:</strong> Shows active sessions <strong>With a slot</strong> and <strong>Without a slot</strong>. The group panel shows <strong>Group flood slots</strong>. A slot can be in use even when the driver is running Discovery.</li>
 <li><strong>Kick:</strong> Ends a session that is stuck or holding a slot it doesn't need.</li>
 </ul>
 <h2 id="data-management">Data Management<a class="headerlink" href="#data-management" title="Permanent link">¶</a></h2>
@@ -4003,11 +4003,11 @@
 <tbody>
 <tr>
 <td><strong>Slots</strong></td>
-<td>How many people can transmit on that channel at once. <strong>0</strong> makes it listen-only.</td>
+<td>How many sessions can hold a TX slot on this preset at once. At <strong>0</strong>, Discovery and Trace still work.</td>
 </tr>
 <tr>
 <td><strong>Flood</strong></td>
-<td><strong>Off</strong> turns off Active and Hybrid modes, so wardrivers can only listen. Forces Slots to 0.</td>
+<td><strong>Off</strong> sets Slots to 0 and disables Send Ping, Active and Hybrid. Discovery and Trace remain available.</td>
 </tr>
 <tr>
 <td><strong>Path B</strong></td>
