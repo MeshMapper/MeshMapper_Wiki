@@ -1,6 +1,6 @@
 # MeshMapper Privacy Policy
 
-**Last updated 21 December 2026**
+**Last updated 22 December 2026**
 
 This policy covers the MeshMapper mobile app, including the 1.5 beta, our websites, regional maps and My MeshMapper portal. You can use a verified copy of the app without a portal account.
 
@@ -19,7 +19,7 @@ We use your Discord user ID to send you automated notifications, such as direct 
 
 If you create a **My MeshMapper** portal account, we store your chosen username, your display name, your email address (used for account verification and password resets), a hash of your password, and when the account was created and last signed in. Your email address is never displayed publicly and is not used for marketing.
 
-If you contact us through the region onboarding form or the contact form on the website, we receive the email address and message you provide.
+If you contact us through the region onboarding form or the contact form on the website, we receive the email address and message you provide. Master and Global administrators share the support inbox for general requests. Send privacy and account deletion requests directly to [admin@meshmapper.net](mailto:admin@meshmapper.net).
 
 ### Location and Coverage Data
 
@@ -63,7 +63,7 @@ Starting with version 1.5, the app checks whether this copy of MeshMapper can up
 - **Personal uploads.** If offered, you can authorize an installation through My MeshMapper. We record the portal account, consent and approval decision. Requests may be approved automatically or reviewed by an administrator. Signing in to manage a radio during a platform-verified drive does not attach your portal account to that drive.
 - **Investigations.** We privately link a signed drive to the uploading installation and any personal approval used. For a saved drive, we also record the original recording installation when verifiable, or flag older recordings and those made before enrollment. Only current Master Administrators can look up these links to review submissions and decide on upload access. They do not appear on maps or leaderboards.
 
-If your installation is blocked, you can still record offline. Choose **Request review by email** where offered, or email [admin@meshmapper.net](mailto:admin@meshmapper.net). The app opens a draft without adding installation identifiers or logs. You decide what to send.
+If your installation is blocked, you can still record offline. Choose **Request review by email** where offered, or email [support@meshmapper.net](mailto:support@meshmapper.net). The app opens a draft without adding installation identifiers or logs. You decide what to send.
 
 ## How We Use Your Information
 

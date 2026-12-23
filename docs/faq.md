@@ -10,6 +10,9 @@
 ??? question "How much does MeshMapper cost?"
     MeshMapper is completely free to use. The platform is community-driven and maintained by volunteers.
 
+??? question "How do I contact MeshMapper support?"
+    Email [support@meshmapper.net](mailto:support@meshmapper.net) or open **About → Contact Us** on the map. Master and Global administrators share the support inbox. For private account or privacy requests, email [admin@meshmapper.net](mailto:admin@meshmapper.net). Never include passwords, sign-in links or private keys.
+
 ??? question "How do I get my region added to MeshMapper?"
     Use the [new region form](onboarding.md). You need a valid email address and at least one observer sending data to the MeshMapper MQTT broker (see [MQTT setup](mqtt-main.md)). Linking Discord is optional.
 
@@ -60,7 +63,7 @@
     Not by default. TX pings sent on the #wardriving channel carry a short anonymous token instead of coordinates, and your GPS position travels only to the MeshMapper server over the internet. Anyone listening on the channel sees the token, not where you are. If you *want* your live position visible on the air (e.g., so local mesh users can follow your drive), enable **Broadcast My Coordinates** under Settings > Wardriving in the app.
 
 ??? question "Can I view or delete the data I have contributed?"
-    Yes. Create an account on the [My MeshMapper portal](portal.md), link your companion device (a quick cryptographic proof over USB or Bluetooth), and you can view your sessions, see your own pings on the map, set your leaderboard display name, and delete some or all of your contributed pings. To delete your account itself, contact admin@meshmapper.net.
+    Yes. Create an account on the [My MeshMapper portal](portal.md), link your companion device (a quick cryptographic proof over USB or Bluetooth), and you can view your sessions, see your own pings on the map, set your leaderboard display name, and delete some or all of your contributed pings. To delete your account, follow the [account deletion steps](privacy.md#delete-your-account).
 
 ??? question "Why isn't my recent data showing on the leaderboard?"
     Leaderboards and profile statistics are regenerated about once a day, so new contributions can take up to 24 hours to appear. The coverage map itself updates in near-real-time.
