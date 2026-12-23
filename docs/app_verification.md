@@ -21,15 +21,16 @@ Personal approval lets you upload your own drives from this installation. You ca
 1. Tap **Sign in with MeshMapper** on the verification screen, or **Sign in for uploads** in **Settings → Installation Status**.
 2. In the MeshMapper Portal, sign in or choose **Create an account**. Stay in the browser until you see **Request personal uploads?**
 3. Check the account name and permissions, then tap **Connect and request uploads**. Signing in alone doesn't give the app upload access.
-4. The portal opens MeshMapper automatically. If you stay in the browser, tap **Open MeshMapper**.
 
 ### If you're already signed in to the app
 
 1. Tap **Request personal uploads**. If you started from **Installation Status**, tap **Continue in browser** when prompted.
-2. Sign in to the portal with the same account you use in the app, then tap **Allow personal uploads**.
-3. If the portal doesn't reopen MeshMapper automatically, tap **Return to the app**.
+2. Sign in to the portal with the same account you use in the app.
+3. Check the account name, then tap **Request personal uploads**. You may see **Allow personal uploads** instead.
 
 ### Check the result
+
+The portal opens MeshMapper automatically. If you stay in the browser, tap **Open MeshMapper** or **Return to the app**. Check the app for the decision. The browser only confirms your choice.
 
 - **Personal uploads approved.** Check the account name, then tap **Back to Connect** or open the **Connect** tab. Connect your radio when you're ready.
 - **Awaiting approval.** An administrator needs to review your request. Open **Settings → Installation Status** and tap **Check approval** later.
