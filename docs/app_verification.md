@@ -14,13 +14,30 @@ MeshMapper checks whether this installation can upload drives before it connects
 
 ## Request personal uploads
 
-Personal approval lets you submit your own drives from this installation. You need a [My MeshMapper account](portal.md) for this option.
+Personal approval lets you upload your own drives from this installation. You can sign in to [My MeshMapper](portal.md) and request permission in **one browser visit**.
 
-1. Choose **Sign in with MeshMapper** and sign in through the MeshMapper Portal in your browser. If you're already signed in, choose **Request personal uploads**. On earlier 1.5 beta builds, open **Installation Status** and choose **Sign in for uploads**.
-2. Return to the app. Check the account shown under **Allow personal uploads?** If the prompt isn't open, choose **Request personal uploads** in **Settings → Installation Status**.
-3. Tap **Continue in browser** and confirm the request in the portal. Signing in by itself doesn't give the app upload permission.
-4. Return to MeshMapper to see the result. Some requests are approved automatically. If you see **Awaiting approval**, an administrator needs to review your request. Use **Check approval** in **Installation Status** to check again.
-5. Once approved, go back to **Connect** and connect to your radio. You can check which account approved uploads at any time in **Settings → Installation Status**.
+### If you need to sign in
+
+1. Tap **Sign in with MeshMapper** on the verification screen, or **Sign in for uploads** in **Settings → Installation Status**.
+2. In the MeshMapper Portal, sign in or choose **Create an account**. Stay in the browser until you see **Request personal uploads?**
+3. Check the account name and permissions, then tap **Connect and request uploads**. Signing in alone doesn't give the app upload access.
+4. The portal opens MeshMapper automatically. If you stay in the browser, tap **Open MeshMapper**.
+
+### If you're already signed in to the app
+
+1. Tap **Request personal uploads**. If you started from **Installation Status**, tap **Continue in browser** when prompted.
+2. Sign in to the portal with the same account you use in the app, then tap **Allow personal uploads**.
+3. If the portal doesn't reopen MeshMapper automatically, tap **Return to the app**.
+
+### Check the result
+
+- **Personal uploads approved.** Check the account name, then tap **Back to Connect** or open the **Connect** tab. Connect your radio when you're ready.
+- **Awaiting approval.** An administrator needs to review your request. Open **Settings → Installation Status** and tap **Check approval** later.
+- **Waiting for browser confirmation.** Finish the request in your browser. If you closed the tab, tap **Cancel request** in the app and start again.
+- **Couldn't confirm this request.** Sign in again to start a new request. You can do this from **Settings → Installation Status**.
+
+!!! note "Earlier 1.5 beta builds"
+    The portal may return you to the app after sign-in. If you see **Allow personal uploads?** in the app, tap **Continue in browser** to finish the request.
 
 You can withdraw permission in the portal under **Settings → Connected apps**. A new phone or a reinstall that loses the original key needs its own verification or approval.
 
