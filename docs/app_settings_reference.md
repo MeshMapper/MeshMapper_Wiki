@@ -7,6 +7,10 @@ Complete reference for every setting in MeshMapper. The Settings tab is a list o
 
 ---
 
+## Installation Status
+
+Check whether this installation can upload, retry verification or review a personal upload request. **Learn more** opens the [app verification guide](app_verification.md).
+
 ## General
 
 *Appearance, sounds, background location*

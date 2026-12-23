@@ -6,6 +6,10 @@ Common issues and how to resolve them.
 
 ## Connection Issues
 
+### Verification stops before the radio connects
+
+Open **Settings → Installation Status**. The [app verification guide](app_verification.md) explains Android key errors, personal upload requests and how to record offline while you wait.
+
 ### "No devices found" when scanning
 
 **Possible causes:**
