@@ -13,8 +13,8 @@ into the Release Notes block of mkdocs.yml. The menu is edited as text, never
 parsed and re-dumped: mkdocs.yml holds YAML the stdlib cannot read safely and
 is edited by hand elsewhere.
 
-`check` runs `mkdocs build --strict` (the wiki deploy's own gate) into a
-throwaway directory.
+`check` looks for menu entries without a page, then runs `zensical build
+--strict` (the wiki deploy's own gate).
 """
 from __future__ import annotations
 
@@ -23,7 +23,6 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -31,14 +30,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PRODUCTS = {'app': 'App', 'server': 'Server'}
 
-DEFAULT_MKDOCS = '~/.venvs/mkdocs/bin/mkdocs'
+DEFAULT_ZENSICAL = '~/.venvs/zensical/bin/zensical'
 
 MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July',
           'August', 'September', 'October', 'November', 'December')
 
 SECTIONS = ('## ✨ New', '## 🐛 Fixes')
 
-# The wiki runs mkdocs-macros, which executes these in page text.
+# The wiki runs the macros plugin, which executes these in page text.
 MACRO_TOKENS = ('{{', '{%', '{#')
 
 NAV_BLOCK = '  - Release Notes:'
@@ -49,6 +48,7 @@ _VERSION_RE = re.compile(r'v([0-9]+)\.([0-9]+)\.([0-9]+)')
 _COVERS_RE = re.compile(r'(v[0-9]+\.[0-9]+\.[0-9]+)\.\.(v[0-9]+\.[0-9]+\.[0-9]+)')
 _ISO_DATE_RE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
 _ENTRY_RE = re.compile(r'^ {%d}- (v[0-9]+\.[0-9]+\.[0-9]+):' % NAV_ENTRY_INDENT)
+_NAV_PAGE_RE = re.compile(r'^ +- .*: (\S+\.md)\s*$', re.M)
 
 
 class DuplicateVersion(ValueError):
@@ -96,7 +96,7 @@ def check_body(body: str) -> None:
     for token in MACRO_TOKENS:
         if token in body:
             raise ValueError(
-                'notes contain %r; the wiki runs mkdocs-macros and would '
+                'notes contain %r; the wiki runs the macros plugin and would '
                 'execute it. Reword it.' % token)
     lines = body.splitlines()
     for n, line in enumerate(lines, 1):
@@ -249,24 +249,26 @@ def _cmd_add(args: argparse.Namespace) -> int:
 
 
 def _cmd_check(_args: argparse.Namespace) -> int:
-    """Run `mkdocs build --strict`, the same gate the wiki deploy uses.
+    """Run `zensical build --strict`, the same gate the wiki deploy uses.
 
-    No `-q`: it lifts mkdocs' log level to ERROR, so warnings (broken links, a
-    menu entry for a missing page) never reach the strict-mode counter and the
-    build would pass here but fail the public deploy.
+    Zensical does not warn about a menu entry for a missing page, so that is
+    checked here first.
     """
-    mkdocs = os.path.expanduser(os.environ.get('MKDOCS') or DEFAULT_MKDOCS)
-    env = dict(os.environ)
-    env.setdefault('NO_MKDOCS_2_WARNING', '1')
-    with tempfile.TemporaryDirectory() as out:
-        try:
-            proc = subprocess.run(
-                [mkdocs, 'build', '--strict', '-d', out],
-                cwd=str(ROOT), env=env, stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE, universal_newlines=True)
-        except OSError as exc:
-            print('error: cannot run %s: %s' % (mkdocs, exc), file=sys.stderr)
-            return 127
+    yml = (ROOT / 'mkdocs.yml').read_text(encoding='utf-8')
+    missing = [page for page in _NAV_PAGE_RE.findall(yml)
+               if not (ROOT / 'docs' / page).exists()]
+    if missing:
+        return _fail('menu lists missing pages: %s' % ', '.join(missing))
+
+    zensical = os.path.expanduser(os.environ.get('ZENSICAL') or DEFAULT_ZENSICAL)
+    try:
+        proc = subprocess.run(
+            [zensical, 'build', '--strict'],
+            cwd=str(ROOT), stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, universal_newlines=True)
+    except OSError as exc:
+        print('error: cannot run %s: %s' % (zensical, exc), file=sys.stderr)
+        return 127
     if proc.returncode != 0:
         sys.stdout.write(proc.stdout or '')
         sys.stderr.write(proc.stderr or '')
@@ -290,7 +292,7 @@ def _parser() -> argparse.ArgumentParser:
                      help='overwrite an existing page')
     add.set_defaults(func=_cmd_add)
 
-    check = sub.add_parser('check', help='run mkdocs build --strict')
+    check = sub.add_parser('check', help='run zensical build --strict')
     check.set_defaults(func=_cmd_check)
     return parser
 
