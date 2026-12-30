@@ -14,8 +14,8 @@ MeshMapper is free to use and always will be. It runs on servers I pay for, and 
 Money is not the only way to help. These make just as much difference:
 
 - **Wardrive.** Every drive fills in coverage for your local mesh. See [Getting Started](app_getting_started.md).
-- **Set up an observer.** Observers are what turn pings green on the map. See [MQTT Setup](mqtt-main.md).
-- **Bring your region on board.** See [Onboarding New Regions](onboarding.md).
+- **Set up an observer.** Observers are what turn pings green on the map. See [MQTT Setup](mqtt/index.md).
+- **Bring your region on board.** See [Start a New Region](onboarding.md).
 - **Report bugs and ideas.** See [Report Bugs & Features](reportbugs.md).
 - **Help others** in the MeshMapper Discord and spread the word in your local mesh group.
 

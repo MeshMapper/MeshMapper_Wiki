@@ -1,4 +1,4 @@
-# Data Upload
+# Legacy Data Upload
 
 MeshMapper allows for the upload of legacy coverage data via CSV upload. This feature is designed to import data collected from other systems.
 

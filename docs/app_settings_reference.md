@@ -446,7 +446,7 @@ Forward your wardrive data to a third-party HTTPS endpoint **in addition to** Me
 - Best-effort and fire-and-forget. A broken custom endpoint never affects your MeshMapper uploads.
 - Everything MeshMapper receives is forwarded, including [Smart Pinging](app_wardriving_modes.md#smart-pinging) deferrals
 
-See the [Third Party API guide](app_third_party_api.md) for the full payload contract (aimed at endpoint developers).
+See the [Custom API Endpoint guide](app_third_party_api.md) for the full payload contract (aimed at endpoint developers).
 
 ---
 

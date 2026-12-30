@@ -14,10 +14,10 @@
     Email [support@meshmapper.net](mailto:support@meshmapper.net) or open **About → Contact Us** on the map. Master and Global administrators share the support inbox. For private account or privacy requests, email [admin@meshmapper.net](mailto:admin@meshmapper.net). Never include passwords, sign-in links or private keys.
 
 ??? question "How do I get my region added to MeshMapper?"
-    Use the [new region form](onboarding.md). You need a valid email address and at least one observer sending data to the MeshMapper MQTT broker (see [MQTT setup](mqtt-main.md)). Linking Discord is optional.
+    Use the [new region form](onboarding.md). You need a valid email address and at least one observer sending data to the MeshMapper MQTT broker (see [MQTT setup](mqtt/index.md)). Linking Discord is optional.
 
 ??? question "How do I set up an observer?"
-    Choose a method in the [MQTT observer setup guide](mqtt-main.md), then configure it to send reports for your region to the MeshMapper broker. Check **Region → Observers** on your region's map after the first report arrives.
+    Choose a method in the [MQTT observer setup guide](mqtt/index.md), then configure it to send reports for your region to the MeshMapper broker. Check **Region → Observers** on your region's map after the first report arrives.
 
 ??? question "What is a region?"
     A region is a geographic area on MeshMapper that has its own map, administrators, and settings. Regions are typically centered around a city or metropolitan area. Some regions are grouped into multi-region setups that share a single map view.
@@ -87,7 +87,7 @@
 ## Mobile App
 
 ??? question "Where can I download the MeshMapper app?"
-    The companion app is available on both the Google Play Store (Android) and the Apple App Store (iOS). Search for "MeshMapper" or visit the [App Overview](app_overview.md) page for direct links.
+    The companion app is available on both the Google Play Store (Android) and the Apple App Store (iOS). Search for "MeshMapper" or visit the [App Overview](app/index.md) page for direct links.
 
 ??? question "How does the app connect to my MeshCore device?"
     The app connects to your MeshCore device over Bluetooth, over TCP/Wi-Fi, or over USB on Android. See the [Connection Guide](app_connection_guide.md) for pairing instructions and troubleshooting tips.
@@ -161,7 +161,7 @@
     Check the [MeshMapper region map](https://meshmapper.net) before starting a request. If a nearby region can reasonably expand to include your area, contact its administrator first. The new-region form checks for overlap with existing boundaries.
 
 ??? question "My observer is online. Why is onboarding still pending?"
-    The pending request must receive observer reports tagged for its region code through a supported MQTT broker. A connected observer that has sent no matching reports does not complete verification. Check the pending status page and [observer setup](mqtt-main.md), then wait for manual approval once verification passes.
+    The pending request must receive observer reports tagged for its region code through a supported MQTT broker. A connected observer that has sent no matching reports does not complete verification. Check the pending status page and [observer setup](mqtt/index.md), then wait for manual approval once verification passes.
 
 ??? question "Which code should an observer use? Can a region have aliases?"
     Set the observer's IATA topic to the region code shown in MeshMapper. Each region has one code; a multiregion group joins separate coded regions for a shared map. If you need the code changed, ask a global administrator instead of publishing under an unrelated code.

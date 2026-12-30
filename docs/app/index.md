@@ -8,11 +8,11 @@ The app is available for Android and iOS:
 
 The source code is on [GitHub](https://github.com/MeshMapper/MeshMapper_Flutter_App). New to the app? The built-in **Quick Guide** walks you through the basics on first launch, and you can reopen it any time from **Settings > About & Support > Quick Guide**.
 
-- [**Getting Started**](app_getting_started.md) - Installation, first launch, and your first ping
-- [**App Tabs**](app_tabs.md) - Detailed walkthrough of the Map, Log, History, Connect, and Settings tabs
-- [**Wardriving Modes**](app_wardriving_modes.md) - Manual, Hybrid, Discovery, Active, and Trace modes explained
-- [**Settings Reference**](app_settings_reference.md) - Every setting explained
-- [**Connection Guide**](app_connection_guide.md) - Device scanning, the 9-step connection process, reconnection, and offline mode
-- [**How It Works**](app_how_it_works.md) - Technical deep-dive into radio communication, packet filtering, and data pipelines
-- [**Troubleshooting**](app_troubleshooting.md) - Common issues and how to resolve them
-- [**Third Party API**](app_third_party_api.md) - Forward your wardriving data to your own endpoint (for developers)
+- [**Getting Started**](../app_getting_started.md) - Installation, first launch, and your first ping
+- [**App Tabs**](../app_tabs.md) - Detailed walkthrough of the Map, Log, History, Connect, and Settings tabs
+- [**Wardriving Modes**](../app_wardriving_modes.md) - Manual, Hybrid, Discovery, Active, and Trace modes explained
+- [**Settings Reference**](../app_settings_reference.md) - Every setting explained
+- [**Connection Guide**](../app_connection_guide.md) - Device scanning, the 9-step connection process, reconnection, and offline mode
+- [**How It Works**](../app_how_it_works.md) - Technical deep-dive into radio communication, packet filtering, and data pipelines
+- [**Troubleshooting**](../troubleshooting.md#mobile-app) - Common issues and how to resolve them
+- [**Custom API Endpoint**](../app_third_party_api.md) - Forward your wardriving data to your own endpoint (for developers)

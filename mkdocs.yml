@@ -9,68 +9,71 @@ edit_uri: ""
 # Navigation Structure
 nav:
   - Home: index.md
-  
-  - Getting Started:
-    - Onboarding New Regions: onboarding.md
-    - MeshMapper MQTT Setup:
-      - Overview: mqtt-main.md
-      - Native Firmware: mqtt-firmware.md
-      - MeshCore-HA: mqtt-ha.md
-      - meshcoretomqtt: mqtt-python.md
-      - PyMC Repeater: mqtt-pymc.md
-    - Multiregions: multiregions.md
+
+  - Wardriving App:
+    - app/index.md
+    - Getting Started: app_getting_started.md
+    - Wardriving Modes: app_wardriving_modes.md
+    - App Tabs: app_tabs.md
+    - Connection Guide: app_connection_guide.md
+    - Settings Reference: app_settings_reference.md
+    - How It Works: app_how_it_works.md
+    - App Verification: app_verification.md
 
   - Using the Map:
     - Map Layers & Filters: layers.md
     - Understanding Visuals: visuals.md
     - Backbone: backbone.md
-    - Multi-Byte Repeaters: multibyte.md
     - Duplicate Repeater IDs: duplicaterepeaterid.md
-
-  - Using the Mobile App:
-    - Overview: app_overview.md
-    - Getting Started: app_getting_started.md
-    - App Tabs: app_tabs.md
-    - Wardriving Modes: app_wardriving_modes.md
-    - Settings Reference: app_settings_reference.md
-    - Connection Guide: app_connection_guide.md
-    - App Verification: app_verification.md
-    - How It Works: app_how_it_works.md
-    - Troubleshooting: app_troubleshooting.md
-    - Third Party API: app_third_party_api.md
+    - Multi-Byte Repeaters: multibyte.md
 
   - Community:
+    - My MeshMapper: portal.md
     - Leaderboards & Statistics: leaderboards.md
     - Profiles & Awards: awards.md
-    - My MeshMapper (User Portal): portal.md
-    - Map Embedding: embedding.md
     - Support MeshMapper: support.md
-  
-  - Administration:
-    - Finding Region Admins: regionadmins.md
-    - Admin Portal: admins.md
+
+  - Regions & Observers:
+    - Start a New Region: onboarding.md
     - Region Boundaries: region_boundaries.md
+    - Multiregion Groups: multiregions.md
+    - Admin Panel: admins.md
     - Webhooks: webhooks.md
-    - API Keys and Access: api-keys.md
-    - Coverage API: coverage-api.md
-    - Zones API: zones-api.md
-    - Repeaters API: repeaters-api.md
-    - Scopes API: scopes-api.md
-    - Channels API: channels-api.md
-    - Personal API Keys: personal-api-keys.md
-    - Profile API: profile-api.md
-    - Leaderboard API: leaderboard-api.md
-    - Observers API: observers-api.md
-    - Data Upload: dataupload.md
-  
-  - Support:
+    - Legacy Data Upload: dataupload.md
+    - Observer Setup (MQTT):
+      - mqtt/index.md
+      - Native Firmware: mqtt-firmware.md
+      - Home Assistant: mqtt-ha.md
+      - meshcoretomqtt: mqtt-python.md
+      - PyMC Repeater: mqtt-pymc.md
+
+  - APIs & Embedding:
+    - API Keys & Access: api-keys.md
+    - Map Embedding: embedding.md
+    - Custom API Endpoint: app_third_party_api.md
+    - Integration Key APIs:
+      - Coverage API: coverage-api.md
+      - Zones API: zones-api.md
+      - Repeaters API: repeaters-api.md
+      - Scopes API: scopes-api.md
+      - Channels API: channels-api.md
+    - Personal Key APIs:
+      - Personal API Keys: personal-api-keys.md
+      - Profile API: profile-api.md
+      - Leaderboard API: leaderboard-api.md
+      - Observers API: observers-api.md
+
+  - Help:
+    - Frequently Asked Questions: faq.md
     - Troubleshooting: troubleshooting.md
-    - Report Bugs & Features: reportbugs.md
+    - Find a Region Admin: regionadmins.md
+    - Report Bugs & Request Features: reportbugs.md
     - System Status: systemstatus.md
-    - Bot Commands: botcommands.md
+    - Discord Bot Commands: botcommands.md
+    - Privacy Policy: privacy.md
 
   - Release Notes:
-    - Overview: release-notes/index.md
+    - release-notes/index.md
     - App:
       - v1.5.0: release-notes/app/v1.5.0.md
       - v1.4.3: release-notes/app/v1.4.3.md
@@ -79,8 +82,6 @@ nav:
     - Server:
       - v1.5.171: release-notes/server/v1.5.171.md
 
-  - Frequently Asked Questions: faq.md
-  - Privacy Policy: privacy.md
   - Return to MeshMapper: https://meshmapper.net
 
 # Theme Configuration
@@ -106,6 +107,7 @@ theme:
   features:
     - content.code.copy
     - navigation.footer
+    - navigation.indexes
     - navigation.instant
     - navigation.path
     - navigation.top
@@ -132,6 +134,9 @@ plugins:
   - redirects:
       redirect_maps:
         administratorlist.md: regionadmins.md
+        app_overview.md: app/index.md
+        app_troubleshooting.md: troubleshooting.md
+        mqtt-main.md: mqtt/index.md
 
 # Footer Links
 extra:

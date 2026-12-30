@@ -1,4 +1,4 @@
-# How MeshMapper verifies your app
+# App Verification
 
 MeshMapper checks whether this installation can upload drives before it connects to your radio online. Most phones complete the check automatically, without a MeshMapper account. If you see a verification message before your radio connects, start with the phone. You don't need to change your radio settings.
 

@@ -1,4 +1,4 @@
-# Onboarding a New Region
+# Start a New Region
 
 This guide walks through requesting a new MeshMapper region for your local mesh.
 
@@ -30,7 +30,7 @@ These decisions are not a judgment on residents, and approving a region does not
 
   - **No existing region**: Your area must not already be substantially covered by another region. Regions within regions are not allowed.
   - **No nearby neighbor that could expand**: If a nearby region could reasonably be expanded to cover your area, that's preferred. A new region makes sense when your mesh is clearly separate (e.g. distance or terrain that blocks RF). If that's your case, explain why in **Additional Notes**.
-  - **An MQTT observer**: You need at least one (preferably 2-3) observer nodes online in your area, connected to the **MeshMapper MQTT broker**. Observers are the "ears" of the map. See [MeshMapper MQTT Setup](mqtt-main.md).
+  - **An MQTT observer**: You need at least one (preferably 2-3) observer nodes online in your area, connected to the **MeshMapper MQTT broker**. Observers are the "ears" of the map. See [MeshMapper MQTT Setup](mqtt/index.md).
 
 ## Starting a Request
 

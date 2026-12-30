@@ -1,4 +1,4 @@
-# Using the App
+# App Tabs
 
 MeshMapper has five tabs accessible from the bottom navigation bar:
 

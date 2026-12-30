@@ -213,7 +213,7 @@ Admins with the **Pending Repeater Link** notification on get a daily reminder. 
 The MQTT observers feeding data into your region.
 
 !!! info "Connecting an observer"
-    Connect your observers to the [MeshMapper MQTT broker](mqtt-main.md). MeshMapper also collects from LetsMesh, but that isn't MeshMapper infrastructure.
+    Connect your observers to the [MeshMapper MQTT broker](mqtt/index.md). MeshMapper also collects from LetsMesh, but that isn't MeshMapper infrastructure.
 
 **Summary cards** at the top:
 
@@ -508,7 +508,7 @@ Called **Group MQTT Brokers** on a group panel.
   - **Subscribe to all local observers:** When on, your region uses packets from any observer connected in its area. When off, only the observers you list are used. Turn it off if a far-away observer is being counted as part of your mesh.
   - **Add Broker:** Adds your own MQTT broker: Display Name, Username, Password, Badge Icon, Badge Color, Hosts and Enabled. Each broker can be tested, edited, paused or deleted. **Last data ingested** shows how fresh its data is, and the **Connection log** helps with problems. A broker must run meshcore-mqtt-broker in WebSocket mode with SSL (`wss://`) and have a role 2 subscriber account.
 
-Most regions don't need their own broker. Point observers at the [MeshMapper MQTT broker](mqtt-main.md).
+Most regions don't need their own broker. Point observers at the [MeshMapper MQTT broker](mqtt/index.md).
 
 ### Data Sources
 

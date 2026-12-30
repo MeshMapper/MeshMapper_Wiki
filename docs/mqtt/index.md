@@ -18,7 +18,7 @@ This method runs directly on the radio with no companion computer needed. The fi
 
   - **Requires**: An ESP-based device with Wi-Fi
   - **Best for**: The simplest hardware setup, since no secondary computer is needed
-  - **Guide**: [MeshCore MQTT Native Firmware Setup](mqtt-firmware.md)
+  - **Guide**: [MeshCore MQTT Native Firmware Setup](../mqtt-firmware.md)
   - **Built by**: HerculesMulligan
 
 ### 2. MeshCore Home Assistant Integration
@@ -27,7 +27,7 @@ The MeshCore-HA integration connects to your radio via USB, Wi-Fi, or Bluetooth 
 
   - **Requires**: A Home Assistant instance with a MeshCore radio accessible via USB, Wi-Fi, or Bluetooth
   - **Best for**: Users who already have Home Assistant and want observer functionality alongside mesh monitoring and automation
-  - **Guide**: [MeshCore Home Assistant Setup](mqtt-ha.md)
+  - **Guide**: [MeshCore Home Assistant Setup](../mqtt-ha.md)
 
 ### 3. meshcoretomqtt (Python)
 
@@ -35,7 +35,7 @@ This method uses an always-on computer (e.g., Raspberry Pi) connected to a MeshC
 
   - **Requires**: A Raspberry Pi or similar always-on Linux/macOS computer, plus a MeshCore repeater with packet logging enabled, connected by USB
   - **Best for**: Dedicated observer setups where you have a spare computer and repeater
-  - **Guide**: [meshcoretomqtt Setup](mqtt-python.md)
+  - **Guide**: [meshcoretomqtt Setup](../mqtt-python.md)
 
 ### 4. PyMC
 
@@ -43,7 +43,7 @@ This method uses the PyMC software, which handles MQTT configuration directly fr
 
   - **Requires**: A Raspberry Pi running PyMC
   - **Best for**: Anyone already running a PyMC repeater
-  - **Guide**: [PyMC Repeater MQTT Setup](mqtt-pymc.md)
+  - **Guide**: [PyMC Repeater MQTT Setup](../mqtt-pymc.md)
 
 ## Common Observer Questions
 

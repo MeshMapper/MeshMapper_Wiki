@@ -1,4 +1,6 @@
-# Custom API Endpoint - Third-Party Developer Guide
+# Custom API Endpoint
+
+This guide is for third-party developers who want to receive wardriving data from the MeshMapper app.
 
 **Upcoming app change.** Read `power_dbm` when present. Older versions send only `power`. Both fields describe reported output, which may differ from the firmware setting. Neither field is included on DEFER or SCOPES.
 

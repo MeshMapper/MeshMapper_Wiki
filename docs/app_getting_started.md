@@ -158,4 +158,4 @@ Your data contributes to the community coverage map at [meshmapper.net](https://
 - [**App Tabs**](app_tabs.md) — Detailed walkthrough of each tab
 - [**Settings Reference**](app_settings_reference.md) — Every setting explained
 - [**Connection Guide**](app_connection_guide.md) — Deep dive into connection, reconnection, and offline mode
-- [**Troubleshooting**](app_troubleshooting.md) — Common issues and how to resolve them
+- [**Troubleshooting**](troubleshooting.md#mobile-app) — Common issues and how to resolve them
