@@ -1,0 +1,42 @@
+name: Check pull request
+
+# Builds the site the same way as deploy.yml, but never publishes it. Uses `pull_request`, not
+# `pull_request_target`, so code from forks runs with a read-only token and no secrets.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same PR cancels the older run.
+concurrency:
+  group: pr-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      - name: Install Zensical
+        run: pip install zensical
+
+      - name: Build Zensical site
+        run: zensical build --strict
+
+      # The strict build does not notice a menu entry for a missing page, this does.
+      - name: Check the menu and test the release notes tool
+        run: |
+          export ZENSICAL="$(command -v zensical)"
+          python3 tools/release_notes.py check
+          python3 -m unittest discover -s tools/tests -t .

@@ -20,4 +20,4 @@ zensical serve          # preview at http://127.0.0.1:8000
 zensical build --strict # same check the deploy runs
 ```
 
-Pushing to `main` builds and deploys the site to GitHub Pages.
+Pull requests are built and checked automatically, without being published. Pushing to `main` builds and deploys the site to GitHub Pages.
