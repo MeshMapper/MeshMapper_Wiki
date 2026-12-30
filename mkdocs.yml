@@ -12,64 +12,64 @@ nav:
 
   - Wardriving App:
     - app/index.md
-    - Getting Started: app_getting_started.md
-    - Wardriving Modes: app_wardriving_modes.md
-    - App Tabs: app_tabs.md
-    - Connection Guide: app_connection_guide.md
-    - Settings Reference: app_settings_reference.md
-    - How It Works: app_how_it_works.md
-    - App Verification: app_verification.md
+    - Getting Started: app/getting-started.md
+    - Wardriving Modes: app/wardriving-modes.md
+    - App Tabs: app/tabs.md
+    - Connection Guide: app/connection-guide.md
+    - Settings Reference: app/settings-reference.md
+    - How It Works: app/how-it-works.md
+    - App Verification: app/verification.md
 
   - Using the Map:
-    - Map Layers & Filters: layers.md
-    - Understanding Visuals: visuals.md
-    - Backbone: backbone.md
-    - Duplicate Repeater IDs: duplicaterepeaterid.md
-    - Multi-Byte Repeaters: multibyte.md
+    - Map Layers & Filters: map/layers.md
+    - Understanding Visuals: map/visuals.md
+    - Backbone: map/backbone.md
+    - Duplicate Repeater IDs: map/duplicate-repeater-ids.md
+    - Multi-Byte Repeaters: map/multi-byte-repeaters.md
 
   - Community:
-    - My MeshMapper: portal.md
-    - Leaderboards & Statistics: leaderboards.md
-    - Profiles & Awards: awards.md
-    - Support MeshMapper: support.md
+    - My MeshMapper: community/portal.md
+    - Leaderboards & Statistics: community/leaderboards.md
+    - Profiles & Awards: community/awards.md
+    - Support MeshMapper: community/support.md
 
   - Regions & Observers:
-    - Start a New Region: onboarding.md
-    - Region Boundaries: region_boundaries.md
-    - Multiregion Groups: multiregions.md
-    - Admin Panel: admins.md
-    - Webhooks: webhooks.md
-    - Legacy Data Upload: dataupload.md
+    - Start a New Region: regions/onboarding.md
+    - Region Boundaries: regions/boundaries.md
+    - Multiregion Groups: regions/multiregions.md
+    - Admin Panel: regions/admin-panel.md
+    - Webhooks: regions/webhooks.md
+    - Legacy Data Upload: regions/legacy-data-upload.md
     - Observer Setup (MQTT):
-      - mqtt/index.md
-      - Native Firmware: mqtt-firmware.md
-      - Home Assistant: mqtt-ha.md
-      - meshcoretomqtt: mqtt-python.md
-      - PyMC Repeater: mqtt-pymc.md
+      - observers/index.md
+      - Native Firmware: observers/native-firmware.md
+      - Home Assistant: observers/home-assistant.md
+      - meshcoretomqtt: observers/meshcoretomqtt.md
+      - PyMC Repeater: observers/pymc-repeater.md
 
   - APIs & Embedding:
-    - API Keys & Access: api-keys.md
-    - Map Embedding: embedding.md
-    - Custom API Endpoint: app_third_party_api.md
+    - API Keys & Access: api/keys.md
+    - Map Embedding: api/embedding.md
+    - Custom API Endpoint: api/custom-endpoint.md
     - Integration Key APIs:
-      - Coverage API: coverage-api.md
-      - Zones API: zones-api.md
-      - Repeaters API: repeaters-api.md
-      - Scopes API: scopes-api.md
-      - Channels API: channels-api.md
+      - Coverage API: api/coverage.md
+      - Zones API: api/zones.md
+      - Repeaters API: api/repeaters.md
+      - Scopes API: api/scopes.md
+      - Channels API: api/channels.md
     - Personal Key APIs:
-      - Personal API Keys: personal-api-keys.md
-      - Profile API: profile-api.md
-      - Leaderboard API: leaderboard-api.md
-      - Observers API: observers-api.md
+      - Personal API Keys: api/personal-keys.md
+      - Profile API: api/profile.md
+      - Leaderboard API: api/leaderboard.md
+      - Observers API: api/observers.md
 
   - Help:
-    - Frequently Asked Questions: faq.md
-    - Troubleshooting: troubleshooting.md
-    - Find a Region Admin: regionadmins.md
-    - Report Bugs & Request Features: reportbugs.md
-    - System Status: systemstatus.md
-    - Discord Bot Commands: botcommands.md
+    - Frequently Asked Questions: help/faq.md
+    - Troubleshooting: help/troubleshooting.md
+    - Find a Region Admin: help/region-admins.md
+    - Report Bugs & Request Features: help/report-bugs.md
+    - System Status: help/system-status.md
+    - Discord Bot Commands: help/bot-commands.md
     - Privacy Policy: privacy.md
 
   - Release Notes:
@@ -133,10 +133,55 @@ plugins:
   - glightbox
   - redirects:
       redirect_maps:
-        administratorlist.md: regionadmins.md
+        # Addresses from before the docs folder was sorted
+        administratorlist.md: help/region-admins.md
+        admins.md: regions/admin-panel.md
+        api-keys.md: api/keys.md
+        app_connection_guide.md: app/connection-guide.md
+        app_getting_started.md: app/getting-started.md
+        app_how_it_works.md: app/how-it-works.md
         app_overview.md: app/index.md
-        app_troubleshooting.md: troubleshooting.md
-        mqtt-main.md: mqtt/index.md
+        app_settings_reference.md: app/settings-reference.md
+        app_tabs.md: app/tabs.md
+        app_third_party_api.md: api/custom-endpoint.md
+        app_troubleshooting.md: help/troubleshooting.md
+        app_verification.md: app/verification.md
+        app_wardriving_modes.md: app/wardriving-modes.md
+        awards.md: community/awards.md
+        backbone.md: map/backbone.md
+        botcommands.md: help/bot-commands.md
+        channels-api.md: api/channels.md
+        coverage-api.md: api/coverage.md
+        dataupload.md: regions/legacy-data-upload.md
+        duplicaterepeaterid.md: map/duplicate-repeater-ids.md
+        embedding.md: api/embedding.md
+        faq.md: help/faq.md
+        layers.md: map/layers.md
+        leaderboard-api.md: api/leaderboard.md
+        leaderboards.md: community/leaderboards.md
+        mqtt-firmware.md: observers/native-firmware.md
+        mqtt-ha.md: observers/home-assistant.md
+        mqtt-main.md: observers/index.md
+        mqtt-pymc.md: observers/pymc-repeater.md
+        mqtt-python.md: observers/meshcoretomqtt.md
+        multibyte.md: map/multi-byte-repeaters.md
+        multiregions.md: regions/multiregions.md
+        observers-api.md: api/observers.md
+        onboarding.md: regions/onboarding.md
+        personal-api-keys.md: api/personal-keys.md
+        portal.md: community/portal.md
+        profile-api.md: api/profile.md
+        region_boundaries.md: regions/boundaries.md
+        regionadmins.md: help/region-admins.md
+        repeaters-api.md: api/repeaters.md
+        reportbugs.md: help/report-bugs.md
+        scopes-api.md: api/scopes.md
+        support.md: community/support.md
+        systemstatus.md: help/system-status.md
+        troubleshooting.md: help/troubleshooting.md
+        visuals.md: map/visuals.md
+        webhooks.md: regions/webhooks.md
+        zones-api.md: api/zones.md
 
 # Footer Links
 extra:
