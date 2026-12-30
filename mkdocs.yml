@@ -27,6 +27,7 @@ theme:
   icon:
     repo: fontawesome/brands/github
   features:
+    - content.code.annotate
     - content.code.copy
     - navigation.footer
     - navigation.indexes
@@ -37,15 +38,36 @@ theme:
     - toc.follow
 
 # Markdown Extensions
+# Syntax for each of these: https://zensical.org/docs/authoring/markdown/
 markdown_extensions:
-  - attr_list
+  - abbr
   - admonition
-  - pymdownx.blocks.details
-  - pymdownx.details
+  - attr_list
+  - def_list
+  - footnotes
   - md_in_html
+  - pymdownx.blocks.caption
+  - pymdownx.blocks.details
+  - pymdownx.caret
+  - pymdownx.details
   - pymdownx.emoji:
       emoji_index: !!python/name:zensical.extensions.emoji.twemoji
       emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink
+  - pymdownx.mark
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
   - toc:
       permalink: true
 
