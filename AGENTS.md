@@ -16,7 +16,7 @@ This repo is the source for [wiki.meshmapper.net](https://wiki.meshmapper.net), 
 
 "Custom" means any of these:
 
-- `extra_css` or `extra_javascript` in `mkdocs.yml`, or any new `.css` or `.js` file
+- `extra_css` or `extra_javascript` in `zensical.toml`, or any new `.css` or `.js` file
 - `<style>` or `<script>` tags, `style="..."` attributes or event attributes such as `onclick` in a page
 - CSS classes that Zensical does not provide
 - Template overrides through `custom_dir`
@@ -65,11 +65,11 @@ A general request such as "make it look nicer" or "add a banner" is **not** cons
 | `docs/` | Pages, in one folder per menu section |
 | `docs/.nav.yml` | The menu |
 | `docs/assets/` | Images, in folders that match the sections |
-| `mkdocs.yml` | Site settings, theme, extensions and redirects |
+| `zensical.toml` | Site settings, theme, extensions and redirects |
 | `RELEASE_NOTES.md` | Rules for release notes. Read it before touching `docs/release-notes/` |
 | `tools/release_notes.py` | Writes release-notes pages |
 
-Zensical's docs show each setting for both `zensical.toml` and `mkdocs.yml`. **This wiki uses `mkdocs.yml`**, so pick that tab. Do not add a `zensical.toml`.
+Zensical's docs show each setting for both `zensical.toml` and `mkdocs.yml`. **This wiki uses `zensical.toml`**, so pick that tab. Do not add an `mkdocs.yml`.
 
 ## Common tasks
 
@@ -81,13 +81,13 @@ Zensical's docs show each setting for both `zensical.toml` and `mkdocs.yml`. **T
 
 The page then shows up at the end of its section. To choose its place or give it a shorter menu name, list it in `docs/.nav.yml`. A new folder must be added there, or its pages are missing from the menu. Everything in a section folder is published, so do not leave drafts there.
 
-The menu file is read by the [awesome-nav](https://zensical.org/docs/compatibility/mkdocs/plugins/) plugin. Do not add a `nav:` block to `mkdocs.yml`.
+The menu file is read by the [awesome-nav](https://zensical.org/docs/compatibility/mkdocs/plugins/) plugin. Do not add a `nav` setting to `zensical.toml`.
 
 ### Move or rename a page
 
 1. Move the file and update every link to it.
 2. Update its path in `docs/.nav.yml` if it is listed there.
-3. Add the old path to `redirect_maps` in `mkdocs.yml`, and point any existing redirects at the new path. See [Redirects](https://zensical.org/docs/setup/redirects/).
+3. Add the old path to `redirect_maps` in `zensical.toml`, and point any existing redirects at the new path. See [Redirects](https://zensical.org/docs/setup/redirects/).
 
 Leave `docs/privacy.md` where it is: app stores may link to it.
 
@@ -133,7 +133,7 @@ Every feature in this table is enabled. Open the linked page for the details and
 - [Directives](https://zensical.org/docs/authoring/directives/) are in early access and not installed.
 - Template syntax such as `{{ variable }}` is not processed. The macros plugin is off.
 
-**If syntax is not enabled, it shows up as plain text and the build does not warn you.** If you need a feature that is not in the table, follow the *Configuration* part of its docs page and add it to `markdown_extensions` or `theme.features` in `mkdocs.yml`. This is a built-in setting, not custom code, but tell the user. Extensions apply to every page, so check that existing pages have not changed. For example, `pymdownx.smartsymbols` was left out because it turns "3/5" into "⅗".
+**If syntax is not enabled, it shows up as plain text and the build does not warn you.** If you need a feature that is not in the table, follow the *Configuration* part of its docs page and add it to `markdown_extensions` or `theme.features` in `zensical.toml`. This is a built-in setting, not custom code, but tell the user. Extensions apply to every page, so check that existing pages have not changed. For example, `pymdownx.smartsymbols` was left out because it turns "3/5" into "⅗".
 
 ### The details that go wrong most
 
