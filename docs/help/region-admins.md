@@ -39,4 +39,4 @@ If a region's administrators are unavailable or unresponsive, tag `@Global Admin
 
 Region administrators can invite another admin for their region from the **Admins** tab of the admin panel. The invite is emailed and expires after 7 days.
 
-Want to become an administrator for your region? See the [FAQ](faq.md#administration) and [Onboarding](../regions/onboarding.md) pages.
+Want to become an administrator for your region? See [How do I become a region administrator?](faq.md#become-region-admin) in the FAQ. If your area has no region yet, see [Start a New Region](../regions/onboarding.md).

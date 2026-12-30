@@ -23,13 +23,13 @@
     A region is a geographic area on MeshMapper that has its own map, administrators, and settings. Regions are typically centered around a city or metropolitan area. Some regions are grouped into multi-region setups that share a single map view.
 
 ??? question "My repeater shows as Ambiguous. Why?"
-    As a region's mesh network grows, two repeaters can end up sharing the same short ID. When MeshMapper can't tell a repeater apart from another at the ID width it advertises, it marks it **Ambiguous** and doesn't credit pings to it.  [Read more about it here](../map/duplicate-repeater-ids.md).
+    As a region's mesh network grows, two repeaters can end up sharing the same short ID. When MeshMapper can't tell a repeater apart from another at the ID width it advertises, it marks it **Ambiguous** and doesn't credit pings to it. See [Duplicate Repeater IDs](../map/duplicate-repeater-ids.md).
 
 ??? question "Why isn't my repeater showing on the map?"
     Its advert must be heard by a connected observer, and the repeater needs location coordinates. Check **Region → Observers** and whether your region requires approval for new repeaters. Follow the [repeater troubleshooting steps](troubleshooting.md#repeater-not-showing) if it still does not appear.
 
 ??? question "Does MeshMapper support multibyte?"
-    Yes, MeshMapper fully supports multibyte repeater hops/paths.  [Read more about it here](../map/multi-byte-repeaters.md).
+    Yes, MeshMapper fully supports multibyte repeater hops/paths. See [Multi-Byte Repeaters](../map/multi-byte-repeaters.md).
 
 ??? question "How long does it take for my region to be onboarded?"
     Once the onboarding form is completed, the MeshMapper servers perform an MQTT verification.  This checks that an observer in the region is sending data to the MeshMapper MQTT broker (we also accept data seen on the public LetsMesh broker, which isn't MeshMapper infrastructure). This can take up to 5 minutes. If verification is successful, the region is presented to the MeshMapper administration team for review. The team checks that boundaries are set correctly, reads any notes added during onboarding, determine if the region should belong to a multiregion, etc.  Once complete, the region is deployed.  As the process after MQTT verification is manual, the time to complete can vary, but typically regions are onboarded in under 24 hours.
@@ -87,7 +87,7 @@
 ## Mobile App
 
 ??? question "Where can I download the MeshMapper app?"
-    The companion app is available on both the Google Play Store (Android) and the Apple App Store (iOS). Search for "MeshMapper" or visit the [App Overview](../app/index.md) page for direct links.
+    The companion app is available on both the Google Play Store (Android) and the Apple App Store (iOS). Search for "MeshMapper" or visit the [Wardriving App](../app/index.md) page for direct links.
 
 ??? question "How does the app connect to my MeshCore device?"
     The app connects to your MeshCore device over Bluetooth, over TCP/Wi-Fi, or over USB on Android. See the [Connection Guide](../app/connection-guide.md) for pairing instructions and troubleshooting tips.
@@ -114,16 +114,24 @@
 
 ## Administration
 
-??? question "How do I become a region administrator?"
-    For a new region, volunteer in the [onboarding form](../regions/onboarding.md#volunteer-as-region-administrator). After approval, you'll receive an invite to set up your admin account. For an existing region, ask its administrator for an invite. If the region has no administrator or that person is unresponsive, ask a Global Admin in the MeshMapper Discord for help with access.
+/// details | How do I become a region administrator?
+    type: question
+    attrs: {id: become-region-admin}
+
+For a new region, volunteer in the [onboarding form](../regions/onboarding.md#volunteer-as-region-administrator). After approval, you'll receive an invite to set up your admin account. For an existing region, ask its administrator for an invite. If the region has no administrator or that person is unresponsive, ask a Global Admin in the MeshMapper Discord for help with access.
+///
 
 ??? question "How do I change my region boundary?"
     Open your region's admin panel and go to **Settings → Region Boundary**. Follow [Defining a Region's Boundary](../regions/boundaries.md) to load, draw or import your outline, then save your settings. If the panel refuses the save for [overlap](../regions/boundaries.md#if-a-boundary-overlaps-another-region), the message names the neighbouring region you need to check.
 
-??? question "Another region's boundary overlaps mine. What do I do?"
-    [Contact the other region's admins](region-admins.md) and agree on a shared border. For example, decide which counties each region will cover and use the same county lines on both maps.
+/// details | Another region's boundary overlaps mine. What do I do?
+    type: question
+    attrs: {id: boundary-overlap}
 
-    **The region giving up territory saves first.** Once that change is visible, the other admin can extend their boundary to meet it. If you can't reach the other admin or agree on a border, tag a Global Admin in the MeshMapper Discord with both region codes. Global Admins can edit either region.
+[Contact the other region's admins](region-admins.md) and agree on a shared border. For example, decide which counties each region will cover and use the same county lines on both maps.
+
+**The region giving up territory saves first.** Once that change is visible, the other admin can extend their boundary to meet it. If you can't reach the other admin or agree on a border, tag a Global Admin in the MeshMapper Discord with both region codes. Global Admins can edit either region.
+///
 
 ??? question "How do I request a multiregion group?"
     Ask a Global Admin in the MeshMapper Discord to create the group or add your region to one. Each region keeps its own data. See [Multiregion Groups](../regions/multiregions.md#requesting-a-multiregion-group).
@@ -132,7 +140,7 @@
     Open **Region Info** on your region's map. See [Finding Your Region's Administrators](region-admins.md) for other ways to reach them.
 
 ??? question "I'm an admin. Where do I manage my region?"
-    Region administrators can manage settings, repeaters, and sessions through the Admin Portal. See [Admin Portal](../regions/admin-panel.md) for details.
+    Region administrators can manage settings, repeaters, and sessions through the admin panel. See [Admin Panel](../regions/admin-panel.md) for details.
 
 ### Region setup and access
 
@@ -179,7 +187,7 @@
     A group administrator can work across the group's member regions; a member-region administrator keeps access to that region. Ask a global administrator to grant the group or additional region to the right verified account. See [Multiregion Administration](../regions/multiregions.md#administration).
 
 ??? question "What if my admin login stopped working after an account change?"
-    Use the [portal](../community/portal.md) **Forgot password** flow or **Sign in with Discord** for the account you linked. If login succeeds but your region is missing, ask a global administrator to check its access grant. The bot cannot reset an admin password.
+    Use the portal's [**Forgot password** flow](../community/portal.md#reset-your-password) or [**Sign in with Discord**](../community/portal.md#sign-in-with-discord) for the account you linked. If login succeeds but your region is missing, ask a global administrator to check its access grant. The bot cannot reset an admin password.
 
 ??? question "Is a separate portal account needed for each region?"
     No. One verified MeshMapper account can hold access to several regions. The same login works on the portal and on each admin panel you are allowed to use.
@@ -197,7 +205,7 @@
     A single-region map starts at the region's stored centre; a group map starts around its members. Your browser may also remember a zoom level. A region admin can adjust the boundary editor's centre pin; ask a global administrator if the region's stored centre or name needs correction.
 
 ??? question "Where do I edit my region description, contact details or channels?"
-    Open your region's admin panel and use **Settings** for the region message, links and public channels. Your own contact details are under **User Settings**. Ask a global administrator to change the region's display name.
+    Open your region's admin panel and use **Settings** for the region name, message, links and public channels. Your own contact details are under **User Settings**.
 
 ??? question "How do I group several companions under one contributor?"
     Link your own devices to one [portal account](../community/portal.md#linking-your-companion-devices). They then appear together as one entry on the leaderboards.
@@ -230,10 +238,10 @@
     Tag the MeshMapper bot on Discord with `!feature` followed by your idea, or through the MeshMapper website or mobile app. See [Report Bugs & Features](report-bugs.md) for more info.
 
 ??? question "Where can I get help if my question isn't answered here?"
-    Try the [MeshMapper Wiki](https://wiki.meshmapper.net) first. If you still need help, post in the MeshMapper Discord server. You can also tag the @MeshMapper AI bot directly and it will do its best to answer based on the wiki and its training.
+    Try the [MeshMapper Wiki](../index.md) first. If you still need help, post in the MeshMapper Discord server. You can also tag the @MeshMapper AI bot directly and it will do its best to answer based on the wiki and its training.
 
 ??? question "I would like to contribute!"
-    Thank you!  Feature requests can be submitted through the MeshMapper AI bot, website, or mobile app (see above).  If you would like to help support the costs of development, servers, hosting, etc., [you're welcome to do so via Ko-fi](https://ko-fi.com/mralders0n). See [Support MeshMapper](../community/support.md) for other ways to help.  Thank you!
+    Thank you!  Feature requests can be submitted through the MeshMapper AI bot, website, or mobile app (see above).  If you would like to help support the costs of development, servers, hosting, etc., you're welcome to do so via [Ko-fi](https://ko-fi.com/mralders0n). See [Support MeshMapper](../community/support.md) for other ways to help.  Thank you!
 
 ---
 
@@ -245,7 +253,7 @@
 ??? question "Can I scrape for data or call your API's?"
     Unauthorized scraping or access to undocumented API's is strictly prohibited and will result in action being taken to protect MeshMapper's data and servers.
 
-    The publicly available APIs are [listed here](../api/coverage.md) and require a provisioned [integration key](../api/keys.md).
+    The publicly available APIs are listed under [Endpoints and key types](../api/keys.md#endpoints-and-key-types), with the kind of key each one needs.
 
     If a script gets the error "Automated clients are not allowed", [API keys and access](../api/keys.md) explains why and what to use instead.
 

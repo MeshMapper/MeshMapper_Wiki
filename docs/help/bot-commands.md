@@ -29,7 +29,7 @@ For example, both of these work:
 
 ## General Questions
 
-In addition to commands, you can tag the bot with any question about MeshMapper and it will answer using its knowledge of the [MeshMapper Wiki](https://wiki.meshmapper.net). For example:
+In addition to commands, you can tag the bot with any question about MeshMapper and it will answer using its knowledge of the [MeshMapper Wiki](../index.md). For example:
 
 - `@MeshMapper how do I set up an MQTT observer?`
 - `@MeshMapper what is hybrid mode?`

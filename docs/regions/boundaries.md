@@ -24,7 +24,7 @@ If the save is refused, look for the region named in the message. Pull your outl
 !!! tip "Keeping your drawing"
     If you see **Discard drawing**, the editor has reopened your unsaved outline. You can adjust it or click **Discard drawing** to reload the saved boundary. Review any other settings you changed before saving again.
 
-If the two maps disagree about where the border belongs, see [how to agree on a shared border](../help/faq.md#administration).
+If the two maps disagree about where the border belongs, see [how to agree on a shared border](../help/faq.md#boundary-overlap).
 
 ## Load Boundary (Recommended)
 

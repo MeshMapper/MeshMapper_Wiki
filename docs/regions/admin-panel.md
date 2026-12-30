@@ -142,7 +142,7 @@ MeshMapper emails an invite tied to that address. It expires after 7 days. If th
 
 Open the invite with the matching email or Discord account. Sign in to your MeshMapper account, or create one, then accept the invite. Sign in to the admin panel with that same account.
 
-Forgot your password? Use **Forgot password?** on the sign-in page or the [portal](../community/portal.md). If you use Discord to sign in, click **Sign in with Discord**. The bot doesn't send new passwords.
+Forgot your password? Use **Forgot password?** on the sign-in page or [in the portal](../community/portal.md#reset-your-password). If you use Discord to sign in, click **Sign in with Discord**. The bot doesn't send new passwords.
 
 ## Maintenance Tools
 

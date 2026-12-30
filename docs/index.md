@@ -14,7 +14,7 @@ It answers critical questions for mesh operators:
 
 ## Administration
 
-Powerful administration options allow regions (or multiregion groups) to manage their own map and its data. [See more about administration here.](regions/admin-panel.md)
+Powerful administration options allow regions (or multiregion groups) to manage their own map and its data. See the [Admin Panel](regions/admin-panel.md) guide for what region administrators can do.
 
 ## Core Principles
 
@@ -37,11 +37,11 @@ See the [Privacy Policy](privacy.md) for what the app collects and how it's used
 
 ## The Basics
 
-  - **The Session**: When you connect, the region assigns your session a TX slot if one is available. Manual pings, Active and Hybrid need a slot and Flood Traffic. Without a slot you can still use [Discovery and Trace](app/wardriving-modes.md#discovery-mode).
+  - **The Session**: When you connect, the region assigns your session a TX slot if one is available. Manual pings, Active and Hybrid need a slot and Flood Traffic. Without a slot you can still use [Discovery](app/wardriving-modes.md#discovery-mode) and [Trace](app/wardriving-modes.md#trace-mode).
   - **The Ping**: Discovery asks nearby repeaters for a direct reply and records mesh traffic it hears. Trace checks a specific repeater.
   - **The Mesh**: Manual pings, Active and the flood part of Hybrid send messages that repeaters can forward across the mesh.
   - **The Ingest**: Specialized "Observer" nodes connected to the map server (via MQTT) listen for these packets and report them to MeshMapper.
-  - **The Map**: Data from the app is compared with what was heard on the mesh, and the results are displayed on the map in near-real-time. [See the different levels of coverage MeshMapper can detect.](map/visuals.md#ping-types-defined)
+  - **The Map**: Data from the app is compared with what was heard on the mesh, and the results are displayed on the map in near-real-time. See [Ping Types Defined](map/visuals.md#ping-types-defined) for the different levels of coverage MeshMapper can detect.
 
 [Check out the YOW - Ottawa map](https://yow.meshmapper.net) and adjust the map layers to see just how powerful MeshMapper is!
 

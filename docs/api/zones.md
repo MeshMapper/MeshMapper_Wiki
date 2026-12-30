@@ -63,7 +63,7 @@ Only enabled regions are listed. Regions that are pending or turned off never ap
 | `lat`, `lon` | The region's center point. |
 | `url` | The region's MeshMapper site. Append `get_geojson.php` for its boundary. |
 | `has_boundary` | `true` when a boundary is stored for the region. When `false`, `get_geojson.php` returns the region with `geometry: null`. In rare cases a stored boundary can't be used, so `get_geojson.php` may still return `geometry: null` when this is `true`. |
-| `group` | The first enabled group (lowest id) this region belongs to (see [Multiregions](../regions/multiregions.md)), or `null`. A region in several groups shows only one. |
+| `group` | The first enabled group (lowest id) this region belongs to (see [Multiregion Groups](../regions/multiregions.md)), or `null`. A region in several groups shows only one. |
 
 ### Group fields
 

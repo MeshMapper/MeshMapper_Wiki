@@ -141,7 +141,7 @@ To delete everything, use **Danger zone → Delete ALL my pings**. It asks you t
 
 ## Privacy
 
-The portal only ever shows you data belonging to devices you have cryptographically proven you own. Region administrators can still manage data within their own regions (see [Admin Portal](../regions/admin-panel.md)).
+The portal only ever shows you data belonging to devices you have cryptographically proven you own. Region administrators can still manage data within their own regions (see [Admin Panel](../regions/admin-panel.md)).
 
 Your display name is public; your username and email are not. To hide your name on the map and leaderboards, turn on [Anonymous Mode](../app/connection-guide.md#anonymous-mode) in the app.
 

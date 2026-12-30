@@ -96,7 +96,7 @@ While connected, the app re-checks your zone every 60 seconds to keep slot count
 
 ## Zone Authentication
 
-If the zone check fails, wait for an accurate, current GPS fix and confirm that your location is inside an active MeshMapper region. The app reports a wrong phone clock (**Phone Clock Out of Sync**), weak GPS (**Weak GPS Signal**), no internet (**No Internet Connection**) and other errors (**Zone Check Failed**) separately. It retries on its own, or offers a **Retry Zone Check** button for GPS and clock problems. If your area has no region, use [onboarding](../regions/onboarding.md) rather than choosing an unrelated region code.
+If the zone check fails, wait for an accurate, current GPS fix and confirm that your location is inside an active MeshMapper region. The app reports a wrong phone clock (**Phone Clock Out of Sync**), weak GPS (**Weak GPS Signal**), no internet (**No Internet Connection**) and other errors (**Zone Check Failed**) separately. It retries on its own, or offers a **Retry Zone Check** button for GPS and clock problems. If your area has no region, [request a new region](../regions/onboarding.md) rather than choosing an unrelated region code.
 
 MeshMapper uses a zone-based authentication system. The server checks your GPS coordinates and tells you which zone you are in (if any). Each zone has a code (like "YOW" for Ottawa) and a set of rules configured by the regional admin:
 
