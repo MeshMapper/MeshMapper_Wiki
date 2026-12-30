@@ -95,6 +95,10 @@ pymdownx.tasklist.custom_checkbox = true
 pymdownx.tilde = {}
 toc.permalink = true
 
+# Show a preview when hovering over a link to another page or heading
+[[project.markdown_extensions.zensical.extensions.preview.configurations]]
+targets.include = ["*.md", "**/*.md"]
+
 # Plugins
 
 [project.plugins.search]
