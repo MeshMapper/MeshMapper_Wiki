@@ -2,6 +2,8 @@
 site_name: MeshMapper Wiki
 site_url: https://wiki.meshmapper.net/
 site_description: Community-driven visualization and analytics platform for MeshCore LoRa mesh networks
+repo_url: https://github.com/MeshMapper/MeshMapper_Wiki
+repo_name: Wiki on GitHub
 edit_uri: ""
 
 # Navigation Structure
@@ -79,16 +81,28 @@ nav:
 
   - Frequently Asked Questions: faq.md
   - Privacy Policy: privacy.md
+  - Return to MeshMapper: https://meshmapper.net
 
 # Theme Configuration
 theme:
   name:  material
-  variant: classic
-  custom_dir: overrides
-  logo: assets/wardrive.png
-  favicon: assets/wardrive.png
+  variant: modern
+  logo: assets/logo.png
+  favicon: assets/favicon.png
   palette:
-    scheme: slate
+    # The first entry is the default
+    - scheme: slate
+      primary: black
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+    - scheme: default
+      primary: black
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+  icon:
+    repo: fontawesome/brands/github
   features:
     - content.code.copy
     - navigation.footer
@@ -102,9 +116,9 @@ theme:
 markdown_extensions:
   - attr_list
   - admonition
+  - pymdownx.blocks.details
   - pymdownx.details
   - md_in_html
-  - pymdownx.blocks.caption
   - pymdownx.emoji:
       emoji_index: !!python/name:zensical.extensions.emoji.twemoji
       emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
@@ -114,15 +128,23 @@ markdown_extensions:
 # Plugins
 plugins:
   - search
-  - macros
-  - glightbox:
-      touchNavigation: true
+  - glightbox
   - redirects:
       redirect_maps:
         administratorlist.md: regionadmins.md
 
-extra_css:
-  - stylesheets/extra.css
-
-extra_javascript:
-  - javascripts/extra.js
+# Footer Links
+extra:
+  social:
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/tyXbecdxgr
+      name: MeshMapper Discord
+    - icon: fontawesome/brands/app-store-ios
+      link: https://apps.apple.com/us/app/meshmapper/id6758073991
+      name: Download on the App Store
+    - icon: fontawesome/brands/google-play
+      link: https://play.google.com/store/apps/details?id=net.meshmapper.app
+      name: Get it on Google Play
+    - icon: simple/kofi
+      link: https://ko-fi.com/mralders0n
+      name: Support on Ko-fi

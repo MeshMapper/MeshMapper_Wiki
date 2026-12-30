@@ -128,20 +128,20 @@ Use the form below to request a missing award or suggest a new award type for th
 
   <div style="margin-bottom:1rem;">
     <label for="award_name" style="font-weight:600;">Your Name</label><br>
-    <input type="text" id="award_name" placeholder="Your name" style="width:100%;padding:8px;border:1px solid #555;border-radius:4px;background:#2b2b2b;color:#fff;box-sizing:border-box;">
+    <input type="text" id="award_name" placeholder="Your name" style="width:100%;padding:8px;border:1px solid var(--md-default-fg-color--lighter);border-radius:4px;background:var(--md-code-bg-color);color:var(--md-typeset-color);box-sizing:border-box;">
   </div>
 
   <div id="companion-id-field" style="margin-bottom:1rem;">
     <label for="award_companion_id" style="font-weight:600;">Companion ID</label><br>
-    <input type="text" id="award_companion_id" placeholder="Public ID of the companion" style="width:100%;padding:8px;border:1px solid #555;border-radius:4px;background:#2b2b2b;color:#fff;box-sizing:border-box;">
+    <input type="text" id="award_companion_id" placeholder="Public ID of the companion" style="width:100%;padding:8px;border:1px solid var(--md-default-fg-color--lighter);border-radius:4px;background:var(--md-code-bg-color);color:var(--md-typeset-color);box-sizing:border-box;">
   </div>
 
   <div style="margin-bottom:1rem;">
     <label for="award_details" style="font-weight:600;">Details</label><br>
-    <textarea id="award_details" rows="4" style="width:100%;padding:8px;border:1px solid #555;border-radius:4px;background:#2b2b2b;color:#fff;box-sizing:border-box;resize:vertical;"></textarea>
+    <textarea id="award_details" rows="4" style="width:100%;padding:8px;border:1px solid var(--md-default-fg-color--lighter);border-radius:4px;background:var(--md-code-bg-color);color:var(--md-typeset-color);box-sizing:border-box;resize:vertical;"></textarea>
   </div>
 
-  <button onclick="submitAwardRequest()" id="award-submit-btn" style="background:#00d2ff;color:#111;border:none;padding:10px 24px;border-radius:6px;font-weight:600;cursor:pointer;font-size:14px;">Submit</button>
+  <button onclick="submitAwardRequest()" id="award-submit-btn" class="md-button md-button--primary">Submit</button>
   <div id="award-form-status" style="margin-top:0.75rem;"></div>
 </div>
 

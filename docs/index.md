@@ -63,4 +63,4 @@ MeshMapper is developed by **MrAlders0n** of the Greater Ottawa Mesh Radio Enthu
 !!! tip "Support MeshMapper"
     Your support helps cover the servers and development time needed to keep up with the rapid global growth. If MeshMapper has helped you, a tip on Ko-fi goes a long way. See [Support MeshMapper](support.md) for other ways to help.
 
-    [:fontawesome-solid-mug-hot: Support MeshMapper on Ko-fi](https://ko-fi.com/mralders0n){ .kofi-btn target="_blank" rel="noopener" }
+    [:fontawesome-solid-mug-hot: Support MeshMapper on Ko-fi](https://ko-fi.com/mralders0n){ .md-button .md-button--primary target="_blank" rel="noopener" }

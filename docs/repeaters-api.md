@@ -9,7 +9,7 @@ GET https://yow.meshmapper.net/get_repeaters.php
 - On a **region** site: that region's own repeaters.
 - On a **group** site (e.g. `pnw.meshmapper.net`), or on any member of a group: every member region's repeaters, combined. A repeater held by several members appears once.
 
-!!! important "Update integrations before the next server release"
+!!! warning "Update integrations before the next server release"
     Read `advert_bytes` for each repeater's advertised ID width. The next release removes the per-repeater `hop_bytes` alias. Older servers may return both fields. The app’s `/auth` response still uses `hop_bytes` for the region’s path width.
 
 ## Authentication

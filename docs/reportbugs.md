@@ -4,7 +4,7 @@ MeshMapper is actively being developed using community feedback, and bugs are ex
 
 You can submit a ticket using the guided form (also available from **About → Report Issue** on any map, and from the mobile app):
 
-<a href="https://meshmapper.net?createticket" target="_blank" style="background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; margin: 10px 0;">Submit Bug or Feature Request</a>
+[Submit Bug or Feature Request](https://meshmapper.net?createticket){ .md-button .md-button--primary target="_blank" rel="noopener" }
 
 In the MeshMapper Discord, you can also tag the bot with **`!bug`** or **`!feature`** followed by a description. See [Bot Commands](botcommands.md).
 

@@ -2,9 +2,7 @@
 
 MeshMapper is free to use and always will be. It runs on servers I pay for, and it keeps growing: more regions, more wardrivers, more data every week. If MeshMapper has been useful to you or your mesh, a tip on Ko-fi helps keep it running.
 
-<div class="kofi-cta" markdown>
-[:fontawesome-solid-mug-hot: Support MeshMapper on Ko-fi](https://ko-fi.com/mralders0n){ .kofi-btn target="_blank" rel="noopener" }
-</div>
+[:fontawesome-solid-mug-hot: Support MeshMapper on Ko-fi](https://ko-fi.com/mralders0n){ .md-button .md-button--primary target="_blank" rel="noopener" }
 
 ## Where it goes
 
