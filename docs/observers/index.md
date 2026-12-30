@@ -37,13 +37,13 @@ This method uses an always-on computer (e.g., Raspberry Pi) connected to a MeshC
   - **Best for**: Dedicated observer setups where you have a spare computer and repeater
   - **Guide**: [meshcoretomqtt Setup](meshcoretomqtt.md)
 
-### 4. PyMC
+### 4. openHop { #4-pymc }
 
-This method uses the PyMC software, which handles MQTT configuration directly from its own interface.
+This method uses the openHop software (formerly pyMC), which handles MQTT configuration directly from its own interface.
 
-  - **Requires**: A Raspberry Pi running PyMC
-  - **Best for**: Anyone already running a PyMC repeater
-  - **Guide**: [PyMC Repeater MQTT Setup](pymc-repeater.md)
+  - **Requires**: A Raspberry Pi running openHop
+  - **Best for**: Anyone already running an openHop repeater
+  - **Guide**: [openHop Repeater MQTT Setup](openhop-repeater.md)
 
 ## Common Observer Questions
 

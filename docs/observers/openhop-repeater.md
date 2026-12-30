@@ -1,36 +1,39 @@
-# PyMC Repeater MQTT Setup
+# openHop Repeater MQTT Setup
 
-These instructions cover adding the MeshMapper MQTT broker to an existing pyMC-Repeater installation. If you haven't set up pyMC-Repeater yet, refer to the [pyMC documentation](https://github.com/rightup/pyMC_Repeater) first.
+These instructions cover adding the MeshMapper MQTT broker to an existing openHop Repeater installation. If you haven't set up openHop Repeater yet, refer to the [openHop Repeater documentation](https://github.com/openhop-dev/openhop_repeater) first.
 
 *Thanks to mrzarquon and yellowcooln for providing the information for this guide.*
 
 ## Prerequisites
 
-  - A Raspberry Pi with pyMC-Repeater installed and working
+  - A Raspberry Pi with openHop Repeater installed and working
+
+!!! info "Still running pyMC Repeater?"
+    openHop Repeater is the new name for pyMC Repeater. Older installations use `pymc-repeater` as the service name and `/etc/pymc_repeater/` as the config folder, so use those in the commands below until you upgrade.
 
 ## Adding the MeshMapper Broker
 
 ### Option 1. Add MeshMapper from the UI
 
-This is the easiest way to add MeshMapper to an existing pyMC-Repeater installation.
+This is the easiest way to add MeshMapper to an existing openHop Repeater installation.
 
 1. Open **Configuration > Observer**.
 2. Click **Edit** next to **Observer Configuration**.
 
-![Observer configuration screen](../assets/observers/pymc-mqtt1.png)
+![Observer configuration screen](../assets/observers/openhop-mqtt1.png)
 
 3. Click **From Template**.
 4. Select **MeshMapper**.
 
-![MeshMapper template selection](../assets/observers/pymc-mqtt2.png)
+![MeshMapper template selection](../assets/observers/openhop-mqtt2.png)
 
 5. Click **Save Settings**.
 6. Open the **Terminal** option on the left.
 7. Enter `restart` to restart the service.
 
-![Restarting pyMC-Repeater from the terminal](../assets/observers/pymc-mqtt3.png)
+![Restarting openHop Repeater from the terminal](../assets/observers/openhop-mqtt3.png)
 
-Make sure `iata_code` in your pyMC config is set to your **MeshMapper region code**, or your observer won't show up.
+Make sure `iata_code` in your openHop config is set to your **MeshMapper region code**, or your observer won't show up.
 
 ### Option 2. Add MeshMapper manually
 
@@ -39,15 +42,15 @@ If you prefer, you can still add MeshMapper by editing the config file directly.
 #### 1. Stop the Service
 
 ```bash
-sudo systemctl stop pymc-repeater
+sudo systemctl stop openhop-repeater
 ```
 
 #### 2. Edit the Configuration
 
-Open the pyMC-Repeater config file:
+Open the openHop Repeater config file:
 
 ```bash
-sudo nano /etc/pymc_repeater/config.yaml
+sudo nano /etc/openhop_repeater/config.yaml
 ```
 
 Under `mqtt:` → `brokers:`, add the MeshMapper entry below. If you already have other brokers listed, add this as another item in the list; don't replace them. Set `iata_code` to your **MeshMapper region code**, or your observer won't show up.
@@ -79,7 +82,7 @@ Save and exit (`Ctrl+X`, then `Y`, then `Enter`).
 #### 3. Start the Service
 
 ```bash
-sudo systemctl start pymc-repeater
+sudo systemctl start openhop-repeater
 ```
 
 #### 4. Verify the Connection (Optional)
@@ -87,11 +90,11 @@ sudo systemctl start pymc-repeater
 Follow the logs to confirm the broker connection is working:
 
 ```bash
-sudo journalctl -u pymc-repeater.service -f | grep MeshMapper
+sudo journalctl -u openhop-repeater.service -f | grep MeshMapper
 ```
 
 ## Verifying Your Observer
 
 Once your observer is running and connected, it appears in your region's **Region → Observers** popup on the map after packets have been received (repeater or companion adverts, or wardriving pings). It shows as **Online** with a MeshMapper broker badge once the broker has heard it.
 
-If nothing shows up, check the logs (`sudo journalctl -u pymc-repeater.service -f`) for MQTT errors, and confirm `iata_code` matches your region.
+If nothing shows up, check the logs (`sudo journalctl -u openhop-repeater.service -f`) for MQTT errors, and confirm `iata_code` matches your region.

@@ -45,7 +45,7 @@ nav:
       - Native Firmware: observers/native-firmware.md
       - Home Assistant: observers/home-assistant.md
       - meshcoretomqtt: observers/meshcoretomqtt.md
-      - PyMC Repeater: observers/pymc-repeater.md
+      - openHop Repeater: observers/openhop-repeater.md
       - observers/*
 
   - APIs & Embedding:
