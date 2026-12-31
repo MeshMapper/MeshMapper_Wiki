@@ -57,7 +57,9 @@ the menu already lists.
 
 ## Usage
 
-Run it from the repo root with the system `python3` (3.9 is fine, stdlib only).
+Run it from the repo root. The `add` command uses only the Python standard
+library. For `check`, install Zensical and PyYAML in `~/.venvs/zensical`
+or use the [local build instructions](README.md#building-locally).
 
 ```bash
 # App release

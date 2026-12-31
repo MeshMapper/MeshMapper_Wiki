@@ -32,10 +32,10 @@ jobs:
           python-version: "3.x"
 
       - name: Install Zensical
-        run: pip install zensical
+        run: python -m pip install zensical pyyaml
 
-      - name: Build Zensical site
-        run: zensical build --strict
+      - name: Validate navigation and build Zensical site
+        run: ZENSICAL=zensical python tools/release_notes.py check
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

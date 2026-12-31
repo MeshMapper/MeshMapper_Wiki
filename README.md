@@ -9,9 +9,9 @@ Pages live in `docs/` and the sidebar is defined by `nav` in `mkdocs.yml`. Link 
 ## Building Locally
 
 ```bash
-pip install zensical
-zensical serve          # preview at http://127.0.0.1:8000
-zensical build --strict # same check the deploy runs
+python -m pip install zensical pyyaml
+zensical serve  # preview at http://127.0.0.1:8000
+ZENSICAL=zensical python tools/release_notes.py check  # validate navigation and build as in CI
 ```
 
 Pushing to `main` builds and deploys the site to GitHub Pages.

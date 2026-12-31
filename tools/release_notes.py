@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write MeshMapper release-notes pages and keep the wiki menu in step.
 
-Stdlib only, runs on the system python3 (3.9). See RELEASE_NOTES.md at the
-wiki root for the rules this enforces.
+`add` uses only the standard library. `check` uses PyYAML from Zensical's
+environment. See RELEASE_NOTES.md at the wiki root for the rules.
 
     tools/release_notes.py add --product app|server --version vX.Y.Z \\
         --date YYYY-MM-DD --notes-file FILE [--covers vA..vB] [--replace]
@@ -21,10 +21,12 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -48,7 +50,6 @@ _VERSION_RE = re.compile(r'v([0-9]+)\.([0-9]+)\.([0-9]+)')
 _COVERS_RE = re.compile(r'(v[0-9]+\.[0-9]+\.[0-9]+)\.\.(v[0-9]+\.[0-9]+\.[0-9]+)')
 _ISO_DATE_RE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
 _ENTRY_RE = re.compile(r'^ {%d}- (v[0-9]+\.[0-9]+\.[0-9]+):' % NAV_ENTRY_INDENT)
-_NAV_PAGE_RE = re.compile(r'^ +- .*: (\S+\.md)\s*$', re.M)
 
 
 class DuplicateVersion(ValueError):
@@ -248,19 +249,55 @@ def _cmd_add(args: argparse.Namespace) -> int:
     return 0
 
 
+def _nav_pages(entry):
+    """Walk both titled and bare links in nested navigation groups."""
+    if isinstance(entry, dict):
+        for child in entry.values():
+            yield from _nav_pages(child)
+    elif isinstance(entry, list):
+        for child in entry:
+            yield from _nav_pages(child)
+    elif isinstance(entry, str):
+        url = urlsplit(entry)
+        path = unquote(url.path).lstrip('/')
+        if not url.scheme and not url.netloc and path.endswith('.md'):
+            yield path
+
+
 def _cmd_check(_args: argparse.Namespace) -> int:
     """Run `zensical build --strict`, the same gate the wiki deploy uses.
 
     Zensical does not warn about a menu entry for a missing page, so that is
     checked here first.
     """
-    yml = (ROOT / 'mkdocs.yml').read_text(encoding='utf-8')
-    missing = [page for page in _NAV_PAGE_RE.findall(yml)
-               if not (ROOT / 'docs' / page).exists()]
+    zensical = os.path.expanduser(os.environ.get('ZENSICAL') or DEFAULT_ZENSICAL)
+    try:
+        import yaml
+    except ModuleNotFoundError:
+        # Keep the standalone CLI usable without activating the virtualenv.
+        executable = shutil.which(zensical)
+        if not executable:
+            print('error: cannot run %s' % zensical, file=sys.stderr)
+            return 127
+        python = Path(executable).absolute().with_name('python')
+        if python.is_file() and python.parent != Path(sys.executable).parent:
+            return subprocess.run([str(python), __file__, 'check']).returncode
+        return _fail('run check in the Zensical environment with PyYAML installed')
+
+    try:
+        # BaseLoader treats the emoji extension's Python tags as plain data.
+        yml = (ROOT / 'mkdocs.yml').read_text(encoding='utf-8')
+        config = yaml.load(yml, Loader=yaml.BaseLoader)
+        if not isinstance(config, dict):
+            return _fail('expected a mapping in mkdocs.yml')
+        docs = ROOT / config.get('docs_dir', 'docs')
+        missing = [page for page in _nav_pages(config.get('nav'))
+                   if not (docs / page).is_file()]
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        return _fail(str(exc))
     if missing:
         return _fail('menu lists missing pages: %s' % ', '.join(missing))
 
-    zensical = os.path.expanduser(os.environ.get('ZENSICAL') or DEFAULT_ZENSICAL)
     try:
         proc = subprocess.run(
             [zensical, 'build', '--strict'],
