@@ -56,7 +56,18 @@ A general request such as "make it look nicer" or "add a banner" is **not** cons
 
 **Step 3: only after a yes**, follow [Customization](https://zensical.org/docs/customization/) and keep it as small as possible. This wiki uses [instant navigation](https://zensical.org/docs/setup/navigation/#instant-navigation), so scripts must subscribe to `document$` as described under [Additional JavaScript](https://zensical.org/docs/customization/#additional-javascript). `DOMContentLoaded` does not fire again when the reader changes page.
 
-**Existing exception:** `docs/community/awards.md` has a script and inline styles for its live award list and request form. Do not copy that pattern to other pages. When you edit it, use the theme's colour variables so it works in both light and dark mode. Do not submit the form to test it: it posts to the team's Discord.
+**Approved custom code:** the user has approved the items below. Keep them, but they are not consent to add more. Changing how they look, or adding to them, needs a new yes.
+
+| What | Where |
+| --- | --- |
+| **Return to MeshMapper** button, in place of the repository link in the header and the phone menu | `overrides/partials/source.html`, styled in `docs/stylesheets/extra.css` |
+| The logo's cyan for links, buttons, icons and the selected menu item, with a darker shade in light mode so text stays readable | `docs/stylesheets/extra.css`, and `primary` and `accent` set to `custom` in `zensical.toml` |
+| Grey `question` boxes with cyan icons. They are not all cyan because `info` boxes already are | `docs/stylesheets/extra.css` |
+| Live award list and request form | `docs/community/awards.md` |
+
+`repo_url` in `zensical.toml` must stay: the button only shows when it is set, and the edit links use it. After a Zensical update, check that the button and the icon colours still look right.
+
+`docs/community/awards.md` has a script and inline styles for its live award list and request form. Do not copy that pattern to other pages. When you edit it, use the theme's colour variables so it works in both light and dark mode. Do not submit the form to test it: it posts to the team's Discord.
 
 ## Where things are
 
@@ -65,6 +76,8 @@ A general request such as "make it look nicer" or "add a banner" is **not** cons
 | `docs/` | Pages, in one folder per menu section |
 | `docs/.nav.yml` | The menu |
 | `docs/assets/` | Images, in folders that match the sections |
+| `docs/stylesheets/extra.css` | The logo colours and the header button's style. See [Before adding anything custom](#before-adding-anything-custom) |
+| `overrides/` | Template for the header button |
 | `zensical.toml` | Site settings, theme, extensions and redirects |
 | `RELEASE_NOTES.md` | Rules for release notes. Read it before touching `docs/release-notes/` |
 | `tools/release_notes.py` | Writes release-notes pages |
@@ -283,7 +296,7 @@ Follow the same order as similar pages:
 - **Icons:** only when they carry meaning, such as an icon the reader must find in the app. Not as decoration.
 - **Emojis:** only when they show something that exists in the app or on the map, such as 🚫 in a private repeater's name.
 - **Images:** in the matching folder under `docs/assets/`, named for what they show: `ping-types.svg`. Put the image after the text that introduces it. Diagrams made as images follow the existing ones in `docs/assets/map/`: SVG, dark background and the same colours.
-- **Colours:** never set your own. When you describe map colours, use the names in `docs/map/visuals.md`.
+- **Colours:** never set your own on a page. The site's colours are set once, in `docs/stylesheets/extra.css`. If approved custom CSS needs a colour, use the theme's variables, such as `var(--md-accent-fg-color)`. When you describe map colours, use the names in `docs/map/visuals.md`.
 - **Footnotes, highlighted text, and notes inside code:** available, but rarely the best choice. Try a sentence in the text first.
 
 ## Writing
