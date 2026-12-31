@@ -1,4 +1,9 @@
-<!DOCTYPE html><html lang="en" class="no-js"><head>
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,6 +13,8 @@
       
       
         <link rel="canonical" href="https://wiki.meshmapper.net/app_settings_reference/">
+      
+      
       
       
         <link rel="prev" href="../app_wardriving_modes/">
@@ -20,7 +27,7 @@
       
       
       <link rel="icon" href="../assets/wardrive.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -28,10 +35,16 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.87aac699.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -44,34 +57,26 @@
       
         
         
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
     
     
-  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
-            html.glightbox-open { overflow: initial; height: 100%; }
-            .gslide-title { margin-top: 0px; user-select: text; }
-            .gslide-desc { color: #666; user-select: text; }
-            .gslide-image img { background: white; }
-            .gscrollbar-fixer { padding-right: 15px; }
-            .gdesc-inner { font-size: 0.75rem; }
-            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
-            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
-            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+  </head>
   
   
     
+    
+      
     
     
     
@@ -81,14 +86,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#settings-reference" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -101,14 +103,15 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="MeshMapper Wiki" class="md-header__button md-logo" aria-label="MeshMapper Wiki" data-md-component="logo">
+    <a href="./.." title="MeshMapper Wiki" class="md-header__button md-logo" aria-label="MeshMapper Wiki" data-md-component="logo">
       
-  <img src="../assets/wardrive.png" alt="logo">
+  <img src="../assets/wardrive.png" alt="MeshMapper Wiki">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -128,7 +131,19 @@
     </div>
     
       
+        <form class="md-header__option" data-md-component="palette">
+  
     
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
     
@@ -136,43 +151,19 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
+    <div class="md-header__source">
+      
+    </div>
   </nav>
   
 </header>
@@ -189,7 +180,7 @@
           
             
               
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -198,15 +189,15 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="MeshMapper Wiki" class="md-nav__button md-logo" aria-label="MeshMapper Wiki" data-md-component="logo">
+    <a href="./.." title="MeshMapper Wiki" class="md-nav__button md-logo" aria-label="MeshMapper Wiki" data-md-component="logo">
       
-  <img src="../assets/wardrive.png" alt="logo">
+  <img src="../assets/wardrive.png" alt="MeshMapper Wiki">
 
     </a>
     MeshMapper Wiki
   </label>
   
-  <ul class="md-nav__list" data-md-scrollfix="">
+  <ul class="md-nav__list" data-md-scrollfix>
     
       
       
@@ -215,15 +206,14 @@
   
   
     <li class="md-nav__item">
-      <a href=".." class="md-nav__link">
+      <a href="./.." class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -250,7 +240,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
           <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
@@ -260,8 +250,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -271,19 +260,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Getting Started
-  
+  Getting Started
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -296,8 +285,7 @@
   <span class="md-ellipsis">
     
   
-    Onboarding New Regions
-  
+  Onboarding New Regions
 
     
   </span>
@@ -308,10 +296,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -325,7 +313,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
         
           
           <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
@@ -335,8 +323,7 @@
   <span class="md-ellipsis">
     
   
-    MeshMapper MQTT Setup
-  
+  MeshMapper MQTT Setup
 
     
   </span>
@@ -346,19 +333,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    MeshMapper MQTT Setup
-  
+  MeshMapper MQTT Setup
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -371,8 +358,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -383,10 +369,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -399,8 +385,7 @@
   <span class="md-ellipsis">
     
   
-    Native Firmware
-  
+  Native Firmware
 
     
   </span>
@@ -411,10 +396,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -427,8 +412,7 @@
   <span class="md-ellipsis">
     
   
-    MeshCore-HA
-  
+  MeshCore-HA
 
     
   </span>
@@ -439,10 +423,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -455,8 +439,7 @@
   <span class="md-ellipsis">
     
   
-    meshcoretomqtt
-  
+  meshcoretomqtt
 
     
   </span>
@@ -467,10 +450,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -483,8 +466,7 @@
   <span class="md-ellipsis">
     
   
-    PyMC Repeater
-  
+  PyMC Repeater
 
     
   </span>
@@ -495,18 +477,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -519,8 +502,7 @@
   <span class="md-ellipsis">
     
   
-    Multiregions
-  
+  Multiregions
 
     
   </span>
@@ -531,10 +513,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -555,7 +538,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
           <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
@@ -565,8 +548,7 @@
   <span class="md-ellipsis">
     
   
-    Using the Map
-  
+  Using the Map
 
     
   </span>
@@ -576,19 +558,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Using the Map
-  
+  Using the Map
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -601,8 +583,7 @@
   <span class="md-ellipsis">
     
   
-    Map Layers &amp; Filters
-  
+  Map Layers & Filters
 
     
   </span>
@@ -613,10 +594,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -629,8 +610,7 @@
   <span class="md-ellipsis">
     
   
-    Understanding Visuals
-  
+  Understanding Visuals
 
     
   </span>
@@ -641,10 +621,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -657,8 +637,7 @@
   <span class="md-ellipsis">
     
   
-    Backbone
-  
+  Backbone
 
     
   </span>
@@ -669,10 +648,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -685,8 +664,7 @@
   <span class="md-ellipsis">
     
   
-    Multi-Byte Repeaters
-  
+  Multi-Byte Repeaters
 
     
   </span>
@@ -697,10 +675,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -713,8 +691,7 @@
   <span class="md-ellipsis">
     
   
-    Duplicate Repeater IDs
-  
+  Duplicate Repeater IDs
 
     
   </span>
@@ -725,10 +702,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -751,7 +729,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
@@ -761,8 +739,7 @@
   <span class="md-ellipsis">
     
   
-    Using the Mobile App
-  
+  Using the Mobile App
 
     
   </span>
@@ -772,19 +749,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Using the Mobile App
-  
+  Using the Mobile App
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -797,8 +774,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -809,10 +785,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -825,8 +801,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -837,10 +812,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -853,8 +828,7 @@
   <span class="md-ellipsis">
     
   
-    App Tabs
-  
+  App Tabs
 
     
   </span>
@@ -865,10 +839,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -881,8 +855,7 @@
   <span class="md-ellipsis">
     
   
-    Wardriving Modes
-  
+  Wardriving Modes
 
     
   </span>
@@ -893,10 +866,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -905,7 +878,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -918,8 +893,7 @@
   <span class="md-ellipsis">
     
   
-    Settings Reference
-  
+  Settings Reference
 
     
   </span>
@@ -929,15 +903,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Settings Reference
-  
+  Settings Reference
 
     
   </span>
@@ -948,7 +921,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -957,16 +931,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#installation-status" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Installation Status
-      
+      </span>
     </span>
   </a>
   
@@ -975,9 +949,9 @@
         <li class="md-nav__item">
   <a href="#general" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         General
-      
+      </span>
     </span>
   </a>
   
@@ -987,9 +961,9 @@
           <li class="md-nav__item">
   <a href="#appearance" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Appearance
-      
+      </span>
     </span>
   </a>
   
@@ -999,9 +973,9 @@
           <li class="md-nav__item">
   <a href="#theme" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Theme
-      
+      </span>
     </span>
   </a>
   
@@ -1010,9 +984,9 @@
           <li class="md-nav__item">
   <a href="#units" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Units
-      
+      </span>
     </span>
   </a>
   
@@ -1026,9 +1000,9 @@
           <li class="md-nav__item">
   <a href="#sounds" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Sounds
-      
+      </span>
     </span>
   </a>
   
@@ -1038,9 +1012,9 @@
           <li class="md-nav__item">
   <a href="#sound-notifications" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Sound Notifications
-      
+      </span>
     </span>
   </a>
   
@@ -1054,9 +1028,9 @@
           <li class="md-nav__item">
   <a href="#location" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Location
-      
+      </span>
     </span>
   </a>
   
@@ -1066,9 +1040,9 @@
           <li class="md-nav__item">
   <a href="#background-location" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Background Location
-      
+      </span>
     </span>
   </a>
   
@@ -1082,9 +1056,9 @@
           <li class="md-nav__item">
   <a href="#live-activity-ios-only" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Live Activity (iOS only)
-      
+      </span>
     </span>
   </a>
   
@@ -1094,9 +1068,9 @@
           <li class="md-nav__item">
   <a href="#repeater-names-on-live-activity" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Repeater Names on Live Activity
-      
+      </span>
     </span>
   </a>
   
@@ -1110,9 +1084,9 @@
           <li class="md-nav__item">
   <a href="#exit-android-only" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Exit (Android only)
-      
+      </span>
     </span>
   </a>
   
@@ -1122,9 +1096,9 @@
           <li class="md-nav__item">
   <a href="#close-app-after-disconnect" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Close App After Disconnect
-      
+      </span>
     </span>
   </a>
   
@@ -1143,9 +1117,9 @@
         <li class="md-nav__item">
   <a href="#map" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Map
-      
+      </span>
     </span>
   </a>
   
@@ -1155,9 +1129,9 @@
           <li class="md-nav__item">
   <a href="#map-tiles" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Map Tiles
-      
+      </span>
     </span>
   </a>
   
@@ -1167,9 +1141,9 @@
           <li class="md-nav__item">
   <a href="#offline-maps" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Offline Maps
-      
+      </span>
     </span>
   </a>
   
@@ -1178,9 +1152,9 @@
           <li class="md-nav__item">
   <a href="#use-downloaded-tiles-only" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Use Downloaded Tiles Only
-      
+      </span>
     </span>
   </a>
   
@@ -1194,9 +1168,9 @@
           <li class="md-nav__item">
   <a href="#coverage-overlay" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Coverage Overlay
-      
+      </span>
     </span>
   </a>
   
@@ -1206,9 +1180,9 @@
           <li class="md-nav__item">
   <a href="#coverage-overlay-opacity" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Coverage Overlay Opacity
-      
+      </span>
     </span>
   </a>
   
@@ -1217,9 +1191,9 @@
           <li class="md-nav__item">
   <a href="#grid-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Grid Mode
-      
+      </span>
     </span>
   </a>
   
@@ -1228,9 +1202,9 @@
           <li class="md-nav__item">
   <a href="#color-vision" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Color Vision
-      
+      </span>
     </span>
   </a>
   
@@ -1239,9 +1213,9 @@
           <li class="md-nav__item">
   <a href="#repeater-coverage-lines" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Repeater Coverage Lines
-      
+      </span>
     </span>
   </a>
   
@@ -1255,9 +1229,9 @@
           <li class="md-nav__item">
   <a href="#markers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Markers
-      
+      </span>
     </span>
   </a>
   
@@ -1267,9 +1241,9 @@
           <li class="md-nav__item">
   <a href="#map-marker-style" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Map Marker Style
-      
+      </span>
     </span>
   </a>
   
@@ -1278,9 +1252,9 @@
           <li class="md-nav__item">
   <a href="#gps-marker" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         GPS Marker
-      
+      </span>
     </span>
   </a>
   
@@ -1289,9 +1263,9 @@
           <li class="md-nav__item">
   <a href="#top-repeaters-on-map" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Top Repeaters on Map
-      
+      </span>
     </span>
   </a>
   
@@ -1300,9 +1274,9 @@
           <li class="md-nav__item">
   <a href="#larger-top-3-overlay" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Larger Top 3 Overlay
-      
+      </span>
     </span>
   </a>
   
@@ -1311,9 +1285,9 @@
           <li class="md-nav__item">
   <a href="#repeater-nicknames" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Repeater Nicknames
-      
+      </span>
     </span>
   </a>
   
@@ -1332,9 +1306,9 @@
         <li class="md-nav__item">
   <a href="#wardriving" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Wardriving
-      
+      </span>
     </span>
   </a>
   
@@ -1344,9 +1318,9 @@
           <li class="md-nav__item">
   <a href="#privacy" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Privacy
-      
+      </span>
     </span>
   </a>
   
@@ -1356,9 +1330,9 @@
           <li class="md-nav__item">
   <a href="#anonymous-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Anonymous Mode
-      
+      </span>
     </span>
   </a>
   
@@ -1367,9 +1341,9 @@
           <li class="md-nav__item">
   <a href="#broadcast-my-coordinates" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Broadcast My Coordinates
-      
+      </span>
     </span>
   </a>
   
@@ -1383,9 +1357,9 @@
           <li class="md-nav__item">
   <a href="#auto-ping" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Auto-Ping
-      
+      </span>
     </span>
   </a>
   
@@ -1395,9 +1369,9 @@
           <li class="md-nav__item">
   <a href="#auto-ping-interval" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Auto-Ping Interval
-      
+      </span>
     </span>
   </a>
   
@@ -1406,9 +1380,9 @@
           <li class="md-nav__item">
   <a href="#min-ping-distance" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Min Ping Distance
-      
+      </span>
     </span>
   </a>
   
@@ -1417,9 +1391,9 @@
           <li class="md-nav__item">
   <a href="#smart-pinging" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Smart Pinging
-      
+      </span>
     </span>
   </a>
   
@@ -1428,9 +1402,9 @@
           <li class="md-nav__item">
   <a href="#scope-discovery" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Scope Discovery
-      
+      </span>
     </span>
   </a>
   
@@ -1439,9 +1413,9 @@
           <li class="md-nav__item">
   <a href="#auto-stop-after-idle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Auto-Stop After Idle
-      
+      </span>
     </span>
   </a>
   
@@ -1455,9 +1429,9 @@
           <li class="md-nav__item">
   <a href="#carpeater" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CARpeater
-      
+      </span>
     </span>
   </a>
   
@@ -1467,9 +1441,9 @@
           <li class="md-nav__item">
   <a href="#carpeater-filter" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CARpeater Filter
-      
+      </span>
     </span>
   </a>
   
@@ -1478,9 +1452,9 @@
           <li class="md-nav__item">
   <a href="#regional-carpeaters" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Regional CARpeaters
-      
+      </span>
     </span>
   </a>
   
@@ -1489,9 +1463,9 @@
           <li class="md-nav__item">
   <a href="#disable-rssi-filter" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Disable RSSI Filter
-      
+      </span>
     </span>
   </a>
   
@@ -1505,9 +1479,9 @@
           <li class="md-nav__item">
   <a href="#modes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Modes
-      
+      </span>
     </span>
   </a>
   
@@ -1517,9 +1491,9 @@
           <li class="md-nav__item">
   <a href="#flood-traffic" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Flood Traffic
-      
+      </span>
     </span>
   </a>
   
@@ -1528,9 +1502,9 @@
           <li class="md-nav__item">
   <a href="#hybrid-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Hybrid Mode
-      
+      </span>
     </span>
   </a>
   
@@ -1539,9 +1513,9 @@
           <li class="md-nav__item">
   <a href="#discovery-drop" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Discovery Drop
-      
+      </span>
     </span>
   </a>
   
@@ -1555,9 +1529,9 @@
           <li class="md-nav__item">
   <a href="#radio" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Radio
-      
+      </span>
     </span>
   </a>
   
@@ -1567,9 +1541,9 @@
           <li class="md-nav__item">
   <a href="#tx-bytes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         TX Bytes
-      
+      </span>
     </span>
   </a>
   
@@ -1578,9 +1552,9 @@
           <li class="md-nav__item">
   <a href="#trace-bytes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Trace Bytes
-      
+      </span>
     </span>
   </a>
   
@@ -1589,9 +1563,9 @@
           <li class="md-nav__item">
   <a href="#delete-channel-on-disconnect" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Delete Channel on Disconnect
-      
+      </span>
     </span>
   </a>
   
@@ -1610,9 +1584,9 @@
         <li class="md-nav__item">
   <a href="#data" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Data
-      
+      </span>
     </span>
   </a>
   
@@ -1622,9 +1596,9 @@
           <li class="md-nav__item">
   <a href="#current-session" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Current Session
-      
+      </span>
     </span>
   </a>
   
@@ -1634,9 +1608,9 @@
           <li class="md-nav__item">
   <a href="#queued-pings" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Queued Pings
-      
+      </span>
     </span>
   </a>
   
@@ -1645,9 +1619,9 @@
           <li class="md-nav__item">
   <a href="#clear-map-markers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Clear Map Markers
-      
+      </span>
     </span>
   </a>
   
@@ -1661,9 +1635,9 @@
           <li class="md-nav__item">
   <a href="#offline-sessions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Offline Sessions
-      
+      </span>
     </span>
   </a>
   
@@ -1677,9 +1651,9 @@
         <li class="md-nav__item">
   <a href="#meshmapper-account" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         MeshMapper Account
-      
+      </span>
     </span>
   </a>
   
@@ -1689,9 +1663,9 @@
           <li class="md-nav__item">
   <a href="#account" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Account
-      
+      </span>
     </span>
   </a>
   
@@ -1700,9 +1674,9 @@
           <li class="md-nav__item">
   <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Overview
-      
+      </span>
     </span>
   </a>
   
@@ -1711,9 +1685,9 @@
           <li class="md-nav__item">
   <a href="#devices" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Devices
-      
+      </span>
     </span>
   </a>
   
@@ -1722,9 +1696,9 @@
           <li class="md-nav__item">
   <a href="#my-repeaters" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         My Repeaters
-      
+      </span>
     </span>
   </a>
   
@@ -1738,9 +1712,9 @@
         <li class="md-nav__item">
   <a href="#api-endpoints" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         API Endpoints
-      
+      </span>
     </span>
   </a>
   
@@ -1750,9 +1724,9 @@
           <li class="md-nav__item">
   <a href="#meshmapper" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         MeshMapper
-      
+      </span>
     </span>
   </a>
   
@@ -1762,9 +1736,9 @@
           <li class="md-nav__item">
   <a href="#meshmapper-api" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         MeshMapper API
-      
+      </span>
     </span>
   </a>
   
@@ -1778,9 +1752,9 @@
           <li class="md-nav__item">
   <a href="#custom-endpoint" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Custom Endpoint
-      
+      </span>
     </span>
   </a>
   
@@ -1790,9 +1764,9 @@
           <li class="md-nav__item">
   <a href="#custom-api-endpoint" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Custom API Endpoint
-      
+      </span>
     </span>
   </a>
   
@@ -1811,9 +1785,9 @@
         <li class="md-nav__item">
   <a href="#apple-watch-ios-only" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Apple Watch (iOS only)
-      
+      </span>
     </span>
   </a>
   
@@ -1822,9 +1796,9 @@
         <li class="md-nav__item">
   <a href="#about-support" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         About &amp; Support
-      
+      </span>
     </span>
   </a>
   
@@ -1834,9 +1808,9 @@
           <li class="md-nav__item">
   <a href="#about" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         About
-      
+      </span>
     </span>
   </a>
   
@@ -1845,9 +1819,9 @@
           <li class="md-nav__item">
   <a href="#links" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Links
-      
+      </span>
     </span>
   </a>
   
@@ -1856,9 +1830,9 @@
           <li class="md-nav__item">
   <a href="#support" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Support
-      
+      </span>
     </span>
   </a>
   
@@ -1868,9 +1842,9 @@
           <li class="md-nav__item">
   <a href="#quick-guide" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Quick Guide
-      
+      </span>
     </span>
   </a>
   
@@ -1879,9 +1853,9 @@
           <li class="md-nav__item">
   <a href="#submit-feedback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Submit Feedback
-      
+      </span>
     </span>
   </a>
   
@@ -1890,9 +1864,9 @@
           <li class="md-nav__item">
   <a href="#debug-logs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Debug Logs
-      
+      </span>
     </span>
   </a>
   
@@ -1911,9 +1885,9 @@
         <li class="md-nav__item">
   <a href="#close-app-android-only" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Close App (Android only)
-      
+      </span>
     </span>
   </a>
   
@@ -1926,10 +1900,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1942,8 +1916,7 @@
   <span class="md-ellipsis">
     
   
-    Connection Guide
-  
+  Connection Guide
 
     
   </span>
@@ -1954,10 +1927,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1970,8 +1943,7 @@
   <span class="md-ellipsis">
     
   
-    App Verification
-  
+  App Verification
 
     
   </span>
@@ -1982,10 +1954,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1998,8 +1970,7 @@
   <span class="md-ellipsis">
     
   
-    How It Works
-  
+  How It Works
 
     
   </span>
@@ -2010,10 +1981,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2026,8 +1997,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -2038,10 +2008,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2054,8 +2024,7 @@
   <span class="md-ellipsis">
     
   
-    Third Party API
-  
+  Third Party API
 
     
   </span>
@@ -2066,10 +2035,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2090,7 +2060,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
           <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
@@ -2100,8 +2070,7 @@
   <span class="md-ellipsis">
     
   
-    Community
-  
+  Community
 
     
   </span>
@@ -2111,19 +2080,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Community
-  
+  Community
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2136,8 +2105,7 @@
   <span class="md-ellipsis">
     
   
-    Leaderboards &amp; Statistics
-  
+  Leaderboards & Statistics
 
     
   </span>
@@ -2148,10 +2116,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2164,8 +2132,7 @@
   <span class="md-ellipsis">
     
   
-    Profiles &amp; Awards
-  
+  Profiles & Awards
 
     
   </span>
@@ -2176,10 +2143,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2192,8 +2159,7 @@
   <span class="md-ellipsis">
     
   
-    My MeshMapper (User Portal)
-  
+  My MeshMapper (User Portal)
 
     
   </span>
@@ -2204,10 +2170,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2220,8 +2186,7 @@
   <span class="md-ellipsis">
     
   
-    Map Embedding
-  
+  Map Embedding
 
     
   </span>
@@ -2232,10 +2197,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2248,8 +2213,7 @@
   <span class="md-ellipsis">
     
   
-    Support MeshMapper
-  
+  Support MeshMapper
 
     
   </span>
@@ -2260,10 +2224,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2284,7 +2249,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
           <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
@@ -2294,8 +2259,7 @@
   <span class="md-ellipsis">
     
   
-    Administration
-  
+  Administration
 
     
   </span>
@@ -2305,19 +2269,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Administration
-  
+  Administration
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2330,8 +2294,7 @@
   <span class="md-ellipsis">
     
   
-    Finding Region Admins
-  
+  Finding Region Admins
 
     
   </span>
@@ -2342,10 +2305,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2358,8 +2321,7 @@
   <span class="md-ellipsis">
     
   
-    Admin Portal
-  
+  Admin Portal
 
     
   </span>
@@ -2370,10 +2332,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2386,8 +2348,7 @@
   <span class="md-ellipsis">
     
   
-    Region Boundaries
-  
+  Region Boundaries
 
     
   </span>
@@ -2398,10 +2359,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2414,8 +2375,7 @@
   <span class="md-ellipsis">
     
   
-    Webhooks
-  
+  Webhooks
 
     
   </span>
@@ -2426,10 +2386,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2442,8 +2402,7 @@
   <span class="md-ellipsis">
     
   
-    API Keys and Access
-  
+  API Keys and Access
 
     
   </span>
@@ -2454,10 +2413,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2470,8 +2429,7 @@
   <span class="md-ellipsis">
     
   
-    Coverage API
-  
+  Coverage API
 
     
   </span>
@@ -2482,10 +2440,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2498,8 +2456,7 @@
   <span class="md-ellipsis">
     
   
-    Zones API
-  
+  Zones API
 
     
   </span>
@@ -2510,10 +2467,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2526,8 +2483,7 @@
   <span class="md-ellipsis">
     
   
-    Repeaters API
-  
+  Repeaters API
 
     
   </span>
@@ -2538,10 +2494,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2554,8 +2510,7 @@
   <span class="md-ellipsis">
     
   
-    Scopes API
-  
+  Scopes API
 
     
   </span>
@@ -2566,10 +2521,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2582,8 +2537,7 @@
   <span class="md-ellipsis">
     
   
-    Channels API
-  
+  Channels API
 
     
   </span>
@@ -2594,10 +2548,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2610,8 +2564,7 @@
   <span class="md-ellipsis">
     
   
-    Personal API Keys
-  
+  Personal API Keys
 
     
   </span>
@@ -2622,10 +2575,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2638,8 +2591,7 @@
   <span class="md-ellipsis">
     
   
-    Profile API
-  
+  Profile API
 
     
   </span>
@@ -2650,10 +2602,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2666,8 +2618,7 @@
   <span class="md-ellipsis">
     
   
-    Leaderboard API
-  
+  Leaderboard API
 
     
   </span>
@@ -2678,10 +2629,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2694,8 +2645,7 @@
   <span class="md-ellipsis">
     
   
-    Observers API
-  
+  Observers API
 
     
   </span>
@@ -2706,10 +2656,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2722,8 +2672,7 @@
   <span class="md-ellipsis">
     
   
-    Data Upload
-  
+  Data Upload
 
     
   </span>
@@ -2734,10 +2683,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2758,7 +2708,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
           <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
@@ -2768,8 +2718,7 @@
   <span class="md-ellipsis">
     
   
-    Support
-  
+  Support
 
     
   </span>
@@ -2779,19 +2728,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Support
-  
+  Support
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2804,8 +2753,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -2816,10 +2764,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2832,8 +2780,7 @@
   <span class="md-ellipsis">
     
   
-    Report Bugs &amp; Features
-  
+  Report Bugs & Features
 
     
   </span>
@@ -2844,10 +2791,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2860,8 +2807,7 @@
   <span class="md-ellipsis">
     
   
-    System Status
-  
+  System Status
 
     
   </span>
@@ -2872,10 +2818,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2888,8 +2834,7 @@
   <span class="md-ellipsis">
     
   
-    Bot Commands
-  
+  Bot Commands
 
     
   </span>
@@ -2900,10 +2845,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2924,7 +2870,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
@@ -2934,8 +2880,7 @@
   <span class="md-ellipsis">
     
   
-    Release Notes
-  
+  Release Notes
 
     
   </span>
@@ -2945,19 +2890,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Release Notes
-  
+  Release Notes
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2970,8 +2915,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -2982,10 +2926,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2999,7 +2943,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
         
           
           <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
@@ -3009,8 +2953,7 @@
   <span class="md-ellipsis">
     
   
-    App
-  
+  App
 
     
   </span>
@@ -3020,19 +2963,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    App
-  
+  App
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3045,8 +2988,7 @@
   <span class="md-ellipsis">
     
   
-    v1.5.0
-  
+  v1.5.0
 
     
   </span>
@@ -3057,10 +2999,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3073,8 +3015,7 @@
   <span class="md-ellipsis">
     
   
-    v1.4.3
-  
+  v1.4.3
 
     
   </span>
@@ -3085,10 +3026,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3101,8 +3042,7 @@
   <span class="md-ellipsis">
     
   
-    v1.4.2
-  
+  v1.4.2
 
     
   </span>
@@ -3113,10 +3053,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3129,8 +3069,7 @@
   <span class="md-ellipsis">
     
   
-    v1.4.1
-  
+  v1.4.1
 
     
   </span>
@@ -3141,18 +3080,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3166,7 +3106,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
         
           
           <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
@@ -3176,8 +3116,7 @@
   <span class="md-ellipsis">
     
   
-    Server
-  
+  Server
 
     
   </span>
@@ -3187,19 +3126,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Server
-  
+  Server
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3212,8 +3151,7 @@
   <span class="md-ellipsis">
     
   
-    v1.5.171
-  
+  v1.5.171
 
     
   </span>
@@ -3224,18 +3162,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -3255,8 +3195,7 @@
   <span class="md-ellipsis">
     
   
-    Frequently Asked Questions
-  
+  Frequently Asked Questions
 
     
   </span>
@@ -3282,8 +3221,7 @@
   <span class="md-ellipsis">
     
   
-    Privacy Policy
-  
+  Privacy Policy
 
     
   </span>
@@ -3303,12 +3241,14 @@
             
             
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -3317,16 +3257,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#installation-status" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Installation Status
-      
+      </span>
     </span>
   </a>
   
@@ -3335,9 +3275,9 @@
         <li class="md-nav__item">
   <a href="#general" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         General
-      
+      </span>
     </span>
   </a>
   
@@ -3347,9 +3287,9 @@
           <li class="md-nav__item">
   <a href="#appearance" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Appearance
-      
+      </span>
     </span>
   </a>
   
@@ -3359,9 +3299,9 @@
           <li class="md-nav__item">
   <a href="#theme" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Theme
-      
+      </span>
     </span>
   </a>
   
@@ -3370,9 +3310,9 @@
           <li class="md-nav__item">
   <a href="#units" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Units
-      
+      </span>
     </span>
   </a>
   
@@ -3386,9 +3326,9 @@
           <li class="md-nav__item">
   <a href="#sounds" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Sounds
-      
+      </span>
     </span>
   </a>
   
@@ -3398,9 +3338,9 @@
           <li class="md-nav__item">
   <a href="#sound-notifications" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Sound Notifications
-      
+      </span>
     </span>
   </a>
   
@@ -3414,9 +3354,9 @@
           <li class="md-nav__item">
   <a href="#location" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Location
-      
+      </span>
     </span>
   </a>
   
@@ -3426,9 +3366,9 @@
           <li class="md-nav__item">
   <a href="#background-location" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Background Location
-      
+      </span>
     </span>
   </a>
   
@@ -3442,9 +3382,9 @@
           <li class="md-nav__item">
   <a href="#live-activity-ios-only" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Live Activity (iOS only)
-      
+      </span>
     </span>
   </a>
   
@@ -3454,9 +3394,9 @@
           <li class="md-nav__item">
   <a href="#repeater-names-on-live-activity" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Repeater Names on Live Activity
-      
+      </span>
     </span>
   </a>
   
@@ -3470,9 +3410,9 @@
           <li class="md-nav__item">
   <a href="#exit-android-only" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Exit (Android only)
-      
+      </span>
     </span>
   </a>
   
@@ -3482,9 +3422,9 @@
           <li class="md-nav__item">
   <a href="#close-app-after-disconnect" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Close App After Disconnect
-      
+      </span>
     </span>
   </a>
   
@@ -3503,9 +3443,9 @@
         <li class="md-nav__item">
   <a href="#map" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Map
-      
+      </span>
     </span>
   </a>
   
@@ -3515,9 +3455,9 @@
           <li class="md-nav__item">
   <a href="#map-tiles" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Map Tiles
-      
+      </span>
     </span>
   </a>
   
@@ -3527,9 +3467,9 @@
           <li class="md-nav__item">
   <a href="#offline-maps" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Offline Maps
-      
+      </span>
     </span>
   </a>
   
@@ -3538,9 +3478,9 @@
           <li class="md-nav__item">
   <a href="#use-downloaded-tiles-only" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Use Downloaded Tiles Only
-      
+      </span>
     </span>
   </a>
   
@@ -3554,9 +3494,9 @@
           <li class="md-nav__item">
   <a href="#coverage-overlay" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Coverage Overlay
-      
+      </span>
     </span>
   </a>
   
@@ -3566,9 +3506,9 @@
           <li class="md-nav__item">
   <a href="#coverage-overlay-opacity" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Coverage Overlay Opacity
-      
+      </span>
     </span>
   </a>
   
@@ -3577,9 +3517,9 @@
           <li class="md-nav__item">
   <a href="#grid-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Grid Mode
-      
+      </span>
     </span>
   </a>
   
@@ -3588,9 +3528,9 @@
           <li class="md-nav__item">
   <a href="#color-vision" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Color Vision
-      
+      </span>
     </span>
   </a>
   
@@ -3599,9 +3539,9 @@
           <li class="md-nav__item">
   <a href="#repeater-coverage-lines" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Repeater Coverage Lines
-      
+      </span>
     </span>
   </a>
   
@@ -3615,9 +3555,9 @@
           <li class="md-nav__item">
   <a href="#markers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Markers
-      
+      </span>
     </span>
   </a>
   
@@ -3627,9 +3567,9 @@
           <li class="md-nav__item">
   <a href="#map-marker-style" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Map Marker Style
-      
+      </span>
     </span>
   </a>
   
@@ -3638,9 +3578,9 @@
           <li class="md-nav__item">
   <a href="#gps-marker" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         GPS Marker
-      
+      </span>
     </span>
   </a>
   
@@ -3649,9 +3589,9 @@
           <li class="md-nav__item">
   <a href="#top-repeaters-on-map" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Top Repeaters on Map
-      
+      </span>
     </span>
   </a>
   
@@ -3660,9 +3600,9 @@
           <li class="md-nav__item">
   <a href="#larger-top-3-overlay" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Larger Top 3 Overlay
-      
+      </span>
     </span>
   </a>
   
@@ -3671,9 +3611,9 @@
           <li class="md-nav__item">
   <a href="#repeater-nicknames" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Repeater Nicknames
-      
+      </span>
     </span>
   </a>
   
@@ -3692,9 +3632,9 @@
         <li class="md-nav__item">
   <a href="#wardriving" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Wardriving
-      
+      </span>
     </span>
   </a>
   
@@ -3704,9 +3644,9 @@
           <li class="md-nav__item">
   <a href="#privacy" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Privacy
-      
+      </span>
     </span>
   </a>
   
@@ -3716,9 +3656,9 @@
           <li class="md-nav__item">
   <a href="#anonymous-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Anonymous Mode
-      
+      </span>
     </span>
   </a>
   
@@ -3727,9 +3667,9 @@
           <li class="md-nav__item">
   <a href="#broadcast-my-coordinates" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Broadcast My Coordinates
-      
+      </span>
     </span>
   </a>
   
@@ -3743,9 +3683,9 @@
           <li class="md-nav__item">
   <a href="#auto-ping" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Auto-Ping
-      
+      </span>
     </span>
   </a>
   
@@ -3755,9 +3695,9 @@
           <li class="md-nav__item">
   <a href="#auto-ping-interval" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Auto-Ping Interval
-      
+      </span>
     </span>
   </a>
   
@@ -3766,9 +3706,9 @@
           <li class="md-nav__item">
   <a href="#min-ping-distance" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Min Ping Distance
-      
+      </span>
     </span>
   </a>
   
@@ -3777,9 +3717,9 @@
           <li class="md-nav__item">
   <a href="#smart-pinging" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Smart Pinging
-      
+      </span>
     </span>
   </a>
   
@@ -3788,9 +3728,9 @@
           <li class="md-nav__item">
   <a href="#scope-discovery" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Scope Discovery
-      
+      </span>
     </span>
   </a>
   
@@ -3799,9 +3739,9 @@
           <li class="md-nav__item">
   <a href="#auto-stop-after-idle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Auto-Stop After Idle
-      
+      </span>
     </span>
   </a>
   
@@ -3815,9 +3755,9 @@
           <li class="md-nav__item">
   <a href="#carpeater" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CARpeater
-      
+      </span>
     </span>
   </a>
   
@@ -3827,9 +3767,9 @@
           <li class="md-nav__item">
   <a href="#carpeater-filter" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CARpeater Filter
-      
+      </span>
     </span>
   </a>
   
@@ -3838,9 +3778,9 @@
           <li class="md-nav__item">
   <a href="#regional-carpeaters" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Regional CARpeaters
-      
+      </span>
     </span>
   </a>
   
@@ -3849,9 +3789,9 @@
           <li class="md-nav__item">
   <a href="#disable-rssi-filter" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Disable RSSI Filter
-      
+      </span>
     </span>
   </a>
   
@@ -3865,9 +3805,9 @@
           <li class="md-nav__item">
   <a href="#modes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Modes
-      
+      </span>
     </span>
   </a>
   
@@ -3877,9 +3817,9 @@
           <li class="md-nav__item">
   <a href="#flood-traffic" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Flood Traffic
-      
+      </span>
     </span>
   </a>
   
@@ -3888,9 +3828,9 @@
           <li class="md-nav__item">
   <a href="#hybrid-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Hybrid Mode
-      
+      </span>
     </span>
   </a>
   
@@ -3899,9 +3839,9 @@
           <li class="md-nav__item">
   <a href="#discovery-drop" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Discovery Drop
-      
+      </span>
     </span>
   </a>
   
@@ -3915,9 +3855,9 @@
           <li class="md-nav__item">
   <a href="#radio" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Radio
-      
+      </span>
     </span>
   </a>
   
@@ -3927,9 +3867,9 @@
           <li class="md-nav__item">
   <a href="#tx-bytes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         TX Bytes
-      
+      </span>
     </span>
   </a>
   
@@ -3938,9 +3878,9 @@
           <li class="md-nav__item">
   <a href="#trace-bytes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Trace Bytes
-      
+      </span>
     </span>
   </a>
   
@@ -3949,9 +3889,9 @@
           <li class="md-nav__item">
   <a href="#delete-channel-on-disconnect" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Delete Channel on Disconnect
-      
+      </span>
     </span>
   </a>
   
@@ -3970,9 +3910,9 @@
         <li class="md-nav__item">
   <a href="#data" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Data
-      
+      </span>
     </span>
   </a>
   
@@ -3982,9 +3922,9 @@
           <li class="md-nav__item">
   <a href="#current-session" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Current Session
-      
+      </span>
     </span>
   </a>
   
@@ -3994,9 +3934,9 @@
           <li class="md-nav__item">
   <a href="#queued-pings" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Queued Pings
-      
+      </span>
     </span>
   </a>
   
@@ -4005,9 +3945,9 @@
           <li class="md-nav__item">
   <a href="#clear-map-markers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Clear Map Markers
-      
+      </span>
     </span>
   </a>
   
@@ -4021,9 +3961,9 @@
           <li class="md-nav__item">
   <a href="#offline-sessions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Offline Sessions
-      
+      </span>
     </span>
   </a>
   
@@ -4037,9 +3977,9 @@
         <li class="md-nav__item">
   <a href="#meshmapper-account" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         MeshMapper Account
-      
+      </span>
     </span>
   </a>
   
@@ -4049,9 +3989,9 @@
           <li class="md-nav__item">
   <a href="#account" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Account
-      
+      </span>
     </span>
   </a>
   
@@ -4060,9 +4000,9 @@
           <li class="md-nav__item">
   <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Overview
-      
+      </span>
     </span>
   </a>
   
@@ -4071,9 +4011,9 @@
           <li class="md-nav__item">
   <a href="#devices" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Devices
-      
+      </span>
     </span>
   </a>
   
@@ -4082,9 +4022,9 @@
           <li class="md-nav__item">
   <a href="#my-repeaters" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         My Repeaters
-      
+      </span>
     </span>
   </a>
   
@@ -4098,9 +4038,9 @@
         <li class="md-nav__item">
   <a href="#api-endpoints" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         API Endpoints
-      
+      </span>
     </span>
   </a>
   
@@ -4110,9 +4050,9 @@
           <li class="md-nav__item">
   <a href="#meshmapper" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         MeshMapper
-      
+      </span>
     </span>
   </a>
   
@@ -4122,9 +4062,9 @@
           <li class="md-nav__item">
   <a href="#meshmapper-api" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         MeshMapper API
-      
+      </span>
     </span>
   </a>
   
@@ -4138,9 +4078,9 @@
           <li class="md-nav__item">
   <a href="#custom-endpoint" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Custom Endpoint
-      
+      </span>
     </span>
   </a>
   
@@ -4150,9 +4090,9 @@
           <li class="md-nav__item">
   <a href="#custom-api-endpoint" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Custom API Endpoint
-      
+      </span>
     </span>
   </a>
   
@@ -4171,9 +4111,9 @@
         <li class="md-nav__item">
   <a href="#apple-watch-ios-only" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Apple Watch (iOS only)
-      
+      </span>
     </span>
   </a>
   
@@ -4182,9 +4122,9 @@
         <li class="md-nav__item">
   <a href="#about-support" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         About &amp; Support
-      
+      </span>
     </span>
   </a>
   
@@ -4194,9 +4134,9 @@
           <li class="md-nav__item">
   <a href="#about" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         About
-      
+      </span>
     </span>
   </a>
   
@@ -4205,9 +4145,9 @@
           <li class="md-nav__item">
   <a href="#links" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Links
-      
+      </span>
     </span>
   </a>
   
@@ -4216,9 +4156,9 @@
           <li class="md-nav__item">
   <a href="#support" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Support
-      
+      </span>
     </span>
   </a>
   
@@ -4228,9 +4168,9 @@
           <li class="md-nav__item">
   <a href="#quick-guide" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Quick Guide
-      
+      </span>
     </span>
   </a>
   
@@ -4239,9 +4179,9 @@
           <li class="md-nav__item">
   <a href="#submit-feedback" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Submit Feedback
-      
+      </span>
     </span>
   </a>
   
@@ -4250,9 +4190,9 @@
           <li class="md-nav__item">
   <a href="#debug-logs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Debug Logs
-      
+      </span>
     </span>
   </a>
   
@@ -4271,9 +4211,9 @@
         <li class="md-nav__item">
   <a href="#close-app-android-only" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Close App (Android only)
-      
+      </span>
     </span>
   </a>
   
@@ -4290,36 +4230,89 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../app_overview/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Using the Mobile App
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
 
 
-
-<h1 id="settings-reference">Settings Reference<a class="headerlink" href="#settings-reference" title="Permanent link">¶</a></h1>
+<h1 id="settings-reference">Settings Reference<a class="headerlink" href="#settings-reference" title="Permanent link">&para;</a></h1>
 <p>Complete reference for every setting in MeshMapper. The Settings tab is a list of folders, and each folder opens its own page. On Android, a Support MeshMapper on Ko-fi link sits above About &amp; Support, and a Close App button sits at the bottom of the tab. The headings below follow the app: one section per folder, then the groups you see inside it.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Some settings are locked while auto-ping is running. An amber "Some settings locked during auto-ping" banner appears at the top of Settings and on the folder pages that have locked settings. Stop auto-ping to change them.</p>
 </div>
-<hr>
-<h2 id="installation-status">Installation Status<a class="headerlink" href="#installation-status" title="Permanent link">¶</a></h2>
+<hr />
+<h2 id="installation-status">Installation Status<a class="headerlink" href="#installation-status" title="Permanent link">&para;</a></h2>
 <p>Check whether this installation can upload, retry verification or review a personal upload request. <strong>Learn more</strong> opens the <a href="../app_verification/">app verification guide</a>.</p>
-<h2 id="general">General<a class="headerlink" href="#general" title="Permanent link">¶</a></h2>
+<h2 id="general">General<a class="headerlink" href="#general" title="Permanent link">&para;</a></h2>
 <p><em>Appearance, sounds, background location</em></p>
-<h3 id="appearance">Appearance<a class="headerlink" href="#appearance" title="Permanent link">¶</a></h3>
-<h4 id="theme">Theme<a class="headerlink" href="#theme" title="Permanent link">¶</a></h4>
+<h3 id="appearance">Appearance<a class="headerlink" href="#appearance" title="Permanent link">&para;</a></h3>
+<h4 id="theme">Theme<a class="headerlink" href="#theme" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Toggle between <strong>Dark mode</strong> (default) and <strong>Light mode</strong></li>
 <li>Dark mode recommended for wardriving at night to reduce glare</li>
 </ul>
-<h4 id="units">Units<a class="headerlink" href="#units" title="Permanent link">¶</a></h4>
+<h4 id="units">Units<a class="headerlink" href="#units" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Metric</strong> (km, m, default) or <strong>Imperial</strong> (mi, ft)</li>
 <li>Affects distance displays throughout the app, such as zone and ping distances</li>
 </ul>
-<h3 id="sounds">Sounds<a class="headerlink" href="#sounds" title="Permanent link">¶</a></h3>
-<h4 id="sound-notifications">Sound Notifications<a class="headerlink" href="#sound-notifications" title="Permanent link">¶</a></h4>
+<h3 id="sounds">Sounds<a class="headerlink" href="#sounds" title="Permanent link">&para;</a></h3>
+<h4 id="sound-notifications">Sound Notifications<a class="headerlink" href="#sound-notifications" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Plays sounds on ping events. Sounds follow your phone's <strong>media volume</strong>.</li>
 <li><strong>Disabled by default</strong></li>
@@ -4332,88 +4325,88 @@
 <li>Coexists with other audio (transient focus with ducking on Android, ambient on iOS)</li>
 <li>Useful when wardriving with phone mounted out of view</li>
 </ul>
-<h3 id="location">Location<a class="headerlink" href="#location" title="Permanent link">¶</a></h3>
-<h4 id="background-location">Background Location<a class="headerlink" href="#background-location" title="Permanent link">¶</a></h4>
+<h3 id="location">Location<a class="headerlink" href="#location" title="Permanent link">&para;</a></h3>
+<h4 id="background-location">Background Location<a class="headerlink" href="#background-location" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Prompts for "Always" location permission for continuous GPS tracking when the app is backgrounded</li>
 <li><strong>Android</strong>: Background operation uses a foreground service. Enabling this grants "Always" location permission for improved GPS consistency.</li>
 <li><strong>iOS</strong>: Required for reliable background wardriving. Without it, iOS may throttle or stop GPS updates when the app is not in the foreground.</li>
 <li>The app cannot take a permission away again, so switching this off opens the system settings for you to change it there</li>
 </ul>
-<h3 id="live-activity-ios-only">Live Activity (iOS only)<a class="headerlink" href="#live-activity-ios-only" title="Permanent link">¶</a></h3>
-<h4 id="repeater-names-on-live-activity">Repeater Names on Live Activity<a class="headerlink" href="#repeater-names-on-live-activity" title="Permanent link">¶</a></h4>
+<h3 id="live-activity-ios-only">Live Activity (iOS only)<a class="headerlink" href="#live-activity-ios-only" title="Permanent link">&para;</a></h3>
+<h4 id="repeater-names-on-live-activity">Repeater Names on Live Activity<a class="headerlink" href="#repeater-names-on-live-activity" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Chooses how the Top Heard list is drawn on the Live Activity (Lock Screen and Dynamic Island), CarPlay and Apple Watch</li>
 <li><strong>On</strong> (default): named rows, one repeater per line</li>
 <li>Named rows show your own nickname for a repeater when you have set one (see <a href="#repeater-nicknames">Repeater Nicknames</a>)</li>
 <li><strong>Off</strong>: a compact grid that fits more repeaters</li>
 </ul>
-<h3 id="exit-android-only">Exit (Android only)<a class="headerlink" href="#exit-android-only" title="Permanent link">¶</a></h3>
-<h4 id="close-app-after-disconnect">Close App After Disconnect<a class="headerlink" href="#close-app-after-disconnect" title="Permanent link">¶</a></h4>
+<h3 id="exit-android-only">Exit (Android only)<a class="headerlink" href="#exit-android-only" title="Permanent link">&para;</a></h3>
+<h4 id="close-app-after-disconnect">Close App After Disconnect<a class="headerlink" href="#close-app-after-disconnect" title="Permanent link">&para;</a></h4>
 <ul>
 <li>App automatically exits after disconnecting from your radio</li>
 <li>Disabled by default</li>
 </ul>
-<hr>
-<h2 id="map">Map<a class="headerlink" href="#map" title="Permanent link">¶</a></h2>
+<hr />
+<h2 id="map">Map<a class="headerlink" href="#map" title="Permanent link">&para;</a></h2>
 <p><em>Map tiles, coverage overlay, markers</em></p>
-<h3 id="map-tiles">Map Tiles<a class="headerlink" href="#map-tiles" title="Permanent link">¶</a></h3>
-<h4 id="offline-maps">Offline Maps<a class="headerlink" href="#offline-maps" title="Permanent link">¶</a></h4>
+<h3 id="map-tiles">Map Tiles<a class="headerlink" href="#map-tiles" title="Permanent link">&para;</a></h3>
+<h4 id="offline-maps">Offline Maps<a class="headerlink" href="#offline-maps" title="Permanent link">&para;</a></h4>
 <p>Download map areas to your device for wardriving without a data connection. Opens the <strong>Offline Maps</strong> screen:</p>
 <ul>
 <li><strong>Download Area</strong>: Pick a map style (Liberty, Dark, or Light; Satellite is not downloadable), a zoom range, and an area on the map. An estimated tile count is shown before downloading.</li>
 <li><strong>Storage</strong>: Shows downloaded areas and the ambient cache (tiles auto-cached while panning), with a configurable storage limit and options to clear or delete.</li>
 </ul>
-<h4 id="use-downloaded-tiles-only">Use Downloaded Tiles Only<a class="headerlink" href="#use-downloaded-tiles-only" title="Permanent link">¶</a></h4>
+<h4 id="use-downloaded-tiles-only">Use Downloaded Tiles Only<a class="headerlink" href="#use-downloaded-tiles-only" title="Permanent link">&para;</a></h4>
 <ul>
 <li>When enabled, the map uses <strong>only</strong> your downloaded areas, with no network tile requests at all</li>
 <li>Useful for guaranteed offline operation or saving mobile data</li>
 <li>While it is on, <strong>Coverage Overlay Opacity</strong> and <strong>Grid Mode</strong> are hidden</li>
 </ul>
-<h3 id="coverage-overlay">Coverage Overlay<a class="headerlink" href="#coverage-overlay" title="Permanent link">¶</a></h3>
-<h4 id="coverage-overlay-opacity">Coverage Overlay Opacity<a class="headerlink" href="#coverage-overlay-opacity" title="Permanent link">¶</a></h4>
+<h3 id="coverage-overlay">Coverage Overlay<a class="headerlink" href="#coverage-overlay" title="Permanent link">&para;</a></h3>
+<h4 id="coverage-overlay-opacity">Coverage Overlay Opacity<a class="headerlink" href="#coverage-overlay-opacity" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Slider (30% to 100%, default 70%) controlling how strongly the community coverage overlay is drawn over the base map</li>
 </ul>
-<h4 id="grid-mode">Grid Mode<a class="headerlink" href="#grid-mode" title="Permanent link">¶</a></h4>
+<h4 id="grid-mode">Grid Mode<a class="headerlink" href="#grid-mode" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Simplified</strong> (default): 300m coverage cells, merged cells, grouped repeaters. Loads faster.</li>
 <li><strong>Detailed</strong>: 100m coverage cells with finer detail and non-grouped repeaters.</li>
 <li>Matches the Grid Mode option on the meshmapper.net map</li>
 <li>Also sets the square size <a href="#smart-pinging">Smart Pinging</a> uses, so what is deferred matches what is painted</li>
 </ul>
-<h4 id="color-vision">Color Vision<a class="headerlink" href="#color-vision" title="Permanent link">¶</a></h4>
+<h4 id="color-vision">Color Vision<a class="headerlink" href="#color-vision" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Choose a colour palette optimised for your vision type: Default, Protanopia (red-blind), Deuteranopia (green-blind), Tritanopia (blue-blind), or Achromatopsia (monochrome)</li>
 <li>Applies to the coverage overlay and map colours, matching the meshmapper.net map's accessibility palettes</li>
 </ul>
-<h4 id="repeater-coverage-lines">Repeater Coverage Lines<a class="headerlink" href="#repeater-coverage-lines" title="Permanent link">¶</a></h4>
+<h4 id="repeater-coverage-lines">Repeater Coverage Lines<a class="headerlink" href="#repeater-coverage-lines" title="Permanent link">&para;</a></h4>
 <ul>
 <li>When you tap a repeater on the map, draws a dashed line from it to every coverage square that heard it</li>
 <li>Disabled by default: near a busy repeater the lines can hide the squares, which already show its coverage in their status colours</li>
 <li>Switching it with a repeater selected updates the map straight away</li>
 <li>On the meshmapper.net map the same lines come with its <strong>Repeater Coverage</strong> overlay, which is on by default there</li>
 </ul>
-<h3 id="markers">Markers<a class="headerlink" href="#markers" title="Permanent link">¶</a></h3>
-<h4 id="map-marker-style">Map Marker Style<a class="headerlink" href="#map-marker-style" title="Permanent link">¶</a></h4>
+<h3 id="markers">Markers<a class="headerlink" href="#markers" title="Permanent link">&para;</a></h3>
+<h4 id="map-marker-style">Map Marker Style<a class="headerlink" href="#map-marker-style" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Choose the visual style used for ping markers on the map: <strong>Dot</strong> (default), <strong>Outlined Dot</strong>, <strong>Pin</strong>, or <strong>Diamond</strong></li>
 </ul>
-<h4 id="gps-marker">GPS Marker<a class="headerlink" href="#gps-marker" title="Permanent link">¶</a></h4>
+<h4 id="gps-marker">GPS Marker<a class="headerlink" href="#gps-marker" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Choose the marker that represents your position: <strong>Arrow</strong> (default), <strong>Car</strong>, <strong>Bike</strong>, <strong>Boat</strong>, <strong>Walk</strong>, <strong>Dog</strong>, or <strong>Chomper</strong> (which faces your direction of travel)</li>
 </ul>
-<h4 id="top-repeaters-on-map">Top Repeaters on Map<a class="headerlink" href="#top-repeaters-on-map" title="Permanent link">¶</a></h4>
+<h4 id="top-repeaters-on-map">Top Repeaters on Map<a class="headerlink" href="#top-repeaters-on-map" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Shows the <strong>Top Heard</strong> overlay on the map with the best 3 repeaters by SNR from your most recent ping</li>
 <li>Disabled by default</li>
 </ul>
-<h4 id="larger-top-3-overlay">Larger Top 3 Overlay<a class="headerlink" href="#larger-top-3-overlay" title="Permanent link">¶</a></h4>
+<h4 id="larger-top-3-overlay">Larger Top 3 Overlay<a class="headerlink" href="#larger-top-3-overlay" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Makes the Top Heard overlay bigger for easier reading</li>
 <li>Shown only while <strong>Top Repeaters on Map</strong> is on. Disabled by default.</li>
 </ul>
-<h4 id="repeater-nicknames">Repeater Nicknames<a class="headerlink" href="#repeater-nicknames" title="Permanent link">¶</a></h4>
+<h4 id="repeater-nicknames">Repeater Nicknames<a class="headerlink" href="#repeater-nicknames" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Give repeaters your own short names, up to 8 characters, like <strong>Mell</strong> for <code>5007</code></li>
 <li>The nickname shows instead of the hex ID in the <strong>Top Heard</strong> overlay, and in place of the repeater's name on the Live Activity, CarPlay, Apple Watch and Siri</li>
@@ -4421,11 +4414,11 @@
 <li>Add one here with <strong>+</strong>, or tap a repeater on the map, open its details and tap <strong>Nickname</strong> beside <strong>Manage</strong>. Tap a nickname in the list to change it, or the bin to remove it.</li>
 <li>Nicknames are saved on your phone and stay set when you leave a region and come back. They are not shared or synced to your MeshMapper account.</li>
 </ul>
-<hr>
-<h2 id="wardriving">Wardriving<a class="headerlink" href="#wardriving" title="Permanent link">¶</a></h2>
+<hr />
+<h2 id="wardriving">Wardriving<a class="headerlink" href="#wardriving" title="Permanent link">&para;</a></h2>
 <p><em>Auto-ping, privacy, CARpeater filter, modes, radio</em></p>
-<h3 id="privacy">Privacy<a class="headerlink" href="#privacy" title="Permanent link">¶</a></h3>
-<h4 id="anonymous-mode">Anonymous Mode<a class="headerlink" href="#anonymous-mode" title="Permanent link">¶</a></h4>
+<h3 id="privacy">Privacy<a class="headerlink" href="#privacy" title="Permanent link">&para;</a></h3>
+<h4 id="anonymous-mode">Anonymous Mode<a class="headerlink" href="#anonymous-mode" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Renames your companion device to <strong>"Anonymous"</strong> on the mesh (requires a clean disconnect to reset your node name)</li>
 <li>Changing while connected triggers a brief reconnection</li>
@@ -4433,14 +4426,14 @@
 <li>Your public key is still sent to authenticate your session, so Anonymous Mode hides your name, not your device. You also do not appear on the public leaderboard.</li>
 <li>Cannot change while auto-ping is running</li>
 </ul>
-<h4 id="broadcast-my-coordinates">Broadcast My Coordinates<a class="headerlink" href="#broadcast-my-coordinates" title="Permanent link">¶</a></h4>
+<h4 id="broadcast-my-coordinates">Broadcast My Coordinates<a class="headerlink" href="#broadcast-my-coordinates" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Disabled by default.</strong> By default, your TX pings do <strong>not</strong> contain your GPS position on the air. They carry a short anonymous token instead, and your coordinates travel only to the MeshMapper server over the internet. Anyone listening on the wardriving channel sees the token, not your location.</li>
 <li>Enabling this appends your real GPS coordinates to the on-air ping message, visible to anyone with the community channel key.</li>
 <li>Leave this off unless you specifically want your live position visible on the mesh (e.g., so local mesh users can follow your drive in real time).</li>
 </ul>
-<h3 id="auto-ping">Auto-Ping<a class="headerlink" href="#auto-ping" title="Permanent link">¶</a></h3>
-<h4 id="auto-ping-interval">Auto-Ping Interval<a class="headerlink" href="#auto-ping-interval" title="Permanent link">¶</a></h4>
+<h3 id="auto-ping">Auto-Ping<a class="headerlink" href="#auto-ping" title="Permanent link">&para;</a></h3>
+<h4 id="auto-ping-interval">Auto-Ping Interval<a class="headerlink" href="#auto-ping-interval" title="Permanent link">&para;</a></h4>
 <p>How frequently pings are sent in Active, Hybrid, and Trace modes:</p>
 <ul>
 <li><strong>15 seconds</strong>: Fast (more coverage, causes more mesh load)</li>
@@ -4453,7 +4446,7 @@
 <p class="admonition-title">Note</p>
 <p>Does not affect Discovery Mode (fixed 30-second discovery interval). In Hybrid Mode, the effective interval between channel messages is doubled since discovery requests alternate with TX.</p>
 </div>
-<h4 id="min-ping-distance">Min Ping Distance<a class="headerlink" href="#min-ping-distance" title="Permanent link">¶</a></h4>
+<h4 id="min-ping-distance">Min Ping Distance<a class="headerlink" href="#min-ping-distance" title="Permanent link">&para;</a></h4>
 <p>Minimum distance you must move before the next auto-ping. Prevents spamming from a stationary position.</p>
 <ul>
 <li>Enter any value in meters (free-text input)</li>
@@ -4464,7 +4457,7 @@
 <p class="admonition-title">Note</p>
 <p>Applies to every auto mode (Active, Hybrid, Discovery and Trace). Does not apply to manual pings. Cannot be changed during auto-ping.</p>
 </div>
-<h4 id="smart-pinging">Smart Pinging<a class="headerlink" href="#smart-pinging" title="Permanent link">¶</a></h4>
+<h4 id="smart-pinging">Smart Pinging<a class="headerlink" href="#smart-pinging" title="Permanent link">&para;</a></h4>
 <p>Defers auto pings in squares that already have recent coverage, so your airtime goes where it adds something new. In Discovery mode it only holds discovery requests when <strong>Delay only flood pings</strong> is turned off. See <a href="../app_wardriving_modes/#smart-pinging">Smart Pinging</a> for how it behaves on the road.</p>
 <ul>
 <li><strong>Enabled by default</strong></li>
@@ -4478,7 +4471,7 @@
 <li>May be enforced by regional admin (shown in amber). When enforced, the switch is locked on, and the window and Delay only flood pings are the region's (window 1, 3, 7, 14 or 30 days).</li>
 <li>Cannot be changed during auto-ping</li>
 </ul>
-<h4 id="scope-discovery">Scope Discovery<a class="headerlink" href="#scope-discovery" title="Permanent link">¶</a></h4>
+<h4 id="scope-discovery">Scope Discovery<a class="headerlink" href="#scope-discovery" title="Permanent link">&para;</a></h4>
 <p>After each discovery, asks the repeaters it found which scopes they carry (the named regions that decide which flood traffic a repeater forwards), so the map can show which repeater carries which scope. Up to 3 of the strongest repeaters are asked, one at a time, and each request is a short direct message to a repeater in range. Pings keep their normal schedule. Every request shows in the log tab under <strong>SCP</strong>.</p>
 <ul>
 <li><strong>Disabled by default</strong></li>
@@ -4499,17 +4492,17 @@
 </ul>
 <p>A repeater that does not answer is not marked as checked, but your phone leaves it alone for a while before asking again: 15 minutes after the first miss, doubling after each further miss, up to 2 hours. An answer clears that wait. This keeps one phone from using up a busy repeater's limit. Nothing is uploaded for a request that goes unanswered.</p>
 <p>While scope discovery is on, the app also refreshes its repeater list when Discovery or Hybrid starts (if the list is more than 5 minutes old) and every 15 minutes while it runs, so a repeater another driver has just checked is skipped sooner.</p>
-<h4 id="auto-stop-after-idle">Auto-Stop After Idle<a class="headerlink" href="#auto-stop-after-idle" title="Permanent link">¶</a></h4>
+<h4 id="auto-stop-after-idle">Auto-Stop After Idle<a class="headerlink" href="#auto-stop-after-idle" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Automatically stops auto-ping after <strong>30 minutes without GPS movement</strong></li>
 <li>Prevents unnecessary transmissions and saves battery</li>
 <li>Enabled by default</li>
 <li>Cannot be changed during auto-ping</li>
 </ul>
-<h3 id="carpeater">CARpeater<a class="headerlink" href="#carpeater" title="Permanent link">¶</a></h3>
+<h3 id="carpeater">CARpeater<a class="headerlink" href="#carpeater" title="Permanent link">&para;</a></h3>
 <p>A "CARpeater" is a repeater mounted in your vehicle or carried with you. Without filtering, every ping would show it as "heard" with an extremely strong signal and the coverage map would fill with false data. Three layers deal with this: your own CARpeater's key, the region's shared list, and the RSSI failsafe.</p>
 <p><strong>Travelling with another companion?</strong> With repeat mode off, the other radio doesn't need filtering. With repeat mode on, it can relay packets and create false coverage just like a CARpeater. For a passenger's radio, ask them to turn off repeat mode for the drive. If you use your own second companion as a repeater, add its public key to the CARpeater Filter below.</p>
-<h4 id="carpeater-filter">CARpeater Filter<a class="headerlink" href="#carpeater-filter" title="Permanent link">¶</a></h4>
+<h4 id="carpeater-filter">CARpeater Filter<a class="headerlink" href="#carpeater-filter" title="Permanent link">&para;</a></h4>
 <p>Strips your own CARpeater from results. Switching it on for the first time opens the <strong>My CARpeater</strong> dialog, and a <strong>My CARpeater</strong> row stays under the switch while it is on.</p>
 <ul>
 <li>Enter the full <strong>public key</strong> of your CARpeater (64 hex characters), or tap <strong>Choose from repeater list</strong> to pick it from the repeaters the app already knows. The key is checked before it can be saved.</li>
@@ -4521,13 +4514,13 @@
 <p class="admonition-title">Upgrading from an older version</p>
 <p>Earlier versions accepted a short hex ID prefix. That prefix is no longer used. If you had one set, the app asks for the full key after your next connect, with a button to this page. "Not now" asks again after the next connect; "I don't use a CARpeater" stops asking.</p>
 </div>
-<h4 id="regional-carpeaters">Regional CARpeaters<a class="headerlink" href="#regional-carpeaters" title="Permanent link">¶</a></h4>
+<h4 id="regional-carpeaters">Regional CARpeaters<a class="headerlink" href="#regional-carpeaters" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Shows how many CARpeaters have been shared for your region ("Filtering N regional CARpeaters"). Tap it for the list: each entry shows the repeater's name and the first 16 characters of its key. Your own is marked "Mine".</li>
 <li>These are always filtered and cannot be turned off: someone else's CARpeater is in someone else's car, so neither it nor the repeater behind it may be credited</li>
 <li>The list is refreshed from MeshMapper on every connect. Offline Mode keeps the last copy.</li>
 </ul>
-<h4 id="disable-rssi-filter">Disable RSSI Filter<a class="headerlink" href="#disable-rssi-filter" title="Permanent link">¶</a></h4>
+<h4 id="disable-rssi-filter">Disable RSSI Filter<a class="headerlink" href="#disable-rssi-filter" title="Permanent link">&para;</a></h4>
 <p>By default, the app drops any packet with RSSI of -30 dBm or stronger (closer to 0), because a signal that strong almost certainly came from a co-located repeater and is not meaningful coverage data. Only disable this if you are certain no co-located repeater is within range. If disabled while a CARpeater is present, your device will report false coverage data to the MeshMapper community map, degrading accuracy for everyone.</p>
 <ul>
 <li>Default: off. The subtitle reads "Drops signals stronger than -30 dBm".</li>
@@ -4535,15 +4528,15 @@
 <li>A <strong>Disable RSSI Filter?</strong> dialog warns about community map impact before enabling</li>
 <li>Cannot be changed during auto-ping</li>
 </ul>
-<h3 id="modes">Modes<a class="headerlink" href="#modes" title="Permanent link">¶</a></h3>
-<h4 id="flood-traffic">Flood Traffic<a class="headerlink" href="#flood-traffic" title="Permanent link">¶</a></h4>
+<h3 id="modes">Modes<a class="headerlink" href="#modes" title="Permanent link">&para;</a></h3>
+<h4 id="flood-traffic">Flood Traffic<a class="headerlink" href="#flood-traffic" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Shows or hides the <strong>Active Mode</strong>, <strong>Hybrid Mode</strong>, and manual <strong>Send Ping</strong> controls (everything that sends flood channel messages)</li>
 <li><strong>Off on a fresh install</strong>, so only Discovery and Trace modes appear on the Map tab until you connect. Each time you connect in a region that allows flood traffic, the app turns it on.</li>
 <li>Locked off if your regional admin has disabled flood traffic for your region (shown with a blue "Set by Regional Admin" note)</li>
 <li>Cannot be changed during auto-ping</li>
 </ul>
-<h4 id="hybrid-mode">Hybrid Mode<a class="headerlink" href="#hybrid-mode" title="Permanent link">¶</a></h4>
+<h4 id="hybrid-mode">Hybrid Mode<a class="headerlink" href="#hybrid-mode" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Subtitle: "Combines Active and Discovery modes". Alternates between TX channel messages and discovery requests each interval.</li>
 <li>Produces richer data with <strong>50% fewer channel messages</strong> (less mesh flooding)</li>
@@ -4551,7 +4544,7 @@
 <li>A regional admin can enforce it (shown in amber). When enforced, the switch is locked on.</li>
 <li>Cannot be changed during auto-ping</li>
 </ul>
-<h4 id="discovery-drop">Discovery Drop<a class="headerlink" href="#discovery-drop" title="Permanent link">¶</a></h4>
+<h4 id="discovery-drop">Discovery Drop<a class="headerlink" href="#discovery-drop" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Counts discovery requests with <strong>no response</strong> as "failed pings" reported to the API</li>
 <li>Helps identify dead zones for network planning</li>
@@ -4561,8 +4554,8 @@
 <li>Confirmation dialog before enabling</li>
 <li>Cannot be changed during auto-ping</li>
 </ul>
-<h3 id="radio">Radio<a class="headerlink" href="#radio" title="Permanent link">¶</a></h3>
-<h4 id="tx-bytes">TX Bytes<a class="headerlink" href="#tx-bytes" title="Permanent link">¶</a></h4>
+<h3 id="radio">Radio<a class="headerlink" href="#radio" title="Permanent link">&para;</a></h3>
+<h4 id="tx-bytes">TX Bytes<a class="headerlink" href="#tx-bytes" title="Permanent link">&para;</a></h4>
 <p>Repeater ID size in TX/RX path hops:</p>
 <ul>
 <li><strong>1 byte</strong>: 256 unique IDs, standard for most networks</li>
@@ -4584,7 +4577,7 @@
 <p class="admonition-title">Note</p>
 <p>Applied to your radio during connection, restored on clean disconnect.</p>
 </div>
-<h4 id="trace-bytes">Trace Bytes<a class="headerlink" href="#trace-bytes" title="Permanent link">¶</a></h4>
+<h4 id="trace-bytes">Trace Bytes<a class="headerlink" href="#trace-bytes" title="Permanent link">&para;</a></h4>
 <p>Repeater ID size for trace path requests:</p>
 <ul>
 <li><strong>1 byte</strong>, <strong>2 bytes</strong>, or <strong>4 bytes</strong></li>
@@ -4626,28 +4619,28 @@
 <li>"Connect to radio to configure" (amber) when disconnected</li>
 <li>Cannot be changed during auto-ping</li>
 </ul>
-<h4 id="delete-channel-on-disconnect">Delete Channel on Disconnect<a class="headerlink" href="#delete-channel-on-disconnect" title="Permanent link">¶</a></h4>
+<h4 id="delete-channel-on-disconnect">Delete Channel on Disconnect<a class="headerlink" href="#delete-channel-on-disconnect" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Enabled</strong> (default): Removes the #wardriving channel from your radio on disconnect. Keeps the radio clean.</li>
 <li><strong>Disabled</strong>: The channel stays on your radio after you disconnect.</li>
 </ul>
-<hr>
-<h2 id="data">Data<a class="headerlink" href="#data" title="Permanent link">¶</a></h2>
+<hr />
+<h2 id="data">Data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
 <p><em>Queued pings, map markers, offline sessions</em></p>
-<h3 id="current-session">Current Session<a class="headerlink" href="#current-session" title="Permanent link">¶</a></h3>
-<h4 id="queued-pings">Queued Pings<a class="headerlink" href="#queued-pings" title="Permanent link">¶</a></h4>
+<h3 id="current-session">Current Session<a class="headerlink" href="#current-session" title="Permanent link">&para;</a></h3>
+<h4 id="queued-pings">Queued Pings<a class="headerlink" href="#queued-pings" title="Permanent link">&para;</a></h4>
 <p>Shows how many items are waiting to be uploaded, with two actions beside the count:</p>
 <ul>
 <li><strong>Force upload</strong>: Immediately upload all queued items</li>
 <li><strong>Clear queue</strong>: Permanently delete all queued pings. Confirmation dialog included.</li>
 </ul>
-<h4 id="clear-map-markers">Clear Map Markers<a class="headerlink" href="#clear-map-markers" title="Permanent link">¶</a></h4>
+<h4 id="clear-map-markers">Clear Map Markers<a class="headerlink" href="#clear-map-markers" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Removes all TX, RX, discovery, and trace markers from the map display</li>
 <li>Confirmation dialog included</li>
 <li>Does not affect uploaded data or the upload queue</li>
 </ul>
-<h3 id="offline-sessions">Offline Sessions<a class="headerlink" href="#offline-sessions" title="Permanent link">¶</a></h3>
+<h3 id="offline-sessions">Offline Sessions<a class="headerlink" href="#offline-sessions" title="Permanent link">&para;</a></h3>
 <p>Sessions recorded in Offline Mode. Each session shows:</p>
 <ul>
 <li>Filename (date-based)</li>
@@ -4662,20 +4655,20 @@
 </ul>
 <p>Uploading needs a GPS fix, because the server checks your current location. Without one you see "GPS required - enable location services to upload". The radio usually does not need to be connected.</p>
 <p>After an upload the session shows an "Uploaded" line with where its pings were placed. Tap it for the <strong>Upload Summary</strong>: the number of pings credited to each region, and any that were dropped for being more than 50 km outside every region.</p>
-<hr>
-<h2 id="meshmapper-account">MeshMapper Account<a class="headerlink" href="#meshmapper-account" title="Permanent link">¶</a></h2>
+<hr />
+<h2 id="meshmapper-account">MeshMapper Account<a class="headerlink" href="#meshmapper-account" title="Permanent link">&para;</a></h2>
 <p><em>Sign in to link your radios</em></p>
 <p>Signs you in to your <a href="../portal/">My MeshMapper</a> account and links your radios to it, so their wardriving counts toward your account. Linking is best-effort and never affects a connection.</p>
-<h3 id="account">Account<a class="headerlink" href="#account" title="Permanent link">¶</a></h3>
+<h3 id="account">Account<a class="headerlink" href="#account" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Sign in to MyMeshMapper</strong>: Opens the portal sign-in page in your system browser. Finish signing in there and return to the app; the app never sees your password.</li>
 <li>Once signed in, the row shows your display name and username</li>
 <li><strong>Sign Out</strong>: Signs the app out. Your linked devices stay on the server.</li>
 <li>The <strong>refresh</strong> button in the top bar re-reads your account. It is rate limited, and the app says how long to wait if you refresh too often.</li>
 </ul>
-<h3 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">¶</a></h3>
+<h3 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h3>
 <p>Shown once you are signed in, when the server provides it: your <strong>Points</strong>, <strong>Grid squares</strong> and number of <strong>Companions</strong>, plus your award badges (tap one for its description). The totals are the same ones the portal's Overview tab shows, summed across all your linked radios.</p>
-<h3 id="devices">Devices<a class="headerlink" href="#devices" title="Permanent link">¶</a></h3>
+<h3 id="devices">Devices<a class="headerlink" href="#devices" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>This Device</strong>: The connected radio. <strong>Link now</strong> has the radio sign a one-time challenge to prove it is yours; <strong>Unlink</strong> removes it. Needs a connected radio and is locked during auto-ping.</li>
 <li>Below it, every companion linked to your account, with its name, key and points</li>
@@ -4685,22 +4678,22 @@
 <p class="admonition-title">Note</p>
 <p>After you connect a radio that is not yet linked, the app offers to link it. It asks at most once per radio per app session, and never while auto-ping is running.</p>
 </div>
-<h3 id="my-repeaters">My Repeaters<a class="headerlink" href="#my-repeaters" title="Permanent link">¶</a></h3>
+<h3 id="my-repeaters">My Repeaters<a class="headerlink" href="#my-repeaters" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Lists the repeaters you have logged in to as an admin. Each row shows the repeater's name and key prefix, plus its region when known.</li>
 <li>Tap a row to open that repeater's manage sheet</li>
 <li>With none yet, it says "No repeaters claimed yet". To add one, pick a repeater on the map and tap <strong>Manage</strong> to log in with its admin password.</li>
 </ul>
-<hr>
-<h2 id="api-endpoints">API Endpoints<a class="headerlink" href="#api-endpoints" title="Permanent link">¶</a></h2>
+<hr />
+<h2 id="api-endpoints">API Endpoints<a class="headerlink" href="#api-endpoints" title="Permanent link">&para;</a></h2>
 <p><em>MeshMapper and custom endpoints</em></p>
-<h3 id="meshmapper">MeshMapper<a class="headerlink" href="#meshmapper" title="Permanent link">¶</a></h3>
-<h4 id="meshmapper-api">MeshMapper API<a class="headerlink" href="#meshmapper-api" title="Permanent link">¶</a></h4>
+<h3 id="meshmapper">MeshMapper<a class="headerlink" href="#meshmapper" title="Permanent link">&para;</a></h3>
+<h4 id="meshmapper-api">MeshMapper API<a class="headerlink" href="#meshmapper-api" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Always active. This is where your wardriving data goes.</li>
 </ul>
-<h3 id="custom-endpoint">Custom Endpoint<a class="headerlink" href="#custom-endpoint" title="Permanent link">¶</a></h3>
-<h4 id="custom-api-endpoint">Custom API Endpoint<a class="headerlink" href="#custom-api-endpoint" title="Permanent link">¶</a></h4>
+<h3 id="custom-endpoint">Custom Endpoint<a class="headerlink" href="#custom-endpoint" title="Permanent link">&para;</a></h3>
+<h4 id="custom-api-endpoint">Custom API Endpoint<a class="headerlink" href="#custom-api-endpoint" title="Permanent link">&para;</a></h4>
 <p>Forward your wardrive data to a third-party HTTPS endpoint <strong>in addition to</strong> MeshMapper:</p>
 <ul>
 <li>A <strong>Third-Party Data Sharing</strong> notice must be accepted the first time it is enabled</li>
@@ -4711,8 +4704,8 @@
 <li>Everything MeshMapper receives is forwarded, including <a href="../app_wardriving_modes/#smart-pinging">Smart Pinging</a> deferrals</li>
 </ul>
 <p>See the <a href="../app_third_party_api/">Third Party API guide</a> for the full payload contract (aimed at endpoint developers).</p>
-<hr>
-<h2 id="apple-watch-ios-only">Apple Watch (iOS only)<a class="headerlink" href="#apple-watch-ios-only" title="Permanent link">¶</a></h2>
+<hr />
+<h2 id="apple-watch-ios-only">Apple Watch (iOS only)<a class="headerlink" href="#apple-watch-ios-only" title="Permanent link">&para;</a></h2>
 <p><em>Inspect pairing and delivery state</em></p>
 <p>This folder appears once an Apple Watch has been paired with your phone, and stays after an unpair, because that is when it is most useful. It opens the <strong>Watch Connectivity</strong> page for diagnosing a watch app that is not updating:</p>
 <ul>
@@ -4720,31 +4713,31 @@
 <li><strong>Last successful send</strong>, <strong>Last availability change</strong> and <strong>Last send outcome</strong></li>
 <li><strong>Refresh</strong> re-reads the state</li>
 </ul>
-<hr>
-<h2 id="about-support">About &amp; Support<a class="headerlink" href="#about-support" title="Permanent link">¶</a></h2>
+<hr />
+<h2 id="about-support">About &amp; Support<a class="headerlink" href="#about-support" title="Permanent link">&para;</a></h2>
 <p><em>Version, feedback, debug logs</em></p>
-<h3 id="about">About<a class="headerlink" href="#about" title="Permanent link">¶</a></h3>
+<h3 id="about">About<a class="headerlink" href="#about" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>MeshMapper</strong>: App name and tagline</li>
 <li><strong>Version</strong>: Tap to copy the version to the clipboard.</li>
 </ul>
-<h3 id="links">Links<a class="headerlink" href="#links" title="Permanent link">¶</a></h3>
+<h3 id="links">Links<a class="headerlink" href="#links" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>GitHub</strong>: View issues and source code</li>
 <li><strong>Discord</strong>: Join the community chat</li>
 <li><strong>Community</strong>: Built with contributions from the Greater Ottawa Mesh Radio Enthusiasts community</li>
 </ul>
-<h3 id="support">Support<a class="headerlink" href="#support" title="Permanent link">¶</a></h3>
-<h4 id="quick-guide">Quick Guide<a class="headerlink" href="#quick-guide" title="Permanent link">¶</a></h4>
+<h3 id="support">Support<a class="headerlink" href="#support" title="Permanent link">&para;</a></h3>
+<h4 id="quick-guide">Quick Guide<a class="headerlink" href="#quick-guide" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Opens the in-app guide to connections, modes, mapping, and data</li>
 </ul>
-<h4 id="submit-feedback">Submit Feedback<a class="headerlink" href="#submit-feedback" title="Permanent link">¶</a></h4>
+<h4 id="submit-feedback">Submit Feedback<a class="headerlink" href="#submit-feedback" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Opens the bug report dialog to report bugs or request features</li>
 <li>Can attach debug log files (select which files to include)</li>
 </ul>
-<h4 id="debug-logs">Debug Logs<a class="headerlink" href="#debug-logs" title="Permanent link">¶</a></h4>
+<h4 id="debug-logs">Debug Logs<a class="headerlink" href="#debug-logs" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Writes detailed debug logs to files on your device</li>
 <li><strong>Enabled by default.</strong> If you switch it off, the app remembers that.</li>
@@ -4760,13 +4753,15 @@
 <li><strong>Upload</strong>: Send to the MeshMapper team for analysis</li>
 <li><strong>Delete All</strong>: Remove all stored log files</li>
 </ul>
-<hr>
-<h2 id="close-app-android-only">Close App (Android only)<a class="headerlink" href="#close-app-android-only" title="Permanent link">¶</a></h2>
+<hr />
+<h2 id="close-app-android-only">Close App (Android only)<a class="headerlink" href="#close-app-android-only" title="Permanent link">&para;</a></h2>
 <p><em>At the bottom of the Settings tab, below the folders</em></p>
 <ul>
 <li>Immediately exits the app</li>
 <li>Confirmation dialog. Warns if connected.</li>
 </ul>
+
+
 
 
 
@@ -4787,22 +4782,68 @@
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../app_wardriving_modes/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Wardriving Modes">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Wardriving Modes
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../app_connection_guide/" class="md-footer__link md-footer__link--next" aria-label="Next: Connection Guide">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Connection Guide
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   <a class="kofi-footer-btn" href="https://ko-fi.com/mralders0n" target="_blank" rel="noopener">
-    <span class="kofi-footer-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"></path></svg></span>
+    <span class="kofi-footer-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Ko-fi</title><path d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"/></svg></span>
     Support on Ko-fi
   </a>
   
   
     <span>Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a></span>
   
 </div>
@@ -4812,7 +4853,7 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -4820,15 +4861,20 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.footer","navigation.instant","navigation.path","navigation.top","search.highlight","toc.follow"],"redirect":"../redirect.json","search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
         <script src="../javascripts/extra.js"></script>
       
     
-  
-<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
-document$.subscribe(()=>{ lightbox.reload(); });
-</script></body></html>
+  </body>
+</html>

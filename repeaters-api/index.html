@@ -1,4 +1,9 @@
-<!DOCTYPE html><html lang="en" class="no-js"><head>
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,6 +13,8 @@
       
       
         <link rel="canonical" href="https://wiki.meshmapper.net/repeaters-api/">
+      
+      
       
       
         <link rel="prev" href="../zones-api/">
@@ -20,7 +27,7 @@
       
       
       <link rel="icon" href="../assets/wardrive.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -28,10 +35,16 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.87aac699.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -44,34 +57,26 @@
       
         
         
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
     
     
-  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
-            html.glightbox-open { overflow: initial; height: 100%; }
-            .gslide-title { margin-top: 0px; user-select: text; }
-            .gslide-desc { color: #666; user-select: text; }
-            .gslide-image img { background: white; }
-            .gscrollbar-fixer { padding-right: 15px; }
-            .gdesc-inner { font-size: 0.75rem; }
-            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
-            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
-            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+  </head>
   
   
     
+    
+      
     
     
     
@@ -81,14 +86,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#repeaters-api" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -101,14 +103,15 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="MeshMapper Wiki" class="md-header__button md-logo" aria-label="MeshMapper Wiki" data-md-component="logo">
+    <a href="./.." title="MeshMapper Wiki" class="md-header__button md-logo" aria-label="MeshMapper Wiki" data-md-component="logo">
       
-  <img src="../assets/wardrive.png" alt="logo">
+  <img src="../assets/wardrive.png" alt="MeshMapper Wiki">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -128,7 +131,19 @@
     </div>
     
       
+        <form class="md-header__option" data-md-component="palette">
+  
     
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
     
@@ -136,43 +151,19 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
+    <div class="md-header__source">
+      
+    </div>
   </nav>
   
 </header>
@@ -189,7 +180,7 @@
           
             
               
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -198,15 +189,15 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="MeshMapper Wiki" class="md-nav__button md-logo" aria-label="MeshMapper Wiki" data-md-component="logo">
+    <a href="./.." title="MeshMapper Wiki" class="md-nav__button md-logo" aria-label="MeshMapper Wiki" data-md-component="logo">
       
-  <img src="../assets/wardrive.png" alt="logo">
+  <img src="../assets/wardrive.png" alt="MeshMapper Wiki">
 
     </a>
     MeshMapper Wiki
   </label>
   
-  <ul class="md-nav__list" data-md-scrollfix="">
+  <ul class="md-nav__list" data-md-scrollfix>
     
       
       
@@ -215,15 +206,14 @@
   
   
     <li class="md-nav__item">
-      <a href=".." class="md-nav__link">
+      <a href="./.." class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -250,7 +240,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
           <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
@@ -260,8 +250,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -271,19 +260,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Getting Started
-  
+  Getting Started
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -296,8 +285,7 @@
   <span class="md-ellipsis">
     
   
-    Onboarding New Regions
-  
+  Onboarding New Regions
 
     
   </span>
@@ -308,10 +296,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -325,7 +313,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
         
           
           <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
@@ -335,8 +323,7 @@
   <span class="md-ellipsis">
     
   
-    MeshMapper MQTT Setup
-  
+  MeshMapper MQTT Setup
 
     
   </span>
@@ -346,19 +333,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    MeshMapper MQTT Setup
-  
+  MeshMapper MQTT Setup
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -371,8 +358,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -383,10 +369,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -399,8 +385,7 @@
   <span class="md-ellipsis">
     
   
-    Native Firmware
-  
+  Native Firmware
 
     
   </span>
@@ -411,10 +396,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -427,8 +412,7 @@
   <span class="md-ellipsis">
     
   
-    MeshCore-HA
-  
+  MeshCore-HA
 
     
   </span>
@@ -439,10 +423,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -455,8 +439,7 @@
   <span class="md-ellipsis">
     
   
-    meshcoretomqtt
-  
+  meshcoretomqtt
 
     
   </span>
@@ -467,10 +450,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -483,8 +466,7 @@
   <span class="md-ellipsis">
     
   
-    PyMC Repeater
-  
+  PyMC Repeater
 
     
   </span>
@@ -495,18 +477,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -519,8 +502,7 @@
   <span class="md-ellipsis">
     
   
-    Multiregions
-  
+  Multiregions
 
     
   </span>
@@ -531,10 +513,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -555,7 +538,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
           <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
@@ -565,8 +548,7 @@
   <span class="md-ellipsis">
     
   
-    Using the Map
-  
+  Using the Map
 
     
   </span>
@@ -576,19 +558,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Using the Map
-  
+  Using the Map
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -601,8 +583,7 @@
   <span class="md-ellipsis">
     
   
-    Map Layers &amp; Filters
-  
+  Map Layers & Filters
 
     
   </span>
@@ -613,10 +594,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -629,8 +610,7 @@
   <span class="md-ellipsis">
     
   
-    Understanding Visuals
-  
+  Understanding Visuals
 
     
   </span>
@@ -641,10 +621,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -657,8 +637,7 @@
   <span class="md-ellipsis">
     
   
-    Backbone
-  
+  Backbone
 
     
   </span>
@@ -669,10 +648,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -685,8 +664,7 @@
   <span class="md-ellipsis">
     
   
-    Multi-Byte Repeaters
-  
+  Multi-Byte Repeaters
 
     
   </span>
@@ -697,10 +675,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -713,8 +691,7 @@
   <span class="md-ellipsis">
     
   
-    Duplicate Repeater IDs
-  
+  Duplicate Repeater IDs
 
     
   </span>
@@ -725,10 +702,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -749,7 +727,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
@@ -759,8 +737,7 @@
   <span class="md-ellipsis">
     
   
-    Using the Mobile App
-  
+  Using the Mobile App
 
     
   </span>
@@ -770,19 +747,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Using the Mobile App
-  
+  Using the Mobile App
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -795,8 +772,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -807,10 +783,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -823,8 +799,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -835,10 +810,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -851,8 +826,7 @@
   <span class="md-ellipsis">
     
   
-    App Tabs
-  
+  App Tabs
 
     
   </span>
@@ -863,10 +837,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -879,8 +853,7 @@
   <span class="md-ellipsis">
     
   
-    Wardriving Modes
-  
+  Wardriving Modes
 
     
   </span>
@@ -891,10 +864,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -907,8 +880,7 @@
   <span class="md-ellipsis">
     
   
-    Settings Reference
-  
+  Settings Reference
 
     
   </span>
@@ -919,10 +891,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -935,8 +907,7 @@
   <span class="md-ellipsis">
     
   
-    Connection Guide
-  
+  Connection Guide
 
     
   </span>
@@ -947,10 +918,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -963,8 +934,7 @@
   <span class="md-ellipsis">
     
   
-    App Verification
-  
+  App Verification
 
     
   </span>
@@ -975,10 +945,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -991,8 +961,7 @@
   <span class="md-ellipsis">
     
   
-    How It Works
-  
+  How It Works
 
     
   </span>
@@ -1003,10 +972,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1019,8 +988,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -1031,10 +999,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1047,8 +1015,7 @@
   <span class="md-ellipsis">
     
   
-    Third Party API
-  
+  Third Party API
 
     
   </span>
@@ -1059,10 +1026,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1083,7 +1051,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
           <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
@@ -1093,8 +1061,7 @@
   <span class="md-ellipsis">
     
   
-    Community
-  
+  Community
 
     
   </span>
@@ -1104,19 +1071,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Community
-  
+  Community
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1129,8 +1096,7 @@
   <span class="md-ellipsis">
     
   
-    Leaderboards &amp; Statistics
-  
+  Leaderboards & Statistics
 
     
   </span>
@@ -1141,10 +1107,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1157,8 +1123,7 @@
   <span class="md-ellipsis">
     
   
-    Profiles &amp; Awards
-  
+  Profiles & Awards
 
     
   </span>
@@ -1169,10 +1134,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1185,8 +1150,7 @@
   <span class="md-ellipsis">
     
   
-    My MeshMapper (User Portal)
-  
+  My MeshMapper (User Portal)
 
     
   </span>
@@ -1197,10 +1161,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1213,8 +1177,7 @@
   <span class="md-ellipsis">
     
   
-    Map Embedding
-  
+  Map Embedding
 
     
   </span>
@@ -1225,10 +1188,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1241,8 +1204,7 @@
   <span class="md-ellipsis">
     
   
-    Support MeshMapper
-  
+  Support MeshMapper
 
     
   </span>
@@ -1253,10 +1215,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1279,7 +1242,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
           <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
@@ -1289,8 +1252,7 @@
   <span class="md-ellipsis">
     
   
-    Administration
-  
+  Administration
 
     
   </span>
@@ -1300,19 +1262,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Administration
-  
+  Administration
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1325,8 +1287,7 @@
   <span class="md-ellipsis">
     
   
-    Finding Region Admins
-  
+  Finding Region Admins
 
     
   </span>
@@ -1337,10 +1298,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1353,8 +1314,7 @@
   <span class="md-ellipsis">
     
   
-    Admin Portal
-  
+  Admin Portal
 
     
   </span>
@@ -1365,10 +1325,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1381,8 +1341,7 @@
   <span class="md-ellipsis">
     
   
-    Region Boundaries
-  
+  Region Boundaries
 
     
   </span>
@@ -1393,10 +1352,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1409,8 +1368,7 @@
   <span class="md-ellipsis">
     
   
-    Webhooks
-  
+  Webhooks
 
     
   </span>
@@ -1421,10 +1379,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1437,8 +1395,7 @@
   <span class="md-ellipsis">
     
   
-    API Keys and Access
-  
+  API Keys and Access
 
     
   </span>
@@ -1449,10 +1406,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1465,8 +1422,7 @@
   <span class="md-ellipsis">
     
   
-    Coverage API
-  
+  Coverage API
 
     
   </span>
@@ -1477,10 +1433,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1493,8 +1449,7 @@
   <span class="md-ellipsis">
     
   
-    Zones API
-  
+  Zones API
 
     
   </span>
@@ -1505,10 +1460,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1517,7 +1472,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -1530,8 +1487,7 @@
   <span class="md-ellipsis">
     
   
-    Repeaters API
-  
+  Repeaters API
 
     
   </span>
@@ -1541,15 +1497,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Repeaters API
-  
+  Repeaters API
 
     
   </span>
@@ -1560,7 +1515,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1569,16 +1525,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#authentication" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Authentication
-      
+      </span>
     </span>
   </a>
   
@@ -1587,9 +1543,9 @@
         <li class="md-nav__item">
   <a href="#parameters" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Parameters
-      
+      </span>
     </span>
   </a>
   
@@ -1598,9 +1554,9 @@
         <li class="md-nav__item">
   <a href="#response" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Response
-      
+      </span>
     </span>
   </a>
   
@@ -1610,9 +1566,9 @@
           <li class="md-nav__item">
   <a href="#identity-and-position" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Identity and position
-      
+      </span>
     </span>
   </a>
   
@@ -1621,9 +1577,9 @@
           <li class="md-nav__item">
   <a href="#status" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Status
-      
+      </span>
     </span>
   </a>
   
@@ -1632,9 +1588,9 @@
           <li class="md-nav__item">
   <a href="#site-details" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Site details
-      
+      </span>
     </span>
   </a>
   
@@ -1643,9 +1599,9 @@
           <li class="md-nav__item">
   <a href="#width-and-routing" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Width and routing
-      
+      </span>
     </span>
   </a>
   
@@ -1654,9 +1610,9 @@
           <li class="md-nav__item">
   <a href="#measured-range" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Measured range
-      
+      </span>
     </span>
   </a>
   
@@ -1665,9 +1621,9 @@
           <li class="md-nav__item">
   <a href="#radio-presets" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Radio presets
-      
+      </span>
     </span>
   </a>
   
@@ -1676,9 +1632,9 @@
           <li class="md-nav__item">
   <a href="#mesh-scopes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Mesh Scopes
-      
+      </span>
     </span>
   </a>
   
@@ -1687,9 +1643,9 @@
           <li class="md-nav__item">
   <a href="#administrators-and-neighbours" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Administrators and neighbours
-      
+      </span>
     </span>
   </a>
   
@@ -1703,9 +1659,9 @@
         <li class="md-nav__item">
   <a href="#call-limits" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Call limits
-      
+      </span>
     </span>
   </a>
   
@@ -1714,9 +1670,9 @@
         <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Errors
-      
+      </span>
     </span>
   </a>
   
@@ -1725,9 +1681,9 @@
         <li class="md-nav__item">
   <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Example
-      
+      </span>
     </span>
   </a>
   
@@ -1740,10 +1696,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1756,8 +1712,7 @@
   <span class="md-ellipsis">
     
   
-    Scopes API
-  
+  Scopes API
 
     
   </span>
@@ -1768,10 +1723,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1784,8 +1739,7 @@
   <span class="md-ellipsis">
     
   
-    Channels API
-  
+  Channels API
 
     
   </span>
@@ -1796,10 +1750,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1812,8 +1766,7 @@
   <span class="md-ellipsis">
     
   
-    Personal API Keys
-  
+  Personal API Keys
 
     
   </span>
@@ -1824,10 +1777,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1840,8 +1793,7 @@
   <span class="md-ellipsis">
     
   
-    Profile API
-  
+  Profile API
 
     
   </span>
@@ -1852,10 +1804,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1868,8 +1820,7 @@
   <span class="md-ellipsis">
     
   
-    Leaderboard API
-  
+  Leaderboard API
 
     
   </span>
@@ -1880,10 +1831,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1896,8 +1847,7 @@
   <span class="md-ellipsis">
     
   
-    Observers API
-  
+  Observers API
 
     
   </span>
@@ -1908,10 +1858,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1924,8 +1874,7 @@
   <span class="md-ellipsis">
     
   
-    Data Upload
-  
+  Data Upload
 
     
   </span>
@@ -1936,10 +1885,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1960,7 +1910,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
           <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
@@ -1970,8 +1920,7 @@
   <span class="md-ellipsis">
     
   
-    Support
-  
+  Support
 
     
   </span>
@@ -1981,19 +1930,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Support
-  
+  Support
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2006,8 +1955,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -2018,10 +1966,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2034,8 +1982,7 @@
   <span class="md-ellipsis">
     
   
-    Report Bugs &amp; Features
-  
+  Report Bugs & Features
 
     
   </span>
@@ -2046,10 +1993,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2062,8 +2009,7 @@
   <span class="md-ellipsis">
     
   
-    System Status
-  
+  System Status
 
     
   </span>
@@ -2074,10 +2020,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2090,8 +2036,7 @@
   <span class="md-ellipsis">
     
   
-    Bot Commands
-  
+  Bot Commands
 
     
   </span>
@@ -2102,10 +2047,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2126,7 +2072,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
@@ -2136,8 +2082,7 @@
   <span class="md-ellipsis">
     
   
-    Release Notes
-  
+  Release Notes
 
     
   </span>
@@ -2147,19 +2092,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Release Notes
-  
+  Release Notes
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2172,8 +2117,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -2184,10 +2128,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2201,7 +2145,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
         
           
           <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
@@ -2211,8 +2155,7 @@
   <span class="md-ellipsis">
     
   
-    App
-  
+  App
 
     
   </span>
@@ -2222,19 +2165,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    App
-  
+  App
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2247,8 +2190,7 @@
   <span class="md-ellipsis">
     
   
-    v1.5.0
-  
+  v1.5.0
 
     
   </span>
@@ -2259,10 +2201,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2275,8 +2217,7 @@
   <span class="md-ellipsis">
     
   
-    v1.4.3
-  
+  v1.4.3
 
     
   </span>
@@ -2287,10 +2228,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2303,8 +2244,7 @@
   <span class="md-ellipsis">
     
   
-    v1.4.2
-  
+  v1.4.2
 
     
   </span>
@@ -2315,10 +2255,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2331,8 +2271,7 @@
   <span class="md-ellipsis">
     
   
-    v1.4.1
-  
+  v1.4.1
 
     
   </span>
@@ -2343,18 +2282,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2368,7 +2308,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
         
           
           <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
@@ -2378,8 +2318,7 @@
   <span class="md-ellipsis">
     
   
-    Server
-  
+  Server
 
     
   </span>
@@ -2389,19 +2328,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Server
-  
+  Server
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2414,8 +2353,7 @@
   <span class="md-ellipsis">
     
   
-    v1.5.171
-  
+  v1.5.171
 
     
   </span>
@@ -2426,18 +2364,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2457,8 +2397,7 @@
   <span class="md-ellipsis">
     
   
-    Frequently Asked Questions
-  
+  Frequently Asked Questions
 
     
   </span>
@@ -2484,8 +2423,7 @@
   <span class="md-ellipsis">
     
   
-    Privacy Policy
-  
+  Privacy Policy
 
     
   </span>
@@ -2505,12 +2443,14 @@
             
             
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -2519,16 +2459,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#authentication" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Authentication
-      
+      </span>
     </span>
   </a>
   
@@ -2537,9 +2477,9 @@
         <li class="md-nav__item">
   <a href="#parameters" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Parameters
-      
+      </span>
     </span>
   </a>
   
@@ -2548,9 +2488,9 @@
         <li class="md-nav__item">
   <a href="#response" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Response
-      
+      </span>
     </span>
   </a>
   
@@ -2560,9 +2500,9 @@
           <li class="md-nav__item">
   <a href="#identity-and-position" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Identity and position
-      
+      </span>
     </span>
   </a>
   
@@ -2571,9 +2511,9 @@
           <li class="md-nav__item">
   <a href="#status" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Status
-      
+      </span>
     </span>
   </a>
   
@@ -2582,9 +2522,9 @@
           <li class="md-nav__item">
   <a href="#site-details" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Site details
-      
+      </span>
     </span>
   </a>
   
@@ -2593,9 +2533,9 @@
           <li class="md-nav__item">
   <a href="#width-and-routing" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Width and routing
-      
+      </span>
     </span>
   </a>
   
@@ -2604,9 +2544,9 @@
           <li class="md-nav__item">
   <a href="#measured-range" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Measured range
-      
+      </span>
     </span>
   </a>
   
@@ -2615,9 +2555,9 @@
           <li class="md-nav__item">
   <a href="#radio-presets" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Radio presets
-      
+      </span>
     </span>
   </a>
   
@@ -2626,9 +2566,9 @@
           <li class="md-nav__item">
   <a href="#mesh-scopes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Mesh Scopes
-      
+      </span>
     </span>
   </a>
   
@@ -2637,9 +2577,9 @@
           <li class="md-nav__item">
   <a href="#administrators-and-neighbours" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Administrators and neighbours
-      
+      </span>
     </span>
   </a>
   
@@ -2653,9 +2593,9 @@
         <li class="md-nav__item">
   <a href="#call-limits" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Call limits
-      
+      </span>
     </span>
   </a>
   
@@ -2664,9 +2604,9 @@
         <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Errors
-      
+      </span>
     </span>
   </a>
   
@@ -2675,9 +2615,9 @@
         <li class="md-nav__item">
   <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Example
-      
+      </span>
     </span>
   </a>
   
@@ -2694,16 +2634,69 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../regionadmins/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Administration
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
 
 
-
-<h1 id="repeaters-api">Repeaters API<a class="headerlink" href="#repeaters-api" title="Permanent link">¶</a></h1>
+<h1 id="repeaters-api">Repeaters API<a class="headerlink" href="#repeaters-api" title="Permanent link">&para;</a></h1>
 <p>The Repeaters API lists every repeater a region knows about, with its position, status, the site details its administrators have filled in, and what MeshMapper has learned about it from the mesh. It is the same list the MeshMapper app reads. Use it to show a region's repeaters on your own map or keep a local copy of them.</p>
-<pre><code>GET https://yow.meshmapper.net/get_repeaters.php
-</code></pre>
+<div class="highlight"><pre><span></span><code>GET https://yow.meshmapper.net/get_repeaters.php
+</code></pre></div>
 <ul>
 <li>On a <strong>region</strong> site: that region's own repeaters.</li>
 <li>On a <strong>group</strong> site (e.g. <code>pnw.meshmapper.net</code>), or on any member of a group: every member region's repeaters, combined. A repeater held by several members appears once.</li>
@@ -2712,11 +2705,11 @@
 <p class="admonition-title">Update integrations before the next server release</p>
 <p>Read <code>advert_bytes</code> for each repeater's advertised ID width. The next release removes the per-repeater <code>hop_bytes</code> alias. Older servers may return both fields. The app’s <code>/auth</code> response still uses <code>hop_bytes</code> for the region’s path width.</p>
 </div>
-<h2 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">¶</a></h2>
+<h2 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">&para;</a></h2>
 <p>Send your <strong>integration key</strong> (formerly a Coverage key) in the <code>X-API-Key</code> header. An integration key only returns repeaters from the regions it is assigned to. See <a href="../api-keys/">API keys and access</a> for generation, group permissions and the rollout.</p>
 <p>Send your key in the <code>X-API-Key</code> header; keyless calls from scripts are flagged as automated traffic (refused once meshmapper.net enforces).</p>
 <p>Fetch from your backend and serve your own parsed data to visitors. Keep the key out of client-side JavaScript.</p>
-<h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">¶</a></h2>
+<h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <p>All optional.</p>
 <table>
 <thead>
@@ -2732,72 +2725,72 @@
 </tr>
 </tbody>
 </table>
-<h2 id="response">Response<a class="headerlink" href="#response" title="Permanent link">¶</a></h2>
+<h2 id="response">Response<a class="headerlink" href="#response" title="Permanent link">&para;</a></h2>
 <p>A JSON array, one object per repeater, sorted by <code>id</code>.</p>
-<pre><code class="language-json">[
-  {
-    "id": "A1",
-    "hex_id": "A1B2C3D4E5F60718293A4B5C6D7E8F90A1B2C3D4E5F60718293A4B5C6D7E8F9",
-    "name": "Gatineau Hills",
-    "lat": 45.512345,
-    "lon": -75.912345,
-    "last_heard": 1791234567,
-    "created_at": 1773103950,
-    "enabled": 1,
-    "iata": "YOW",
-    "advert_bytes": 2,
-    "multibyte_capable": 1,
-    "time_offset": 3,
-    "clock_measured_at": 1791234567,
-    "power": "1W",
-    "hardware": "RAK4631",
-    "antenna": "5.8 dBi fibreglass",
-    "height_m": 12,
-    "height_asl_m": 341.6,
-    "power_source": "solar",
-    "site_notes": "On the fire tower, east face",
-    "backbone": 1,
-    "backbone_share": 0.084,
-    "range": {
-      "computed_at": 1796264831,
-      "disc": {
-        "n": 412, "newest": 1796255061,
-        "p50_km": 3.7, "p80_km": 9.2, "p95_km": 21.4, "max_km": 55.0,
-        "by_snr": {
-          "strong": { "n": 120, "p50_km": 1.1, "p80_km": 2.4 },
-          "medium": { "n": 170, "p50_km": 3.9, "p80_km": 8.0 },
-          "weak": { "n": 122, "p50_km": 8.8, "p80_km": 17.5 }
-        }
-      },
-      "first_hop": {
-        "n": 2310, "newest": 1796254000,
-        "p50_km": 4.4, "p80_km": 11.0, "p95_km": 26.0, "max_km": 61.0
-      }
-    },
-    "default_scope": "yow",
-    "default_scope_state": "named",
-    "default_scope_at": 1791230000,
-    "default_scope_src": "advert",
-    "admins": ["MrAlders0n"],
-    "proven_neighbours": [
-      { "key": "B7C8D9E0F1A2B3C4", "resolved": 0, "snr": 6.25, "heard_at": 1791230011 }
-    ],
-    "radios": [
-      { "preset": "910.525,62.5,7", "last_seen": 1791234500, "witnesses": 4 }
-    ],
-    "preset_current": "910.525,62.5,7",
-    "scopes": [
-      { "scope": "yow", "observed_at": 1791200000, "observed_pkts": 37, "proof": "multibyte", "reported_at": 1791100000, "uploaded_at": null }
-    ],
-    "scopes_checked_at": 1791100000,
-    "stale_repeater_hours": 24,
-    "single_observer_mode": 0,
-    "is_observer": 0,
-    "is_carpeater": 0
-  }
-]
-</code></pre>
-<h3 id="identity-and-position">Identity and position<a class="headerlink" href="#identity-and-position" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"hex_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A1B2C3D4E5F60718293A4B5C6D7E8F90A1B2C3D4E5F60718293A4B5C6D7E8F9"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gatineau Hills"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="mf">45.512345</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="mf">-75.912345</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"last_heard"</span><span class="p">:</span><span class="w"> </span><span class="mi">1791234567</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="mi">1773103950</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"iata"</span><span class="p">:</span><span class="w"> </span><span class="s2">"YOW"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"advert_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"multibyte_capable"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"time_offset"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"clock_measured_at"</span><span class="p">:</span><span class="w"> </span><span class="mi">1791234567</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"power"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1W"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"hardware"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RAK4631"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"antenna"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5.8 dBi fibreglass"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"height_m"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"height_asl_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">341.6</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"power_source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"solar"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"site_notes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"On the fire tower, east face"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"backbone"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"backbone_share"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.084</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"range"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"computed_at"</span><span class="p">:</span><span class="w"> </span><span class="mi">1796264831</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"disc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">412</span><span class="p">,</span><span class="w"> </span><span class="nt">"newest"</span><span class="p">:</span><span class="w"> </span><span class="mi">1796255061</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"p50_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">3.7</span><span class="p">,</span><span class="w"> </span><span class="nt">"p80_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">9.2</span><span class="p">,</span><span class="w"> </span><span class="nt">"p95_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">21.4</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">55.0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"by_snr"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"strong"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="nt">"p50_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1</span><span class="p">,</span><span class="w"> </span><span class="nt">"p80_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.4</span><span class="w"> </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"medium"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">170</span><span class="p">,</span><span class="w"> </span><span class="nt">"p50_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">3.9</span><span class="p">,</span><span class="w"> </span><span class="nt">"p80_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">8.0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"weak"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">122</span><span class="p">,</span><span class="w"> </span><span class="nt">"p50_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">8.8</span><span class="p">,</span><span class="w"> </span><span class="nt">"p80_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">17.5</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"first_hop"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">2310</span><span class="p">,</span><span class="w"> </span><span class="nt">"newest"</span><span class="p">:</span><span class="w"> </span><span class="mi">1796254000</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"p50_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.4</span><span class="p">,</span><span class="w"> </span><span class="nt">"p80_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">11.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"p95_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">26.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_km"</span><span class="p">:</span><span class="w"> </span><span class="mf">61.0</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"default_scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yow"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"default_scope_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"named"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"default_scope_at"</span><span class="p">:</span><span class="w"> </span><span class="mi">1791230000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"default_scope_src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"advert"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"admins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"MrAlders0n"</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"proven_neighbours"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"B7C8D9E0F1A2B3C4"</span><span class="p">,</span><span class="w"> </span><span class="nt">"resolved"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"snr"</span><span class="p">:</span><span class="w"> </span><span class="mf">6.25</span><span class="p">,</span><span class="w"> </span><span class="nt">"heard_at"</span><span class="p">:</span><span class="w"> </span><span class="mi">1791230011</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"radios"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"preset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"910.525,62.5,7"</span><span class="p">,</span><span class="w"> </span><span class="nt">"last_seen"</span><span class="p">:</span><span class="w"> </span><span class="mi">1791234500</span><span class="p">,</span><span class="w"> </span><span class="nt">"witnesses"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"preset_current"</span><span class="p">:</span><span class="w"> </span><span class="s2">"910.525,62.5,7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"scopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yow"</span><span class="p">,</span><span class="w"> </span><span class="nt">"observed_at"</span><span class="p">:</span><span class="w"> </span><span class="mi">1791200000</span><span class="p">,</span><span class="w"> </span><span class="nt">"observed_pkts"</span><span class="p">:</span><span class="w"> </span><span class="mi">37</span><span class="p">,</span><span class="w"> </span><span class="nt">"proof"</span><span class="p">:</span><span class="w"> </span><span class="s2">"multibyte"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reported_at"</span><span class="p">:</span><span class="w"> </span><span class="mi">1791100000</span><span class="p">,</span><span class="w"> </span><span class="nt">"uploaded_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"scopes_checked_at"</span><span class="p">:</span><span class="w"> </span><span class="mi">1791100000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"stale_repeater_hours"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"single_observer_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"is_observer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"is_carpeater"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<h3 id="identity-and-position">Identity and position<a class="headerlink" href="#identity-and-position" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -2842,7 +2835,7 @@
 <p><code>last_discovery</code> gives the latest successful discovery reply matched by full key, in Unix seconds. It is empty or absent until a new reply arrives. Existing records won't be backfilled.</p>
 <p><code>discovered_via</code> records the original source. The values are <code>wardriver</code> for a mobile report and <code>share</code> for a companion share. An empty or missing value defaults to observer.</p>
 </div>
-<h3 id="status">Status<a class="headerlink" href="#status" title="Permanent link">¶</a></h3>
+<h3 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -2881,7 +2874,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="site-details">Site details<a class="headerlink" href="#site-details" title="Permanent link">¶</a></h3>
+<h3 id="site-details">Site details<a class="headerlink" href="#site-details" title="Permanent link">&para;</a></h3>
 <p>What the repeater's administrators have entered, in the region's admin panel or in <a href="../portal/">My MeshMapper</a>. Each one is <code>null</code> when nobody has filled it in. These keys only appear once a region has used the feature; a region that never has leaves them out entirely, so check for the key, not just the value.</p>
 <table>
 <thead>
@@ -2922,7 +2915,7 @@
 </tbody>
 </table>
 <p>Text fields are stored exactly as typed. Escape them before you put them in a web page.</p>
-<h3 id="width-and-routing">Width and routing<a class="headerlink" href="#width-and-routing" title="Permanent link">¶</a></h3>
+<h3 id="width-and-routing">Width and routing<a class="headerlink" href="#width-and-routing" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -2949,7 +2942,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="measured-range">Measured range<a class="headerlink" href="#measured-range" title="Permanent link">¶</a></h3>
+<h3 id="measured-range">Measured range<a class="headerlink" href="#measured-range" title="Permanent link">&para;</a></h3>
 <p>How far the repeater really hears a mobile, measured from wardrivers' pings. MeshMapper recalculates it once a day. There are two measurements, each in its own block:</p>
 <ul>
 <li><strong><code>disc</code></strong>, from discovery pings. A discovery ping is a wardriver at a known GPS point that this repeater answered directly, so the distance between the two is a real one-hop distance.</li>
@@ -3002,7 +2995,7 @@
 <p>What goes into the numbers: every ping the region still holds, from any wardriver, with or without a roof antenna, at any transmit power. So this is closer to "a car with a good antenna" than to a handheld. In a group, pings from all member regions count together.</p>
 <p>Left out: sessions flagged as a flight, pings sent from more than 150 m above the ground, pings with no position, and anything over 250 km.</p>
 <p><code>first_hop</code> is stricter about which repeater a ping belongs to. A path only names a repeater by the start of its key, so a ping counts only when exactly one repeater in the region (or group) starts with that ID and it still sits where it was when the ping was sent. Two repeaters sharing an ID, or a repeater that has been moved since, add nothing to <code>first_hop</code>. <code>disc</code> does not have this limit, because a discovery ping names the repeater by its full key.</p>
-<h3 id="radio-presets">Radio presets<a class="headerlink" href="#radio-presets" title="Permanent link">¶</a></h3>
+<h3 id="radio-presets">Radio presets<a class="headerlink" href="#radio-presets" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3021,7 +3014,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="mesh-scopes">Mesh Scopes<a class="headerlink" href="#mesh-scopes" title="Permanent link">¶</a></h3>
+<h3 id="mesh-scopes">Mesh Scopes<a class="headerlink" href="#mesh-scopes" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3057,7 +3050,7 @@
 </tbody>
 </table>
 <p>The four <code>default_scope*</code> keys are absent on a region that has never recorded one. See the <a href="../scopes-api/">Scopes API</a> for a per-scope summary of a region.</p>
-<h3 id="administrators-and-neighbours">Administrators and neighbours<a class="headerlink" href="#administrators-and-neighbours" title="Permanent link">¶</a></h3>
+<h3 id="administrators-and-neighbours">Administrators and neighbours<a class="headerlink" href="#administrators-and-neighbours" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3077,11 +3070,11 @@
 </tbody>
 </table>
 <p>Fields may be added over time. Ignore any you don't recognise.</p>
-<h2 id="call-limits">Call limits<a class="headerlink" href="#call-limits" title="Permanent link">¶</a></h2>
+<h2 id="call-limits">Call limits<a class="headerlink" href="#call-limits" title="Permanent link">&para;</a></h2>
 <p>With an integration key, these reads use the key's shared read budget, normally <strong>1,000 requests per UTC day and 30 per fixed minute</strong>. Every admitted request counts. See <a href="../api-keys/#limits-and-caching">limits and caching</a>.</p>
 <p>Separately, each IP address may make <strong>300 requests per minute</strong>. Past that you get <code>429 rate_limited</code> with <code>Retry-After: 60</code>.</p>
 <p>Responses support gzip compression. A group with thousands of repeaters is a multi-megabyte answer, so always ask for it.</p>
-<h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">¶</a></h2>
+<h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <p>Authentication, permissions and quota errors are listed in <a href="../api-keys/#read-api-errors">Read API errors</a>.</p>
 <table>
 <thead>
@@ -3110,18 +3103,20 @@
 </tbody>
 </table>
 <p>A region that is unknown, pending or disabled returns an empty array.</p>
-<h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">¶</a></h2>
+<h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
 <p>With <code>MESHMAPPER_API_KEY</code> set in your backend environment:</p>
-<pre><code class="language-bash">curl --fail-with-body --compressed \
-  -H "X-API-Key: $MESHMAPPER_API_KEY" \
-  'https://yow.meshmapper.net/get_repeaters.php'
-</code></pre>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--fail-with-body<span class="w"> </span>--compressed<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"X-API-Key: </span><span class="nv">$MESHMAPPER_API_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'https://yow.meshmapper.net/get_repeaters.php'</span>
+</code></pre></div>
 <p>Only repeaters on one preset:</p>
-<pre><code class="language-bash">curl --fail-with-body --compressed \
-  -H "X-API-Key: $MESHMAPPER_API_KEY" \
-  'https://yow.meshmapper.net/get_repeaters.php?f_freq=910.525&amp;f_bw=62.5&amp;f_sf=7'
-</code></pre>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--fail-with-body<span class="w"> </span>--compressed<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"X-API-Key: </span><span class="nv">$MESHMAPPER_API_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'https://yow.meshmapper.net/get_repeaters.php?f_freq=910.525&amp;f_bw=62.5&amp;f_sf=7'</span>
+</code></pre></div>
 <p>Schedule polling to fit your key budget, keep the last good copy on failure, and respect <code>Retry-After</code>.</p>
+
+
 
 
 
@@ -3142,22 +3137,68 @@
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../zones-api/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Zones API">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Zones API
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../scopes-api/" class="md-footer__link md-footer__link--next" aria-label="Next: Scopes API">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Scopes API
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   <a class="kofi-footer-btn" href="https://ko-fi.com/mralders0n" target="_blank" rel="noopener">
-    <span class="kofi-footer-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"></path></svg></span>
+    <span class="kofi-footer-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Ko-fi</title><path d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"/></svg></span>
     Support on Ko-fi
   </a>
   
   
     <span>Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a></span>
   
 </div>
@@ -3167,7 +3208,7 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -3175,15 +3216,20 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.footer","navigation.instant","navigation.path","navigation.top","search.highlight","toc.follow"],"redirect":"../redirect.json","search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
         <script src="../javascripts/extra.js"></script>
       
     
-  
-<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
-document$.subscribe(()=>{ lightbox.reload(); });
-</script></body></html>
+  </body>
+</html>
