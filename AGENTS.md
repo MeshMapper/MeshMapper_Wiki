@@ -63,6 +63,7 @@ A general request such as "make it look nicer" or "add a banner" is **not** cons
 | **Return to MeshMapper** button, in place of the repository link in the header and the phone menu | `overrides/partials/source.html`, styled in `docs/stylesheets/extra.css` |
 | The logo's cyan for links, buttons, icons and the selected menu item, with a darker shade in light mode so text stays readable | `docs/stylesheets/extra.css`, and `primary` and `accent` set to `custom` in `zensical.toml` |
 | Grey `question` boxes with cyan icons. They are not all cyan because `info` boxes already are | `docs/stylesheets/extra.css` |
+| Red **Support on Ko-fi** button in the footer. It restyles the Ko-fi link from `extra.social` in `zensical.toml`, and its text is in the CSS | `docs/stylesheets/extra.css` |
 | Live award list and request form | `docs/community/awards.md` |
 
 `repo_url` in `zensical.toml` must stay: the button only shows when it is set, and the edit links use it. After a Zensical update, check that the button and the icon colours still look right.

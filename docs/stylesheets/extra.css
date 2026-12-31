@@ -73,3 +73,33 @@ html .md-footer-meta.md-typeset a.md-social__link:not(:focus, :hover) {
 .md-search__button::before {
   background-color: var(--md-accent-fg-color);
 }
+
+/* Footer: the Ko-fi link as a red button, in Ko-fi's own colour */
+.md-social {
+  align-items: center;
+}
+html .md-footer-meta.md-typeset a.md-social__link[href*="ko-fi.com"] {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  width: auto;
+  padding: 0 .7rem 0 .5rem;
+  font-size: .7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+  text-decoration: none;
+  background-color: #ff5e5b;
+  border-radius: .4rem;
+  transition: background-color .25s;
+}
+html .md-footer-meta.md-typeset a.md-social__link[href*="ko-fi.com"]:is(:hover, :focus-visible) {
+  background-color: #e94b48;
+}
+.md-social__link[href*="ko-fi.com"]::after {
+  content: "Support on Ko-fi";
+}
+.md-social__link[href*="ko-fi.com"] svg {
+  width: 1rem;
+  max-height: 1rem;
+}
