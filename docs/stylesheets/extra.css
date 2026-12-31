@@ -103,3 +103,16 @@ html .md-footer-meta.md-typeset a.md-social__link[href*="ko-fi.com"]:is(:hover, 
   width: 1rem;
   max-height: 1rem;
 }
+
+/* Phones and tablets: keep the footer icons clear of the floating page contents button */
+@media screen and (max-width: 59.984375em) {
+  .md-social {
+    flex-wrap: wrap;
+    margin-right: 2.4rem;
+  }
+}
+@media screen and (min-width: 45em) and (max-width: 59.984375em) {
+  .md-social {
+    margin-right: 3rem;
+  }
+}
