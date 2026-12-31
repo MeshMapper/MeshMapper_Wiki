@@ -137,7 +137,7 @@ Map observations, credit and decisions about upload access remain after the priv
 
 - **Change what you share.** Use your phone settings to withdraw location or Bluetooth permission. This can prevent mapping or connecting a radio. In **Settings → Wardriving**, review Anonymous Mode and Broadcast My Coordinates. Disable any custom forwarding you no longer want.
 - **Manage saved files.** In **Settings → Data → Offline Sessions**, export or delete local recordings. Deleting a local copy does not remove an upload. In **Settings → About & Support**, review debug logging.
-- **Manage contributions.** After verifying ownership of your radio in [My MeshMapper](portal.md), you can view sessions and delete some or all of your contributed pings and the associated leaderboard credit. In the portal's **Connected apps** settings, you can revoke personal upload permission for an installation.
+- **Manage contributions.** After verifying ownership of your radio in [My MeshMapper](community/portal.md), you can view sessions and delete some or all of your contributed pings and the associated leaderboard credit. In the portal's **Connected apps** settings, you can revoke personal upload permission for an installation.
 - **Request help with data removal.** Email [admin@meshmapper.net](mailto:admin@meshmapper.net) about remaining session records, support reports or data you cannot remove yourself. We may ask you to verify ownership. Never send a password or private key.
 
 Depending on where you live, you may also have rights to access or correct your information, object to processing or ask us to restrict it. Use the same email address to make a request.

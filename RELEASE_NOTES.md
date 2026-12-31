@@ -11,20 +11,23 @@ App releases and Server roll-ups share one structure. Pages are written by
 | | App | Server |
 |---|---|---|
 | Page | `docs/release-notes/app/vX.Y.Z.md` | `docs/release-notes/server/vX.Y.Z.md` |
+| Menu label | `title: vX.Y.Z` in the front matter | `title: vX.Y.Z` in the front matter |
 | Title | `# MeshMapper App vX.Y.Z` | `# MeshMapper Server vX.Y.Z` |
 | Line under the title | `*Released Month D, YYYY*` | `*Released Month D, YYYY. Covers vA to vB.*` |
 | Menu | Release Notes > App > `vX.Y.Z` | Release Notes > Server > `vX.Y.Z` |
 
 - Body sections are `## ✨ New` and `## 🐛 Fixes`. Leave one out if it would
   be empty, but keep at least one.
-- The menu is Release Notes > Overview / App / Server. Each product lists its
-  versions newest first, in numeric order (`v1.4.10` sits above `v1.4.9`).
+- The menu is Release Notes > App / Server, and the section name itself opens
+  the overview page. `docs/.nav.yml` lists every file in the two folders by
+  itself, newest first and in numeric order (`v1.4.10` sits above `v1.4.9`).
+  There is no menu line to add.
 - A Server page is named after the newest tag in its roll-up. The date is that
   tag's release date, and `Covers vA to vB.` names the first and last tag the
   page rolls up.
 - Nothing is backfilled. The App list starts at v1.4.1, and the Server list
   starts at the first roll-up after the old pages were cleared.
-- The Overview page (`docs/release-notes/index.md`) is hand-written and is not
+- The overview page (`docs/release-notes/index.md`) is hand-written and is not
   touched by the helper.
 
 ## Voice
@@ -43,17 +46,14 @@ App releases and Server roll-ups share one structure. Pages are written by
 
 ## What the helper refuses
 
-The wiki runs the macros plugin, which executes template syntax in page
-text. The helper refuses a notes file that:
+The helper refuses a notes file that:
 
-- contains `{{`, `{%` or `{#`
 - has a line starting with `# ` (the title is added for you)
 - contains an em dash
 - has neither `## ✨ New` nor `## 🐛 Fixes`
 
 It also refuses a version that is not `vX.Y.Z`, a date that is not
-`YYYY-MM-DD`, a page that already exists (unless `--replace`) and a version
-the menu already lists.
+`YYYY-MM-DD` and a page that already exists (unless `--replace`).
 
 ## Usage
 
@@ -74,11 +74,10 @@ tools/release_notes.py add --product server --version v1.5.100 \
 tools/release_notes.py check
 ```
 
-- `add` writes the page and inserts one line into the `Release Notes` block of
-  `mkdocs.yml`. The menu is edited as text, never parsed and re-dumped.
+- `add` writes the page and nothing else. The menu picks it up at the next
+  build.
 - `--covers` is for Server pages only.
-- To fix a published page, run `add` again with `--replace`. It rewrites the
-  page and leaves the existing menu line alone.
+- To fix a published page, run `add` again with `--replace`.
 - `check` fails if the menu lists a missing page (Zensical does not), then runs
   `${ZENSICAL:-~/.venvs/zensical/bin/zensical} build --strict` into `site/` and
   returns its exit code. It prints Zensical's output only when the build fails.
@@ -96,12 +95,14 @@ The notes file is only the body, starting at the first `## ` section:
 
 ## Committing
 
-- Stage the page and `mkdocs.yml` by name. Never `git add docs/`.
+- Stage the page by name. Never `git add docs/`.
 - Subject: `docs(release-notes): MeshMapper App vX.Y.Z` (or `Server`).
 - Commit straight to `main`. Pushing `main` publishes the site.
 
 ## Tests
 
+Run them with the Python that has Zensical and PyYAML installed:
+
 ```bash
-python3 -m unittest discover -s tools/tests -t .
+~/.venvs/zensical/bin/python -m unittest discover -s tools/tests -t .
 ```

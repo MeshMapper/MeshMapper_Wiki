@@ -1,0 +1,89 @@
+# The wiki menu, read by the awesome-nav plugin. Paths are relative to docs/.
+#
+# New pages show up on their own: "map/*" adds every page in docs/map/ that is
+# not listed by name. List a page only to choose its place or give it a shorter
+# name. Release notes are never listed, they sort themselves newest first.
+nav:
+  - Home: index.md
+
+  - Wardriving App:
+    - app/index.md
+    - Getting Started: app/getting-started.md
+    - Wardriving Modes: app/wardriving-modes.md
+    - App Tabs: app/tabs.md
+    - Connection Guide: app/connection-guide.md
+    - Settings Reference: app/settings-reference.md
+    - How It Works: app/how-it-works.md
+    - App Verification: app/verification.md
+    - app/*
+
+  - Using the Map:
+    - Map Layers & Filters: map/layers.md
+    - Understanding Visuals: map/visuals.md
+    - Backbone: map/backbone.md
+    - Duplicate Repeater IDs: map/duplicate-repeater-ids.md
+    - Multi-Byte Repeaters: map/multi-byte-repeaters.md
+    - map/*
+
+  - Community:
+    - My MeshMapper: community/portal.md
+    - Leaderboards & Statistics: community/leaderboards.md
+    - Profiles & Awards: community/awards.md
+    - Support MeshMapper: community/support.md
+    - community/*
+
+  - Regions & Observers:
+    - Start a New Region: regions/onboarding.md
+    - Region Boundaries: regions/boundaries.md
+    - Multiregion Groups: regions/multiregions.md
+    - Admin Panel: regions/admin-panel.md
+    - Webhooks: regions/webhooks.md
+    - Legacy Data Upload: regions/legacy-data-upload.md
+    - regions/*
+    - Observer Setup (MQTT):
+      - observers/index.md
+      - Native Firmware: observers/native-firmware.md
+      - Home Assistant: observers/home-assistant.md
+      - meshcoretomqtt: observers/meshcoretomqtt.md
+      - openHop Repeater: observers/openhop-repeater.md
+      - observers/*
+
+  - APIs & Embedding:
+    - API Keys & Access: api/keys.md
+    - Map Embedding: api/embedding.md
+    - Custom API Endpoint: api/custom-endpoint.md
+    - Integration Key APIs:
+      - Coverage API: api/coverage.md
+      - Zones API: api/zones.md
+      - Repeaters API: api/repeaters.md
+      - Scopes API: api/scopes.md
+      - Channels API: api/channels.md
+    - Personal Key APIs:
+      - Personal API Keys: api/personal-keys.md
+      - Profile API: api/profile.md
+      - Leaderboard API: api/leaderboard.md
+      - Observers API: api/observers.md
+    - api/*
+
+  - Help:
+    - Frequently Asked Questions: help/faq.md
+    - Troubleshooting: help/troubleshooting.md
+    - Find a Region Admin: help/region-admins.md
+    - Report Bugs & Request Features: help/report-bugs.md
+    - System Status: help/system-status.md
+    - Discord Bot Commands: help/bot-commands.md
+    - help/*
+    - Privacy Policy: privacy.md
+
+  - Release Notes:
+    - release-notes/index.md
+    - App:
+      - glob: release-notes/app/*
+        sort:
+          direction: desc
+          type: natural
+    - Server:
+      - glob: release-notes/server/*
+        sort:
+          direction: desc
+          type: natural
