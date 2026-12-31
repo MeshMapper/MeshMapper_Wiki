@@ -1,6 +1,6 @@
 # MeshMapper Wiki
 
-Source for [wiki.meshmapper.net](https://wiki.meshmapper.net), the documentation for MeshMapper, built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/).
+Source for [wiki.meshmapper.net](https://wiki.meshmapper.net), the documentation for MeshMapper, built with [Zensical](https://zensical.org/).
 
 ## Editing
 
@@ -9,9 +9,9 @@ Pages live in `docs/` and the sidebar is defined by `nav` in `mkdocs.yml`. Link 
 ## Building Locally
 
 ```bash
-pip install mkdocs-material mkdocs-macros-plugin pyyaml mkdocs-glightbox pymdown-extensions mkdocs-redirects
-mkdocs serve          # preview at http://127.0.0.1:8000
-mkdocs build --strict # same check the deploy runs
+python -m pip install zensical pyyaml
+zensical serve  # preview at http://127.0.0.1:8000
+ZENSICAL=zensical python tools/release_notes.py check  # validate navigation and build as in CI
 ```
 
 Pushing to `main` builds and deploys the site to GitHub Pages.

@@ -43,7 +43,7 @@ App releases and Server roll-ups share one structure. Pages are written by
 
 ## What the helper refuses
 
-The wiki runs the mkdocs-macros plugin, which executes template syntax in page
+The wiki runs the macros plugin, which executes template syntax in page
 text. The helper refuses a notes file that:
 
 - contains `{{`, `{%` or `{#`
@@ -57,7 +57,9 @@ the menu already lists.
 
 ## Usage
 
-Run it from the repo root with the system `python3` (3.9 is fine, stdlib only).
+Run it from the repo root. The `add` command uses only the Python standard
+library. For `check`, install Zensical and PyYAML in `~/.venvs/zensical`
+or use the [local build instructions](README.md#building-locally).
 
 ```bash
 # App release
@@ -77,11 +79,10 @@ tools/release_notes.py check
 - `--covers` is for Server pages only.
 - To fix a published page, run `add` again with `--replace`. It rewrites the
   page and leaves the existing menu line alone.
-- `check` runs `${MKDOCS:-~/.venvs/mkdocs/bin/mkdocs} build --strict` into a
-  throwaway folder and returns its exit code. It prints mkdocs' output only
-  when the build fails. It never passes `-q`: that hides warnings from strict
-  mode, so a broken link would pass here and then block the deploy. Run it
-  before every push.
+- `check` fails if the menu lists a missing page (Zensical does not), then runs
+  `${ZENSICAL:-~/.venvs/zensical/bin/zensical} build --strict` into `site/` and
+  returns its exit code. It prints Zensical's output only when the build fails.
+  Run it before every push.
 
 The notes file is only the body, starting at the first `## ` section:
 

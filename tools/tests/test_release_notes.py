@@ -208,6 +208,9 @@ class CliTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / 'docs' / 'release-notes').mkdir(parents=True)
         (self.root / 'mkdocs.yml').write_text(POST_WIPE_YML, encoding='utf-8')
+        for page in ('troubleshooting', 'botcommands', 'release-notes/index',
+                     'faq', 'privacy'):
+            (self.root / 'docs' / (page + '.md')).touch()
         self.notes = self.root / 'notes.md'
         self.notes.write_text(BODY, encoding='utf-8')
         patcher = mock.patch.object(rn, 'ROOT', self.root)
@@ -299,8 +302,8 @@ class CliTests(unittest.TestCase):
             code = rn.main(list(argv))
         return code, out.getvalue(), err.getvalue()
 
-    def fake_mkdocs(self, returncode: int, stdout: str = '',
-                    stderr: str = '') -> tuple[dict, object]:
+    def fake_zensical(self, returncode: int, stdout: str = '',
+                      stderr: str = '') -> tuple[dict, object]:
         seen: dict = {}
 
         def fake_run(cmd, **kwargs):
@@ -312,50 +315,74 @@ class CliTests(unittest.TestCase):
 
         return seen, fake_run
 
-    def test_check_runs_mkdocs_strict_without_quiet(self) -> None:
-        seen, fake_run = self.fake_mkdocs(3, 'BUILD OUT', 'BUILD ERR')
-        with mock.patch.dict(os.environ, {'MKDOCS': '/x/mkdocs'}), \
+    def test_check_catches_missing_pages_in_nested_yaml(self) -> None:
+        (self.root / 'mkdocs.yml').write_text("""\
+nav:
+  - Guides:
+      - First: "missing.md"  # quoted path
+      - 'second page.md'
+      - More: [third.md, 'fourth.md#section']
+""", encoding='utf-8')
+        with mock.patch.object(rn.subprocess, 'run') as build:
+            code, _, err = self.run_cli_both('check')
+        self.assertEqual(code, 1)
+        for page in ('missing.md', 'second page.md', 'third.md', 'fourth.md'):
+            self.assertIn(page, err)
+        build.assert_not_called()
+
+    def test_check_only_validates_local_menu_pages(self) -> None:
+        (self.root / 'mkdocs.yml').write_text("""\
+nav:
+  - FAQ: 'faq.md#general'
+  - External: https://example.org/guide.md
+  - //example.org/other.md
+plugins:
+  - redirects:
+      redirect_maps:
+        - Old: gone.md
+""", encoding='utf-8')
+        _, fake_run = self.fake_zensical(0)
+        with mock.patch.object(rn.subprocess, 'run', fake_run):
+            self.assertEqual(self.run_cli_both('check'), (0, '', ''))
+
+    def test_check_runs_zensical_strict(self) -> None:
+        seen, fake_run = self.fake_zensical(3, 'BUILD OUT', 'BUILD ERR')
+        with mock.patch.dict(os.environ, {'ZENSICAL': '/x/zensical'}), \
                 mock.patch.object(rn.subprocess, 'run', fake_run):
             code, out, err = self.run_cli_both('check')
         self.assertEqual(code, 3)
-        # -q would hide warnings from strict mode, so it must not be passed.
-        self.assertEqual(seen['cmd'][:3], ['/x/mkdocs', 'build', '--strict'])
-        self.assertNotIn('-q', seen['cmd'])
-        self.assertNotIn('--quiet', seen['cmd'])
-        self.assertEqual(seen['cmd'][3], '-d')
-        self.assertEqual(len(seen['cmd']), 5)
+        self.assertEqual(seen['cmd'], ['/x/zensical', 'build', '--strict'])
         self.assertEqual(seen['cwd'], str(self.root))
-        # A failing build shows what mkdocs said.
+        # A failing build shows what Zensical said.
         self.assertIn('BUILD OUT', out)
         self.assertIn('BUILD ERR', err)
 
     def test_check_is_silent_when_the_build_passes(self) -> None:
-        _, fake_run = self.fake_mkdocs(0, 'noisy info lines', 'warning banner')
-        with mock.patch.dict(os.environ, {'MKDOCS': '/x/mkdocs'}), \
+        _, fake_run = self.fake_zensical(0, 'noisy info lines', 'warning banner')
+        with mock.patch.dict(os.environ, {'ZENSICAL': '/x/zensical'}), \
                 mock.patch.object(rn.subprocess, 'run', fake_run):
             code, out, err = self.run_cli_both('check')
         self.assertEqual(code, 0)
         self.assertEqual(out, '')
         self.assertEqual(err, '')
 
-    def test_check_reports_a_missing_mkdocs(self) -> None:
-        with mock.patch.dict(os.environ, {'MKDOCS': '/nonexistent/mkdocs'}):
+    def test_check_reports_a_missing_zensical(self) -> None:
+        with mock.patch.dict(os.environ, {'ZENSICAL': '/nonexistent/zensical'}):
             code, _, err = self.run_cli_both('check')
         self.assertEqual(code, 127)
         self.assertIn('cannot run', err)
 
 
 REAL_ROOT = Path(__file__).resolve().parents[2]
-REAL_MKDOCS = Path(os.path.expanduser(
-    os.environ.get('MKDOCS') or rn.DEFAULT_MKDOCS))
+REAL_ZENSICAL = os.path.expanduser(os.environ.get('ZENSICAL') or rn.DEFAULT_ZENSICAL)
 
 
 @unittest.skipUnless(
-    REAL_MKDOCS.exists(),
-    'mkdocs not found at %s (set MKDOCS or create ~/.venvs/mkdocs)'
-    % REAL_MKDOCS)
-class CheckRunsRealMkdocsTests(unittest.TestCase):
-    """No mocking of mkdocs: `check` must fail on what `--strict` fails on."""
+    shutil.which(REAL_ZENSICAL),
+    'zensical not found at %s (set ZENSICAL or create ~/.venvs/zensical)'
+    % REAL_ZENSICAL)
+class CheckRunsRealZensicalTests(unittest.TestCase):
+    """No mocking of zensical: `check` must fail on what `--strict` fails on."""
 
     def setUp(self) -> None:
         tmp = tempfile.TemporaryDirectory()
@@ -393,7 +420,8 @@ class CheckRunsRealMkdocsTests(unittest.TestCase):
         self.add_page('## ✨ New\n- **Bad:** see [this](nope.md).\n')
         code, out, err = self.run_check()
         self.assertNotEqual(code, 0)
-        self.assertIn('nope.md', out + err)
+        # The link itself is split up by colour codes, its location is not.
+        self.assertIn('release-notes/app/v9.9.9.md:6', out + err)
 
     def test_nav_entry_for_a_missing_page_fails_the_check(self) -> None:
         yml_path = self.root / 'mkdocs.yml'

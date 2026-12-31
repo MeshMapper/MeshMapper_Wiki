@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write MeshMapper release-notes pages and keep the wiki menu in step.
 
-Stdlib only, runs on the system python3 (3.9). See RELEASE_NOTES.md at the
-wiki root for the rules this enforces.
+`add` uses only the standard library. `check` uses PyYAML from Zensical's
+environment. See RELEASE_NOTES.md at the wiki root for the rules.
 
     tools/release_notes.py add --product app|server --version vX.Y.Z \\
         --date YYYY-MM-DD --notes-file FILE [--covers vA..vB] [--replace]
@@ -13,32 +13,33 @@ into the Release Notes block of mkdocs.yml. The menu is edited as text, never
 parsed and re-dumped: mkdocs.yml holds YAML the stdlib cannot read safely and
 is edited by hand elsewhere.
 
-`check` runs `mkdocs build --strict` (the wiki deploy's own gate) into a
-throwaway directory.
+`check` looks for menu entries without a page, then runs `zensical build
+--strict` (the wiki deploy's own gate).
 """
 from __future__ import annotations
 
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
-import tempfile
 from datetime import date
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 
 PRODUCTS = {'app': 'App', 'server': 'Server'}
 
-DEFAULT_MKDOCS = '~/.venvs/mkdocs/bin/mkdocs'
+DEFAULT_ZENSICAL = '~/.venvs/zensical/bin/zensical'
 
 MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July',
           'August', 'September', 'October', 'November', 'December')
 
 SECTIONS = ('## ✨ New', '## 🐛 Fixes')
 
-# The wiki runs mkdocs-macros, which executes these in page text.
+# The wiki runs the macros plugin, which executes these in page text.
 MACRO_TOKENS = ('{{', '{%', '{#')
 
 NAV_BLOCK = '  - Release Notes:'
@@ -96,7 +97,7 @@ def check_body(body: str) -> None:
     for token in MACRO_TOKENS:
         if token in body:
             raise ValueError(
-                'notes contain %r; the wiki runs mkdocs-macros and would '
+                'notes contain %r; the wiki runs the macros plugin and would '
                 'execute it. Reword it.' % token)
     lines = body.splitlines()
     for n, line in enumerate(lines, 1):
@@ -248,25 +249,63 @@ def _cmd_add(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_check(_args: argparse.Namespace) -> int:
-    """Run `mkdocs build --strict`, the same gate the wiki deploy uses.
+def _nav_pages(entry):
+    """Walk both titled and bare links in nested navigation groups."""
+    if isinstance(entry, dict):
+        for child in entry.values():
+            yield from _nav_pages(child)
+    elif isinstance(entry, list):
+        for child in entry:
+            yield from _nav_pages(child)
+    elif isinstance(entry, str):
+        url = urlsplit(entry)
+        path = unquote(url.path).lstrip('/')
+        if not url.scheme and not url.netloc and path.endswith('.md'):
+            yield path
 
-    No `-q`: it lifts mkdocs' log level to ERROR, so warnings (broken links, a
-    menu entry for a missing page) never reach the strict-mode counter and the
-    build would pass here but fail the public deploy.
+
+def _cmd_check(_args: argparse.Namespace) -> int:
+    """Run `zensical build --strict`, the same gate the wiki deploy uses.
+
+    Zensical does not warn about a menu entry for a missing page, so that is
+    checked here first.
     """
-    mkdocs = os.path.expanduser(os.environ.get('MKDOCS') or DEFAULT_MKDOCS)
-    env = dict(os.environ)
-    env.setdefault('NO_MKDOCS_2_WARNING', '1')
-    with tempfile.TemporaryDirectory() as out:
-        try:
-            proc = subprocess.run(
-                [mkdocs, 'build', '--strict', '-d', out],
-                cwd=str(ROOT), env=env, stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE, universal_newlines=True)
-        except OSError as exc:
-            print('error: cannot run %s: %s' % (mkdocs, exc), file=sys.stderr)
+    zensical = os.path.expanduser(os.environ.get('ZENSICAL') or DEFAULT_ZENSICAL)
+    try:
+        import yaml
+    except ModuleNotFoundError:
+        # Keep the standalone CLI usable without activating the virtualenv.
+        executable = shutil.which(zensical)
+        if not executable:
+            print('error: cannot run %s' % zensical, file=sys.stderr)
             return 127
+        python = Path(executable).absolute().with_name('python')
+        if python.is_file() and python.parent != Path(sys.executable).parent:
+            return subprocess.run([str(python), __file__, 'check']).returncode
+        return _fail('run check in the Zensical environment with PyYAML installed')
+
+    try:
+        # BaseLoader treats the emoji extension's Python tags as plain data.
+        yml = (ROOT / 'mkdocs.yml').read_text(encoding='utf-8')
+        config = yaml.load(yml, Loader=yaml.BaseLoader)
+        if not isinstance(config, dict):
+            return _fail('expected a mapping in mkdocs.yml')
+        docs = ROOT / config.get('docs_dir', 'docs')
+        missing = [page for page in _nav_pages(config.get('nav'))
+                   if not (docs / page).is_file()]
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        return _fail(str(exc))
+    if missing:
+        return _fail('menu lists missing pages: %s' % ', '.join(missing))
+
+    try:
+        proc = subprocess.run(
+            [zensical, 'build', '--strict'],
+            cwd=str(ROOT), stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, universal_newlines=True)
+    except OSError as exc:
+        print('error: cannot run %s: %s' % (zensical, exc), file=sys.stderr)
+        return 127
     if proc.returncode != 0:
         sys.stdout.write(proc.stdout or '')
         sys.stderr.write(proc.stderr or '')
@@ -290,7 +329,7 @@ def _parser() -> argparse.ArgumentParser:
                      help='overwrite an existing page')
     add.set_defaults(func=_cmd_add)
 
-    check = sub.add_parser('check', help='run mkdocs build --strict')
+    check = sub.add_parser('check', help='run zensical build --strict')
     check.set_defaults(func=_cmd_check)
     return parser
 
