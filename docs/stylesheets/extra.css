@@ -1,0 +1,30 @@
+/* "Return to MeshMapper" button, made to match the search field */
+.mm-return {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  height: 1.6rem;
+  padding: 0 .7rem 0 .5rem;
+  font-size: .7rem;
+  white-space: nowrap;
+  color: var(--md-default-fg-color);
+  background-color: var(--md-default-fg-color--lightest);
+  border-radius: .4rem;
+  transition: background-color .25s;
+}
+.mm-return:is(:hover, :focus-visible) {
+  background-color: var(--md-default-fg-color--lighter);
+}
+.mm-return svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--md-accent-fg-color);
+}
+/* Phone menu: full width, without the box around it */
+.md-nav__source {
+  border: 0;
+}
+.md-nav__source .mm-return {
+  display: flex;
+  height: 2rem;
+}

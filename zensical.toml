@@ -8,11 +8,13 @@ site_description = "Community-driven visualization and analytics platform for Me
 repo_url = "https://github.com/MeshMapper/MeshMapper_Wiki"
 repo_name = "Wiki on GitHub"
 edit_uri = "edit/main/docs/"
+extra_css = ["stylesheets/extra.css"]
 
 # Theme
 
 [project.theme]
 variant = "modern"
+custom_dir = "overrides"
 logo = "assets/logo.png"
 favicon = "assets/favicon.png"
 features = [
