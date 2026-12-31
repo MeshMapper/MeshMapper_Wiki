@@ -57,7 +57,9 @@ It also refuses a version that is not `vX.Y.Z`, a date that is not
 
 ## Usage
 
-Run it from the repo root with the system `python3` (3.9 is fine, stdlib only).
+Run it from the repo root. The `add` command uses only the Python standard
+library. For `check`, install Zensical and PyYAML in `~/.venvs/zensical`
+or use the [local build instructions](README.md#building-locally).
 
 ```bash
 # App release
@@ -99,6 +101,8 @@ The notes file is only the body, starting at the first `## ` section:
 
 ## Tests
 
+Run them with the Python that has Zensical and PyYAML installed:
+
 ```bash
-python3 -m unittest discover -s tools/tests -t .
+~/.venvs/zensical/bin/python -m unittest discover -s tools/tests -t .
 ```

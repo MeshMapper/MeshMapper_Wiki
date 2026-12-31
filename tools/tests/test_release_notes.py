@@ -1,6 +1,7 @@
-"""Tests for tools/release_notes.py. Run from the wiki root:
+"""Tests for tools/release_notes.py. Run from the wiki root, with the Python
+that has Zensical and PyYAML installed:
 
-    python3 -m unittest discover -s tools/tests -t .
+    ~/.venvs/zensical/bin/python -m unittest discover -s tools/tests -t .
 """
 from __future__ import annotations
 
@@ -205,6 +206,34 @@ class CliTests(unittest.TestCase):
 
         return seen, fake_run
 
+    def test_check_catches_missing_pages_in_nested_yaml(self) -> None:
+        (self.root / 'docs' / '.nav.yml').write_text("""\
+nav:
+  - Guides:
+      - First: "missing.md"  # quoted path
+      - 'second page.md'
+      - More: [third.md, 'fourth.md#section']
+""", encoding='utf-8')
+        with mock.patch.object(rn.subprocess, 'run') as build:
+            code, _, err = self.run_cli_both('check')
+        self.assertEqual(code, 1)
+        for page in ('missing.md', 'second page.md', 'third.md', 'fourth.md'):
+            self.assertIn(page, err)
+        build.assert_not_called()
+
+    def test_check_only_validates_local_menu_pages(self) -> None:
+        (self.root / 'docs' / '.nav.yml').write_text("""\
+nav:
+  - Help: 'help/troubleshooting.md#general'
+  - help/*.md
+  - glob: release-notes/app/*.md
+  - External: https://example.org/guide.md
+  - //example.org/other.md
+""", encoding='utf-8')
+        _, fake_run = self.fake_zensical(0)
+        with mock.patch.object(rn.subprocess, 'run', fake_run):
+            self.assertEqual(self.run_cli_both('check'), (0, '', ''))
+
     def test_check_runs_zensical_strict(self) -> None:
         seen, fake_run = self.fake_zensical(3, 'BUILD OUT', 'BUILD ERR')
         with mock.patch.dict(os.environ, {'ZENSICAL': '/x/zensical'}), \
@@ -234,12 +263,11 @@ class CliTests(unittest.TestCase):
 
 
 REAL_ROOT = Path(__file__).resolve().parents[2]
-REAL_ZENSICAL = Path(os.path.expanduser(
-    os.environ.get('ZENSICAL') or rn.DEFAULT_ZENSICAL))
+REAL_ZENSICAL = os.path.expanduser(os.environ.get('ZENSICAL') or rn.DEFAULT_ZENSICAL)
 
 
 @unittest.skipUnless(
-    REAL_ZENSICAL.exists(),
+    shutil.which(REAL_ZENSICAL),
     'zensical not found at %s (set ZENSICAL or create ~/.venvs/zensical)'
     % REAL_ZENSICAL)
 class CheckRunsRealZensicalTests(unittest.TestCase):

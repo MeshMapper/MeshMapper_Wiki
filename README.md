@@ -15,9 +15,9 @@ Pages live in `docs/`, in one folder per menu section. Images go in the matching
 ## Building Locally
 
 ```bash
-pip install zensical
-zensical serve          # preview at http://127.0.0.1:8000
-zensical build --strict # same check the deploy runs
+python -m pip install zensical pyyaml
+zensical serve  # preview at http://127.0.0.1:8000
+ZENSICAL=zensical python tools/release_notes.py check  # validate navigation and build as in CI
 ```
 
 Pull requests are built and checked automatically, without being published. Pushing to `main` builds and deploys the site to GitHub Pages.

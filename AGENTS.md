@@ -311,28 +311,27 @@ Follow the same order as similar pages:
 ## Check your work
 
 ```bash
-pip install zensical
-zensical serve          # preview at http://localhost:8000
-zensical build --strict # must pass, same check as the deploy
+python -m pip install zensical pyyaml
+zensical serve  # preview at http://localhost:8000
+ZENSICAL=zensical python tools/release_notes.py check  # must pass, same check as the deploy
 ```
 
 See [Preview](https://zensical.org/docs/usage/preview/) and [Build](https://zensical.org/docs/usage/build/). If the output looks stale, try `zensical build --clean`.
 
 Before you finish:
 
-- [ ] The strict build passes.
+- [ ] The check above passes. It validates the menu and runs the strict build.
 - [ ] You looked at the page in light mode, in dark mode and at phone width.
 - [ ] It follows the [Design guide](#design-guide), and looks like the other pages in its section.
 - [ ] No raw syntax such as `===`, `!!!`, `///` or `{ .class }` is visible on the page.
-- [ ] The page is where you expect it in the menu. The strict build does **not** report a missing page in `docs/.nav.yml`.
+- [ ] The page is where you expect it in the menu. `zensical build --strict` does **not** report a missing page in `docs/.nav.yml`, but the check above does.
 - [ ] Moved pages have a redirect, and renamed headings keep their old ID.
 - [ ] No custom CSS, JavaScript, inline styles or templates were added without consent.
 
-If you changed `docs/.nav.yml`, `docs/release-notes/` or `tools/`, also run these. Set `ZENSICAL` if Zensical is not in `~/.venvs/zensical/`:
+If you changed `docs/.nav.yml`, `docs/release-notes/` or `tools/`, also run the tests, with the same Python that has Zensical and PyYAML installed:
 
 ```bash
-ZENSICAL="$(command -v zensical)" tools/release_notes.py check
-python3 -m unittest discover -s tools/tests -t .
+ZENSICAL=zensical python -m unittest discover -s tools/tests -t .
 ```
 
 When you report back, say what you changed, what you checked and what you did not check.
