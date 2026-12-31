@@ -55,3 +55,11 @@
 .md-typeset .question > :is(.admonition-title, summary)::after {
   color: var(--md-accent-fg-color);
 }
+
+/* Footer: arrows and social icons in the accent colour */
+.md-footer__button {
+  color: var(--md-accent-fg-color);
+}
+html .md-footer-meta.md-typeset a.md-social__link:not(:focus, :hover) {
+  color: var(--md-accent-fg-color);
+}
