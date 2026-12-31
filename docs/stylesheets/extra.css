@@ -63,3 +63,13 @@
 html .md-footer-meta.md-typeset a.md-social__link:not(:focus, :hover) {
   color: var(--md-accent-fg-color);
 }
+
+/* Header, edit button and menu arrows: icons in the accent colour */
+.md-header__button.md-icon,
+.md-typeset .md-content__button.md-icon,
+.md-nav__icon {
+  color: var(--md-accent-fg-color);
+}
+.md-search__button::before {
+  background-color: var(--md-accent-fg-color);
+}
