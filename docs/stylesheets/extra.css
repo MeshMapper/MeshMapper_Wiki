@@ -28,3 +28,30 @@
   display: flex;
   height: 2rem;
 }
+
+/* Colours from the MeshMapper logo. Darker in light mode so text stays readable */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0a7391;
+  --md-primary-bg-color: #fff;
+  --md-typeset-a-color: #0a7391;
+  --md-accent-fg-color: #0a7391;
+  --md-accent-fg-color--transparent: #18c0e41f;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #24c0e4;
+  --md-primary-bg-color: #06222b;
+  --md-typeset-a-color: #3cccf0;
+  --md-accent-fg-color: #24c0e4;
+  --md-accent-fg-color--transparent: #24c0e41f;
+}
+
+/* Question boxes: neutral like the search field, because info boxes are already cyan */
+.md-typeset :is(.admonition, details).question {
+  background-color: var(--md-default-fg-color--lightest);
+}
+.md-typeset .question > :is(.admonition-title, summary)::before {
+  background-color: var(--md-accent-fg-color);
+}
+.md-typeset .question > :is(.admonition-title, summary)::after {
+  color: var(--md-accent-fg-color);
+}
