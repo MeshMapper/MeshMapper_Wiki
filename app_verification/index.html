@@ -2621,7 +2621,8 @@
 <p>MeshMapper checks whether this installation can upload drives before it connects to your radio online. Most phones complete the check automatically, without a MeshMapper account. If you see a verification message before your radio connects, start with the phone. You don't need to change your radio settings.</p>
 <h2 id="if-automatic-verification-fails">If automatic verification fails<a class="headerlink" href="#if-automatic-verification-fails" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Android couldn't create the verification key.</strong> Tap <strong>Retry verification</strong>. If Android fails to create the key twice during setup, MeshMapper offers personal uploads. Your device or Android version may lack hardware key attestation. Two failed attempts alone can't tell us why.</li>
+<li><strong>Unable to verify installation.</strong> Tap <strong>Retry verification</strong>. During initial setup, two consecutive failures of the same kind can open the personal upload option. This includes two attempts where Android has no verification keys available. You can retry right away.</li>
+<li><strong>Android verification unavailable.</strong> If you only see <strong>Retry verification</strong>, follow the advice on screen. Some errors need an internet connection or an Android update. Earlier app builds also show this screen when Android runs out of verification keys. If it persists, keep your offline sessions, check for an app update and send your debug log to <a href="mailto:support@meshmapper.net">support</a>. Signing out won't change which options appear.</li>
 <li><strong>Automatic verification is unavailable.</strong> Check <strong>Settings → Installation Status</strong> for details. For example, Android may report an unlocked bootloader, or MeshMapper may not recognize the signing key for your version of Android. If offered, you can request personal uploads.</li>
 <li><strong>Connection interrupted.</strong> Check your internet connection and retry. A network outage doesn't make an installation eligible for personal uploads.</li>
 <li><strong>Uploads paused.</strong> Follow the instructions on the screen. If you see <strong>Request review by email</strong>, you can ask for a review. Signing in won't remove a block.</li>
@@ -2631,7 +2632,7 @@
 <p>Choose <strong>Go Offline</strong> to connect to your radio and record on your phone. Once you have upload access, open <strong>Settings → Data → <a href="../app_settings_reference/#offline-sessions">Offline Sessions</a></strong> and choose the recording you want to upload. Approval won't send saved drives automatically.</p>
 </div>
 <h2 id="request-personal-uploads">Request personal uploads<a class="headerlink" href="#request-personal-uploads" title="Permanent link">&para;</a></h2>
-<p>Personal approval lets you upload your own drives from this installation. You can sign in to <a href="../portal/">My MeshMapper</a> and request permission in <strong>one browser visit</strong>.</p>
+<p>Follow these steps when MeshMapper offers <strong>Sign in with MeshMapper</strong> or <strong>Request personal uploads</strong>. Personal approval lets you upload your own drives from this installation. You can sign in to <a href="../portal/">My MeshMapper</a> and request permission in <strong>one browser visit</strong>.</p>
 <h3 id="if-you-need-to-sign-in">If you need to sign in<a class="headerlink" href="#if-you-need-to-sign-in" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Tap <strong>Sign in with MeshMapper</strong> on the verification screen, or <strong>Sign in for uploads</strong> in <strong>Settings → Installation Status</strong>.</li>
