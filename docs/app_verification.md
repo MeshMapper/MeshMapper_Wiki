@@ -4,7 +4,8 @@ MeshMapper checks whether this installation can upload drives before it connects
 
 ## If automatic verification fails
 
-- **Android couldn't create the verification key.** Tap **Retry verification**. If Android fails to create the key twice during setup, MeshMapper offers personal uploads. Your device or Android version may lack hardware key attestation. Two failed attempts alone can't tell us why.
+- **Unable to verify installation.** Tap **Retry verification**. During initial setup, two consecutive failures of the same kind can open the personal upload option. This includes two attempts where Android has no verification keys available. You can retry right away.
+- **Android verification unavailable.** If you only see **Retry verification**, follow the advice on screen. Some errors need an internet connection or an Android update. Earlier app builds also show this screen when Android runs out of verification keys. If it persists, keep your offline sessions, check for an app update and send your debug log to [support](mailto:support@meshmapper.net). Signing out won't change which options appear.
 - **Automatic verification is unavailable.** Check **Settings → Installation Status** for details. For example, Android may report an unlocked bootloader, or MeshMapper may not recognize the signing key for your version of Android. If offered, you can request personal uploads.
 - **Connection interrupted.** Check your internet connection and retry. A network outage doesn't make an installation eligible for personal uploads.
 - **Uploads paused.** Follow the instructions on the screen. If you see **Request review by email**, you can ask for a review. Signing in won't remove a block.
@@ -14,7 +15,7 @@ MeshMapper checks whether this installation can upload drives before it connects
 
 ## Request personal uploads
 
-Personal approval lets you upload your own drives from this installation. You can sign in to [My MeshMapper](portal.md) and request permission in **one browser visit**.
+Follow these steps when MeshMapper offers **Sign in with MeshMapper** or **Request personal uploads**. Personal approval lets you upload your own drives from this installation. You can sign in to [My MeshMapper](portal.md) and request permission in **one browser visit**.
 
 ### If you need to sign in
 
